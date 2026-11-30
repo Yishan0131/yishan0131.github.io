@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 使用经验 & AI 演出工作流</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* 会议室默认浅色主题：高对比、防反光、投影最清晰 */
+    html[data-theme="light"] {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --badge-bg: #f1f5f9;
+      --badge-fg: #334155;
+      --dot: rgba(15, 23, 42, 0.08);
+      --hover-bg: rgba(15, 23, 42, 0.05);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+
+      --c-primary: #2563eb;
+      --c-primary-fg: #ffffff;
+      --c-primary-fill: #eff6ff;
+      --c-primary-zone: #f5f9ff;
+      --c-primary-zstroke: #bfdbfe;
+      --c-primary-badge: #dbeafe;
+
+      --c-gate: #d97706;
+      --c-gate-fill: #fffbeb;
+      --c-gate-zone: #fefdf5;
+      --c-gate-zstroke: #fde68a;
+      --c-gate-badge: #fef3c7;
+
+      --c-asset: #059669;
+      --c-asset-fill: #ecfdf5;
+      --c-asset-zone: #f3fcf7;
+      --c-asset-zstroke: #a7f3d0;
+      --c-asset-badge: #d1fae5;
+
+      --c-loop: #7c3aed;
+      --c-loop-fill: #f5f3ff;
+      --c-loop-zone: #faf8ff;
+      --c-loop-zstroke: #ddd6fe;
+      --c-loop-badge: #ede9fe;
+
+      --c-accel: #0891b2;
+      --c-accel-fill: #ecfeff;
+      --c-accel-zone: #f4feff;
+      --c-accel-zstroke: #a5f3fc;
+      --c-accel-badge: #cffafe;
+
+      --c-neutral: #64748b;
+      --c-neutral-fill: #ffffff;
+      --c-neutral-zone: #f8fafc;
+      --c-neutral-zstroke: #cbd5e1;
+      --c-neutral-badge: #f1f5f9;
+    }
+
+    /* 暗灯会议室深色主题 */
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --badge-bg: #1e293b;
+      --badge-fg: #cbd5e1;
+      --dot: rgba(255, 255, 255, 0.07);
+      --hover-bg: rgba(255, 255, 255, 0.07);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+
+      --c-primary: #60a5fa;
+      --c-primary-fg: #0b1120;
+      --c-primary-fill: #14233c;
+      --c-primary-zone: #0f1b2e;
+      --c-primary-zstroke: #1e3a5f;
+      --c-primary-badge: #172c4d;
+
+      --c-gate: #fbbf24;
+      --c-gate-fill: #2a2011;
+      --c-gate-zone: #20180d;
+      --c-gate-zstroke: #523b16;
+      --c-gate-badge: #3b2b12;
+
+      --c-asset: #34d399;
+      --c-asset-fill: #0f2922;
+      --c-asset-zone: #0c201b;
+      --c-asset-zstroke: #164e3f;
+      --c-asset-badge: #13382e;
+
+      --c-loop: #a78bfa;
+      --c-loop-fill: #201838;
+      --c-loop-zone: #18132b;
+      --c-loop-zstroke: #3b2a66;
+      --c-loop-badge: #2a1f4a;
+
+      --c-accel: #22d3ee;
+      --c-accel-fill: #0e2832;
+      --c-accel-zone: #0b1f28;
+      --c-accel-zstroke: #164b5c;
+      --c-accel-badge: #113745;
+
+      --c-neutral: #94a3b8;
+      --c-neutral-fill: #161f30;
+      --c-neutral-zone: #0f1625;
+      --c-neutral-zstroke: #334155;
+      --c-neutral-badge: #1e293b;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 顶栏 */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pill-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--c-primary-badge);
+      color: var(--c-primary);
+      border: 1px solid var(--c-primary-zstroke);
+    }
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pager-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--hover-bg);
+    }
+    .btn-primary {
+      background: var(--c-primary);
+      color: var(--c-primary-fg);
+      border-color: var(--c-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--c-primary);
+    }
+
+    /* 双模块导航 */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1.9fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 1080px) {
+      .nav-grid { grid-template-columns: 1fr; }
+    }
+    .nav-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .nav-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--hover-bg);
+    }
+    .tab-btn.active {
+      background: var(--c-primary);
+      color: var(--c-primary-fg);
+      border-color: var(--c-primary);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    /* 主展示区 */
+    .main-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .info-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 1120px;
+    }
+    .info-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .module-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+    }
+    .chart-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .chart-subtitle {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .step-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    /* SVG 画布 */
+    .svg-stage {
+      background-color: var(--card);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    .svg-host {
+      width: 100%;
+      min-width: 900px;
+    }
+    .legend-bar {
+      margin-top: 10px;
+      padding: 10px 8px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* 解读卡片 */
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .takeaways-grid { grid-template-columns: 1fr; }
+    }
+    .takeaway-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .takeaway-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+    }
+    .takeaway-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.4;
+    }
+    .takeaway-body {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* 全览卡片 */
+    .overview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    svg text { user-select: none; }
+    .node-group { transition: opacity 0.15s ease; }
+
+    /* 打印 / Ctrl+P 另存为 PDF 专属排版：无论当前深浅色，强制输出高对比白底 6 页横向文稿 */
+    .print-deck { display: none; }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      html, html[data-theme="dark"], html[data-theme="light"] {
+        --bg: #ffffff;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --fg: #0f172a;
+        --muted: #475569;
+        --badge-bg: #f1f5f9;
+        --badge-fg: #334155;
+        --dot: rgba(15, 23, 42, 0.06);
+        --c-primary: #2563eb;
+        --c-primary-fill: #eff6ff;
+        --c-primary-zone: #f5f9ff;
+        --c-primary-zstroke: #bfdbfe;
+        --c-primary-badge: #dbeafe;
+        --c-gate: #d97706;
+        --c-gate-fill: #fffbeb;
+        --c-gate-zone: #fefdf5;
+        --c-gate-zstroke: #fde68a;
+        --c-gate-badge: #fef3c7;
+        --c-asset: #059669;
+        --c-asset-fill: #ecfdf5;
+        --c-asset-zone: #f3fcf7;
+        --c-asset-zstroke: #a7f3d0;
+        --c-asset-badge: #d1fae5;
+        --c-loop: #7c3aed;
+        --c-loop-fill: #f5f3ff;
+        --c-loop-zone: #faf8ff;
+        --c-loop-zstroke: #ddd6fe;
+        --c-loop-badge: #ede9fe;
+        --c-accel: #0891b2;
+        --c-accel-fill: #ecfeff;
+        --c-accel-zone: #f4feff;
+        --c-accel-zstroke: #a5f3fc;
+        --c-accel-badge: #cffafe;
+        --c-neutral: #64748b;
+        --c-neutral-fill: #ffffff;
+        --c-neutral-zone: #f8fafc;
+        --c-neutral-zstroke: #cbd5e1;
+        --c-neutral-badge: #f1f5f9;
+      }
+      body { background: #ffffff !important; color: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .top-header, .nav-grid, #singleView, #overviewView { display: none !important; }
+      .page-wrap { max-width: none; padding: 0; }
+      .print-deck { display: block !important; }
+      .print-slide {
+        page-break-after: always;
+        break-after: page;
+        padding: 4px 0 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .print-slide:last-child { page-break-after: auto; break-after: auto; }
+      .svg-stage { overflow: visible; padding: 10px; box-shadow: none; }
+      .svg-host { min-width: 0; }
+      .print-slide .svg-host svg { display: block; width: 100%; height: 115mm; }
+      .print-slide .takeaways-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .print-slide .info-bar, .print-slide .takeaway-card { padding: 6px 10px; }
+      .takeaway-card, .info-bar { box-shadow: none; }
+    }
+    .home-link { color: var(--fg); width: fit-content; text-underline-offset: .25em; font-weight: 650; }
+    @media screen and (max-width: 700px) {
+      .page-wrap { padding: 16px; }
+      .page-wrap > *, .nav-group, .main-section > *, .overview-list > * { min-width: 0; }
+      .nav-grid { grid-template-columns: minmax(0,1fr); }
+      .svg-stage { max-width: 100%; box-sizing: border-box; }
+      .svg-stage::before { content: "左右滑动查看完整流程图"; display: block; margin-bottom: .5rem; color: var(--muted); font-size: .9rem; }
+      .btn, .tab-btn { min-height: 38px; font-size: 14px; }
+    }
+    @media print { .home-link { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <a class="home-link" href="index.html#method">返回 Yishan 的任务设计手记</a>
+    <!-- 顶栏 -->
+    <header class="top-header">
+      <div class="header-left">
+        <span class="pill-badge">团队分享 · AI 协作与制作实践</span>
+        <h1 class="page-title">AI 使用经验 & AI 演出工作流</h1>
+      </div>
+      <div class="header-actions">
+        <div id="pagerControls" class="pager-group">
+          <button id="btnPrev" class="btn">← 上一页</button>
+          <button id="btnNext" class="btn">下一页 →</button>
+        </div>
+        <button id="btnOverview" class="btn">全览视图</button>
+        <button id="btnTheme" class="btn">深色模式</button>
+        <button id="btnPrint" class="btn">打印六张图解</button>
+        <button id="btnFullscreen" class="btn btn-primary">全屏演示</button>
+      </div>
+    </header>
+
+    <!-- 双模块导航 -->
+    <nav id="tabNav" class="nav-grid">
+      <div class="nav-group">
+        <span class="nav-label">模块一 · AI 使用经验</span>
+        <button data-tab="compound" class="tab-btn active">1. 复利工程 (Compound)</button>
+        <button data-tab="graph" class="tab-btn">2. 图表工程 (Graph)</button>
+        <button data-tab="loop" class="tab-btn">3. 循环工程 (Loop)</button>
+        <button data-tab="standard" class="tab-btn">4. 制定标准</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">模块二 · AI 演出工作流</span>
+        <button data-tab="design" class="tab-btn">5. 设计篇</button>
+        <button data-tab="production" class="tab-btn">6. 制作篇</button>
+      </div>
+    </nav>
+
+    <!-- 单页展示 -->
+    <main id="singleView" class="main-section">
+      <section class="info-bar">
+        <div class="info-left">
+          <div class="info-title-row">
+            <span id="chartBadge" class="module-chip"></span>
+            <h2 id="chartTitle" class="chart-title"></h2>
+          </div>
+          <p id="chartSubtitle" class="chart-subtitle"></p>
+        </div>
+        <span id="chartStepIndicator" class="step-chip">1 / 6</span>
+      </section>
+
+      <section class="svg-stage">
+        <div id="svgHost" class="svg-host"></div>
+        <div class="legend-bar">
+          <div class="legend-items">
+            <span class="legend-item"><span class="swatch" style="background:var(--c-primary-fill);border:1.5px solid var(--c-primary)"></span>核心执行 / 协作</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--c-gate-fill);border:1.5px solid var(--c-gate)"></span>策划把关 / 过关检查</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--c-asset-fill);border:1.5px solid var(--c-asset)"></span>锁定底稿 / 沉淀工具 / 成品</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--c-loop-fill);border:1.5px solid var(--c-loop)"></span>评审挑刺 / 循环返修</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--c-accel-fill);border:1.5px dashed var(--c-accel)"></span>可选提速方案</span>
+          </div>
+          <span>支持键盘 ← / → 或翻页笔切换</span>
+        </div>
+      </section>
+
+      <section id="takeawaysPanel" class="takeaways-grid"></section>
+    </main>
+
+    <!-- 六图全览 -->
+    <main id="overviewView" class="overview-list hidden"></main>
+
+    <!-- 打印/另存为 PDF 专用 6 页容器 -->
+    <div id="printDeck" class="print-deck"></div>
+  </div>
+
+  <script>
+    const TONES = {
+      primary: {
+        stroke: 'var(--c-primary)',
+        fill: 'var(--c-primary-fill)',
+        zoneFill: 'var(--c-primary-zone)',
+        zoneStroke: 'var(--c-primary-zstroke)',
+        bar: 'var(--c-primary)',
+        badgeBg: 'var(--c-primary-badge)',
+        badgeText: 'var(--c-primary)'
+      },
+      gate: {
+        stroke: 'var(--c-gate)',
+        fill: 'var(--c-gate-fill)',
+        zoneFill: 'var(--c-gate-zone)',
+        zoneStroke: 'var(--c-gate-zstroke)',
+        bar: 'var(--c-gate)',
+        badgeBg: 'var(--c-gate-badge)',
+        badgeText: 'var(--c-gate)'
+      },
+      asset: {
+        stroke: 'var(--c-asset)',
+        fill: 'var(--c-asset-fill)',
+        zoneFill: 'var(--c-asset-zone)',
+        zoneStroke: 'var(--c-asset-zstroke)',
+        bar: 'var(--c-asset)',
+        badgeBg: 'var(--c-asset-badge)',
+        badgeText: 'var(--c-asset)'
+      },
+      loop: {
+        stroke: 'var(--c-loop)',
+        fill: 'var(--c-loop-fill)',
+        zoneFill: 'var(--c-loop-zone)',
+        zoneStroke: 'var(--c-loop-zstroke)',
+        bar: 'var(--c-loop)',
+        badgeBg: 'var(--c-loop-badge)',
+        badgeText: 'var(--c-loop)'
+      },
+      accel: {
+        stroke: 'var(--c-accel)',
+        fill: 'var(--c-accel-fill)',
+        zoneFill: 'var(--c-accel-zone)',
+        zoneStroke: 'var(--c-accel-zstroke)',
+        bar: 'var(--c-accel)',
+        badgeBg: 'var(--c-accel-badge)',
+        badgeText: 'var(--c-accel)',
+        dashed: true
+      },
+      neutral: {
+        stroke: 'var(--border-strong)',
+        fill: 'var(--c-neutral-fill)',
+        zoneFill: 'var(--c-neutral-zone)',
+        zoneStroke: 'var(--c-neutral-zstroke)',
+        bar: 'var(--c-neutral)',
+        badgeBg: 'var(--c-neutral-badge)',
+        badgeText: 'var(--muted)'
+      }
+    };
+
+    const EDGE_COLORS = {
+      main: 'var(--muted)',
+      primary: 'var(--c-primary)',
+      pass: 'var(--c-asset)',
+      warn: 'var(--c-gate)',
+      loop: 'var(--c-loop)',
+      accel: 'var(--c-accel)'
+    };
+
+    const CHARTS = [
+      // 1. 复利工程（Compound Engineering）
+      {
+        id: 'compound',
+        module: '模块一 · AI 使用经验',
+        title: '复利工程（Compound Engineering）',
+        subtitle: '每次完成任务，不只交付当期结果，还要把踩过的坑和跑通的方法存进工具箱，让下一次直接站在这次的肩膀上。',
+        width: 1100,
+        height: 540,
+        zones: [
+          { x: 22, y: 20, w: 762, h: 176, label: '单次任务 · 把眼前的活干完', tone: 'neutral' },
+          { x: 22, y: 242, w: 762, h: 274, label: '复利飞轮 · 把经验存成下次直接能用的工具', tone: 'asset' },
+          { x: 814, y: 20, w: 264, h: 496, label: '长期复利效果', tone: 'primary' }
+        ],
+        nodes: [
+          {
+            id: 'c1', x: 44, y: 66, w: 188, h: 102, tone: 'neutral', step: '01',
+            title: '接到真实需求',
+            lines: ['明确要做什么、做到哪步', '面对真实项目的各种限制和坑']
+          },
+          {
+            id: 'c2', x: 294, y: 66, w: 204, h: 102, tone: 'primary', step: '02',
+            title: '摸索试错并跑通',
+            lines: ['边查边试，把流程打通', '先解决眼前的具体难题']
+          },
+          {
+            id: 'c3', x: 560, y: 66, w: 200, h: 102, tone: 'asset', step: '03',
+            title: '交出本次成品',
+            lines: ['当次任务顺利交差', '但如果到此结束，下次还得重来']
+          },
+          {
+            id: 'c4', x: 556, y: 294, w: 208, h: 122, tone: 'gate', step: '04',
+            title: '花几分钟做复盘',
+            lines: ['别让经验烂在聊天记录里', '挑出下次还能用上的做法', '记下踩过的坑和避雷规则']
+          },
+          {
+            id: 'c5', x: 268, y: 276, w: 228, h: 214, tone: 'asset', step: '05',
+            title: '存进团队工具箱',
+            lines: [
+              '• 操作手册（Skill / 固定步骤）',
+              '• 省力脚本（切图 / 录屏 / 检查）',
+              '• 验收清单（模板与质量红线）',
+              '• 正反案例（好坏参考随时翻）',
+              '→ 每干完一票，工具箱厚一层'
+            ]
+          },
+          {
+            id: 'c6', x: 44, y: 294, w: 180, h: 122, tone: 'primary', step: '06',
+            title: '下次开局直接用',
+            lines: ['直接挂载现成手册和脚本', '跳过一大半重复踩坑时间', '在更高起点上再叠新经验']
+          },
+          {
+            id: 'e1', x: 836, y: 74, w: 220, h: 120, tone: 'primary', step: '↓',
+            title: '越做越省事',
+            lines: ['同类活不用每次从头教 AI', '重复步骤交给脚本一键跑', '把时间省下来做创意']
+          },
+          {
+            id: 'e2', x: 836, y: 214, w: 220, h: 120, tone: 'asset', step: '↑',
+            title: '越做越稳',
+            lines: ['踩过的坑变成自动检查项', '同一个错不会反复犯', '作品下限越来越扎实']
+          },
+          {
+            id: 'e3', x: 836, y: 354, w: 220, h: 120, tone: 'gate', step: '∞',
+            title: '个人经验变团队资产',
+            lines: ['能力不再绑在某个聊天窗口', '换新同事、换 AI 都能直接用', '整个团队效率一起拉高']
+          }
+        ],
+        edges: [
+          { pts: [[232, 117], [294, 117]], color: 'main' },
+          { pts: [[498, 117], [560, 117]], color: 'pass', label: '交差', lx: 529, ly: 102 },
+          { pts: [[660, 168], [660, 294]], color: 'warn', label: '收尾多走一步', lx: 660, ly: 220 },
+          { pts: [[556, 350], [496, 350]], color: 'pass', label: '沉淀', lx: 526, ly: 336 },
+          { pts: [[268, 350], [224, 350]], color: 'primary' },
+          {
+            pts: [[134, 294], [134, 218], [396, 218], [396, 168]],
+            color: 'primary', width: 2.4,
+            label: '下次直接复用，越滚越大 ↺', lx: 265, ly: 218
+          },
+          { pts: [[784, 380], [814, 380]], color: 'primary', dashed: true }
+        ],
+        takeaways: [
+          {
+            tag: '核心理念',
+            title: '把 AI 当成可升级的产线，而不是一次性外包',
+            body: '如果只顾着把眼前这次做完，下次换对话还得从零教起；每次收尾留下一块可复用的方法或脚本，后续产出才会越滚越快。'
+          },
+          {
+            tag: '项目实践',
+            title: '从反复手工排障到开局自带工具包',
+            body: '此前在过场制作中碰到的录屏无声、大世界卡顿、多开冲突等难题，均已沉淀为独立脚本与规则，新场次开局即可直接绕过老坑。'
+          },
+          {
+            tag: '日常习惯',
+            title: '花 5 分钟沉淀，省下未来几小时',
+            body: '凡是耗时超过半小时才解决的工程或协作问题，收尾时顺手总结为避坑清单、模板或脚本存入 Skill，经验就能在团队内持续复用。'
+          }
+        ]
+      },
+
+      // 2. 图表工程（Graph Engineering）
+      {
+        id: 'graph',
+        module: '模块一 · AI 使用经验',
+        title: '图表工程（Graph Engineering）',
+        subtitle: '开始一项新工作时，先用图表建立工作流——这不仅是给 AI 看的执行路径，更是帮助策划理顺全流程的机会；只有先吃透全流程，才能指导 AI 制作、定出管用的标准。',
+        width: 1120,
+        height: 552,
+        zones: [
+          { x: 22, y: 20, w: 690, h: 312, label: '新工作起步 · 先用图表把流程理清楚', tone: 'primary' },
+          { x: 742, y: 20, w: 356, h: 312, label: '吃透全流程后的两大关键能力', tone: 'gate' },
+          { x: 22, y: 362, w: 1076, h: 170, label: '为什么必须先画图，再让 AI 动手？', tone: 'neutral' }
+        ],
+        nodes: [
+          {
+            id: 'gr1', x: 44, y: 74, w: 186, h: 122, tone: 'neutral', step: '01',
+            title: '开启一项新工作',
+            lines: ['面对新任务或复杂制作', '先别急着直接让 AI 开干', '把它当成梳理流程的机会']
+          },
+          {
+            id: 'gr2', x: 268, y: 74, w: 200, h: 122, tone: 'primary', step: '02',
+            title: '用图表画出工作流',
+            lines: ['拆清每个阶段与前后顺序', '标明输入、产出和交接点', '分清哪步归人、哪步归 AI']
+          },
+          {
+            id: 'gr3', x: 506, y: 74, w: 186, h: 122, tone: 'asset', step: '03',
+            title: '策划吃透全流程',
+            lines: ['把脑中模糊经验摊平到图上', '提前暴露卡点与漏掉的环节', '真正理顺每一步的前后因果']
+          },
+          {
+            id: 'gr_loop', x: 188, y: 230, w: 460, h: 84, tone: 'loop', step: '低成本补漏',
+            title: '边画边修，比进引擎返工省 10 倍成本',
+            lines: ['图上发现衔接不通或分工不清？直接在纸面上改通，再投入制作']
+          },
+          {
+            id: 'gr4', x: 766, y: 68, w: 308, h: 112, tone: 'primary', step: '能力 A',
+            title: '能够指导 AI 制作',
+            lines: ['给 AI 一张清晰的“施工地图”', '每一步按图推进，不瞎猜不跑偏']
+          },
+          {
+            id: 'gr5', x: 766, y: 200, w: 308, h: 112, tone: 'gate', step: '能力 B',
+            title: '能够给 AI 制定标准',
+            lines: ['看清全流程节点，才知道关卡设在哪', '定出真正切中要害的过关标准']
+          },
+          {
+            id: 'gr_bad', x: 46, y: 412, w: 306, h: 102, tone: 'neutral', step: '无图直干',
+            title: '想到哪改到哪，问题难定位',
+            lines: ['流程全靠口头临时凑，上下游脱节', '出了质量问题，说不清卡在哪个环节']
+          },
+          {
+            id: 'gr_good', x: 398, y: 412, w: 320, h: 102, tone: 'primary', step: '先图后做',
+            title: '人与 AI 共用同一张流程图',
+            lines: ['每个节点的输入、产出和责任人一目了然', '哪里出问题，精准定位到具体环节优化']
+          },
+          {
+            id: 'gr_next', x: 766, y: 412, w: 308, h: 102, tone: 'asset', step: '衔接后续',
+            title: '为循环与标准打好底座',
+            lines: ['节点清楚 → 才能放进循环工程迭代', '关卡清楚 → 才能落成可执行的门禁']
+          }
+        ],
+        edges: [
+          { pts: [[230, 135], [268, 135]], color: 'main' },
+          { pts: [[468, 135], [506, 135]], color: 'pass' },
+          { pts: [[580, 196], [580, 230]], color: 'loop', dashed: true, label: '暴露缺口', lx: 622, ly: 213 },
+          { pts: [[368, 230], [368, 196]], color: 'loop', dashed: true, label: '补全流程', lx: 324, ly: 213 },
+          { pts: [[692, 135], [726, 135], [726, 124], [766, 124]], color: 'primary', width: 2.2 },
+          { pts: [[726, 135], [726, 256], [766, 256]], color: 'warn', width: 2.2 },
+          { pts: [[352, 463], [398, 463]], color: 'primary', label: '升级', lx: 375, ly: 448 },
+          { pts: [[718, 463], [766, 463]], color: 'pass', label: '落地', lx: 742, ly: 448 }
+        ],
+        takeaways: [
+          {
+            tag: '梳理契机',
+            title: '画图本身，就是帮策划把流程想透的过程',
+            body: '很多制作经验平时停留在脑子里的感觉，一旦落成节点图，输入、依赖和交接漏洞立刻一目了然，强迫我们先把事理顺。'
+          },
+          {
+            tag: '指导制作',
+            title: '自己先看清全局，才能指挥 AI 走对路',
+            body: 'AI 擅长在明确轨道上高效执行，但不擅长替人猜全局目标。先有一张清晰的流程地图，指导 AI 制作时才能步步有依据。'
+          },
+          {
+            tag: '制定前提',
+            title: '看不清全流程，就定不出好标准',
+            body: '只有把整条产线的关键节点画出来，才知道哪些地方必须设门禁、哪些成果需要真证据验收，标准才不会流于空泛。'
+          }
+        ]
+      },
+
+      // 3. 循环工程（Loop Engineering）
+      {
+        id: 'loop',
+        module: '模块一 · AI 使用经验',
+        title: '循环工程（Loop Engineering）',
+        subtitle: '依托梳理好的工作流图，不指望一条提示词“抽卡”直接出完美成品，而是让 AI 动手真改、跑起来真看、找独立评审挑刺，一轮轮把质量磨上去。',
+        width: 1120,
+        height: 584,
+        zones: [
+          { x: 244, y: 28, w: 530, h: 416, label: '小步快跑的修改闭环（每轮存备份 · 分数只认最新这一版）', tone: 'loop' }
+        ],
+        nodes: [
+          {
+            id: 'l_in', x: 20, y: 84, w: 186, h: 118, tone: 'asset', step: '前置起点',
+            title: '先画流程图、定及格线',
+            lines: ['先用图表理清全流程节点', '定好各关标准与过关门槛', '放弃“一次抽卡就完美”']
+          },
+          {
+            id: 'l1', x: 274, y: 84, w: 214, h: 118, tone: 'primary', step: '01',
+            title: '动手真改',
+            lines: ['直接改真实文件或镜头轨道', '真正保存并重开确认生效', '不接受“嘴上说改好了”']
+          },
+          {
+            id: 'l2', x: 536, y: 84, w: 214, h: 118, tone: 'primary', step: '02',
+            title: '跑起来真看',
+            lines: ['进实机跑一遍拿一手结果', '录带真声音的完整视频', '标清版本号，防止看错版']
+          },
+          {
+            id: 'l3', x: 536, y: 296, w: 214, h: 122, tone: 'loop', step: '03',
+            title: '独立评审挑刺',
+            lines: ['换个独立 AI 专职看片打分', '不让干活的自己给自己打满分', '写清第几秒哪不对、怎么改']
+          },
+          {
+            id: 'l4', x: 274, y: 296, w: 214, h: 122, tone: 'loop', step: '04',
+            title: '对照问题逐条修',
+            lines: ['优先修最影响体验的大毛病', '把意见拆成明确修改单落地', '顺手查旧问题，防止修新坏旧']
+          },
+          {
+            id: 'l_mid', x: 432, y: 224, w: 156, h: 48, tone: 'neutral', kind: 'pill',
+            title: '每轮留档 · 不吃老本'
+          },
+          {
+            id: 'l_gate', x: 848, y: 297, w: 180, h: 120, tone: 'gate', kind: 'diamond',
+            title: '达到交付标准？',
+            lines: ['高分 · 没硬伤 · 没改坏']
+          },
+          {
+            id: 'l_out', x: 816, y: 84, w: 244, h: 118, tone: 'asset', step: '交付',
+            title: '挑最好的一版交付',
+            lines: ['交出能直接再编辑的真成品', '配上同一版本的完整实机录像', '过关就收手，不盲追虚构满分']
+          },
+          {
+            id: 'l_fuse', x: 244, y: 478, w: 530, h: 86, tone: 'gate', step: '刹车机制',
+            title: '防空转兜底（避免死循环烧时间）',
+            lines: ['连改 2 轮没起色，或同一毛病反复出现 → 立刻停手别盲调，重新找根因、换思路或叫人拍板']
+          }
+        ],
+        edges: [
+          { pts: [[206, 143], [274, 143]], color: 'pass' },
+          { pts: [[488, 143], [536, 143]], color: 'primary' },
+          { pts: [[643, 202], [643, 296]], color: 'primary', label: '一手录像', lx: 643, ly: 249 },
+          { pts: [[750, 357], [848, 357]], color: 'loop', label: '问题清单', lx: 799, ly: 342 },
+          { pts: [[938, 297], [938, 202]], color: 'pass', width: 2.4, label: '过关 (Yes)', lx: 938, ly: 249 },
+          {
+            pts: [[938, 417], [938, 456], [430, 456], [430, 418]],
+            color: 'loop', width: 2.2, dashed: true,
+            label: '没过关 (No) · 拿着问题单进下一轮 ↺', lx: 684, ly: 456
+          },
+          { pts: [[381, 296], [381, 202]], color: 'loop', width: 2.2, label: '进入下一轮', lx: 381, ly: 249 },
+          { pts: [[320, 418], [320, 478]], color: 'warn', dashed: true, label: '卡住了', lx: 290, ly: 446 }
+        ],
+        takeaways: [
+          {
+            tag: '收敛逻辑',
+            title: '用可控的纠错循环，替代“赌一次完美输出”',
+            body: 'AI 单次生成存在波动，但只要接入真实运行反馈（实机录屏、自动校验、独立看片），经过两三轮迭代就能稳定逼近高质量。'
+          },
+          {
+            tag: '角色隔离',
+            title: '制作与验收分离，只认真实画面与声音',
+            body: '干活的 AI 容易对自身改动过于乐观；交由独立评审 AI 完整观看带声音的实机录像，穿帮、口型偏移与节奏问题都能被精准定位。'
+          },
+          {
+            tag: '熔断止损',
+            title: '设置清晰刹车条件，防止原地空转',
+            body: '若连续两轮无实质改善或老问题复发，立即停止盲目微调，转向排查根因、调整策略或由策划直接拍板。'
+          }
+        ]
+      },
+
+      // 4. 制定标准（及四个经验的协同关系）
+      {
+        id: 'standard',
+        module: '模块一 · AI 使用经验',
+        title: '制定标准（及四个经验的协同关系）',
+        subtitle: 'AI 容易“嘴上说完美、一看全穿帮”，是因为缺一把清晰的尺子。把标准定明白，人、干活的 AI 和挑刺的 AI 才能对齐同一套口径。',
+        width: 1120,
+        height: 560,
+        zones: [
+          { x: 22, y: 20, w: 1076, h: 274, label: '怎么给 AI 定一套能落地的标准（4 步）', tone: 'gate' },
+          { x: 22, y: 322, w: 1076, h: 218, label: '方法论全景：四个经验如何协同运转', tone: 'primary' }
+        ],
+        nodes: [
+          {
+            id: 's1', x: 46, y: 74, w: 226, h: 192, tone: 'primary', step: '01',
+            title: '先立规矩和唯一底稿',
+            lines: [
+              '• 说清哪些能动、哪些绝不能改',
+              '• 确立一份公认的“唯一底稿”',
+              '  比如定好的台词站位与参数表',
+              '• 后面画图做片全按底稿走',
+              '• 防止 AI 做到一半自由发挥'
+            ]
+          },
+          {
+            id: 's2', x: 314, y: 74, w: 226, h: 192, tone: 'gate', step: '02',
+            title: '把“好看”拆成打分项',
+            lines: [
+              '• 别只说“做好看点、有电影感”',
+              '• 拆成构图、视线、节奏等具体项',
+              '• 分出“必须修”和“锦上添花”',
+              '• 踩红线一票封顶，不能混过关',
+              '• 定死及格线（如 90 分无硬伤）'
+            ]
+          },
+          {
+            id: 's3', x: 582, y: 74, w: 226, h: 192, tone: 'loop', step: '03',
+            title: '拿真证据，不信自夸',
+            lines: [
+              '• 说清楚什么才算“真做完了”',
+              '• 必须交带真声音的实机录像',
+              '• 资产和录像对应同一版本',
+              '• 截图和口头汇报不能代验收',
+              '• 没来得及验的必须如实标出'
+            ]
+          },
+          {
+            id: 's4', x: 850, y: 74, w: 226, h: 192, tone: 'asset', step: '04',
+            title: '把规则做成自动检查',
+            lines: [
+              '• 别让规范只躺在文档里吃灰',
+              '• 固化成固定模板和检查脚本',
+              '• 漏项或版本对不上自动拦截',
+              '• 砸大成本前强制停下找人确认',
+              '• 人、干活与验收用同一把尺子'
+            ]
+          },
+          {
+            id: 'm1', x: 46, y: 374, w: 226, h: 112, tone: 'primary', step: '画地图',
+            title: '图表工程 (Graph)',
+            lines: ['先用图表吃透全流程', '看清阶段分工与关键节点']
+          },
+          {
+            id: 'm2', x: 314, y: 374, w: 226, h: 112, tone: 'gate', step: '定尺子',
+            title: '制定标准',
+            lines: ['在关键节点定出硬标准', '让 AI 知道往哪使劲']
+          },
+          {
+            id: 'm3', x: 582, y: 374, w: 226, h: 112, tone: 'loop', step: '跑收敛',
+            title: '循环工程 (Loop)',
+            lines: ['照着图和尺子反复看片改', '把波动输出磨成稳成品']
+          },
+          {
+            id: 'm4', x: 850, y: 374, w: 226, h: 112, tone: 'asset', step: '滚雪球',
+            title: '复利工程 (Compound)',
+            lines: ['沉淀跑通的流程与工具', '下次开局更快、底线更稳']
+          }
+        ],
+        edges: [
+          { pts: [[272, 170], [314, 170]], color: 'main' },
+          { pts: [[540, 170], [582, 170]], color: 'main' },
+          { pts: [[808, 170], [850, 170]], color: 'pass' },
+          { pts: [[272, 430], [314, 430]], color: 'primary', width: 2 },
+          { pts: [[540, 430], [582, 430]], color: 'warn', width: 2 },
+          { pts: [[808, 430], [850, 430]], color: 'pass', width: 2 },
+          {
+            pts: [[963, 486], [963, 518], [159, 518], [159, 486]],
+            color: 'primary', width: 2.2, dashed: true,
+            label: '每次实战经验沉淀下来，反向升级流程与标准 ↺', lx: 561, ly: 518
+          }
+        ],
+        takeaways: [
+          {
+            tag: '清晰口径',
+            title: '用具体可观测项，替代模糊的形容词',
+            body: '只说“要有电影感、自然点”很容易被糊弄过关；把观感拆解成视线、构图、节奏和红线指标后，执行与评审才能对齐。'
+          },
+          {
+            tag: '自动卡控',
+            title: '把机械核查交给脚本，让人专注审美决策',
+            body: '版本号是否一致、台词有无遗漏、证据是否齐全，交由自动检查脚本瞬间完成；人的精力集中投入到最值钱的创意拍板中。'
+          },
+          {
+            tag: '四位一体',
+            title: '画地图 → 定尺子 → 跑收敛 → 滚雪球',
+            body: '图表工程理顺全流程，制定标准明确过关线，循环工程把质量磨达标，复利工程把全部成果沉淀复用，形成持续进化的团队能力。'
+          }
+        ]
+      },
+
+      // 5. AI 演出工作流 · 设计篇
+      {
+        id: 'design',
+        module: '模块二 · AI 演出工作流（1/2）',
+        title: 'AI 演出工作流 · 设计篇（Design Phase）',
+        subtitle: '从台本文字到锁死的分镜包：靠「唯一底稿 + 三次策划拍板 + 情绪曲线 + 先主镜后过渡镜」，把大返工消灭在进引擎之前。',
+        width: 1160,
+        height: 656,
+        zones: [
+          { x: 20, y: 20, w: 1120, h: 400, label: 'AI 协作与出图区（整理 · 排调度 · 画曲线 · 出分镜）', tone: 'primary' },
+          { x: 20, y: 446, w: 1120, h: 190, label: '策划 / 导演把关区 · 关键节点停下拍板（没点头不砸下一步成本）', tone: 'gate' },
+          { x: 500, y: 60, w: 248, h: 340, label: '体验节奏打磨', tone: 'loop', dashed: true },
+          { x: 774, y: 60, w: 344, h: 340, label: '分镜两轮出图（统一手绘画风 · 逐张单帧）', tone: 'loop', dashed: true }
+        ],
+        nodes: [
+          {
+            id: 'd1', x: 42, y: 78, w: 190, h: 122, tone: 'neutral', step: '01',
+            title: '吃透台本与参考',
+            lines: ['读懂剧情台本和情绪节点', '看齐角色原图与真实场景', '实看 3A 参考片拆解好在哪']
+          },
+          {
+            id: 'd2', x: 42, y: 254, w: 190, h: 122, tone: 'primary', step: '02',
+            title: '明确这场戏的目标',
+            lines: ['写出演出目标分析报告', '说清角色意图和最关键瞬间', '划出绝不能改的剧情事实']
+          },
+          {
+            id: 'g1', x: 42, y: 492, w: 190, h: 122, tone: 'gate', step: '把关 1',
+            title: '策划拍板演出方向',
+            lines: ['认可情绪重点和核心目标', '方向没对齐，不往后排镜头']
+          },
+          {
+            id: 'd3', x: 274, y: 78, w: 196, h: 122, tone: 'primary', step: '03',
+            title: '看场地、排站位',
+            lines: ['看清场地走位和遮挡物', '画出平面站位与移动路线', '定死镜头朝向、左右不跳轴']
+          },
+          {
+            id: 'd4', x: 274, y: 254, w: 196, h: 122, tone: 'asset', step: '04',
+            title: '锁定演出底稿',
+            lines: ['生成唯一底稿 (DialogueSet)', '统一台词、站位、情绪与动作', '下游画图做片全认这份底稿']
+          },
+          {
+            id: 'g2', x: 274, y: 492, w: 196, h: 122, tone: 'gate', step: '把关 2',
+            title: '确认空间与底稿',
+            lines: ['核对实景站位和镜头朝向', '想加新创意须审批再回写']
+          },
+          {
+            id: 'd5', x: 518, y: 98, w: 212, h: 122, tone: 'primary', step: '05',
+            title: '写分镜表 + 画情绪曲线',
+            lines: ['写出每镜拍谁、景别和氛围', '调用生图真画一张情绪曲线', '一眼看清哪里平淡、哪里爆发']
+          },
+          {
+            id: 'd6', x: 518, y: 260, w: 212, h: 122, tone: 'loop', step: '06',
+            title: '整场顺一遍，不对就调',
+            lines: ['从头顺读，挑出最大体验落差', '每次聚焦调一个关键点', '改完同步更新镜表和曲线图']
+          },
+          {
+            id: 'g3', x: 518, y: 492, w: 212, h: 122, tone: 'gate', step: '把关 3',
+            title: '策划拍板分镜规划',
+            lines: ['对照镜表和情绪曲线审看', '点头后再启动耗时画分镜']
+          },
+          {
+            id: 'd7', x: 794, y: 98, w: 304, h: 122, tone: 'loop', step: '07 · 第一轮',
+            title: '先画关键主镜，立住故事骨架',
+            lines: ['只画决定剧情能不能看懂的关键镜', '重点查长相、服装、朝向、视线穿帮', '主镜硬伤清零后，才准进下一轮']
+          },
+          {
+            id: 'd8', x: 794, y: 260, w: 304, h: 122, tone: 'loop', step: '08 · 第二轮',
+            title: '按缺口补过渡镜，整场过关',
+            lines: ['看相邻主镜哪接不上、缺反应，按需补图', '按播放顺序串通分支选项和结尾退场', '整场静态分镜验收通过']
+          },
+          {
+            id: 'g4', x: 794, y: 492, w: 304, h: 122, tone: 'asset', step: '设计定稿',
+            title: '打包锁定设计 → 转入制作篇',
+            lines: ['交出：锁定底稿 + 分镜规划表', '+ 情绪曲线图 + 逐张手绘分镜', '（非锁视角 CG 可同步接预演/需求单）']
+          }
+        ],
+        edges: [
+          { pts: [[137, 200], [137, 254]], color: 'main' },
+          { pts: [[137, 376], [137, 492]], color: 'warn', label: '停下确认', lx: 137, ly: 433 },
+          { pts: [[232, 553], [253, 553], [253, 139], [274, 139]], color: 'pass', width: 2 },
+          { pts: [[372, 200], [372, 254]], color: 'main' },
+          { pts: [[372, 376], [372, 492]], color: 'warn', label: '锁定底稿', lx: 372, ly: 433 },
+          { pts: [[470, 553], [486, 553], [486, 159], [518, 159]], color: 'pass', width: 2 },
+          { pts: [[584, 220], [584, 260]], color: 'primary', label: '顺读', lx: 562, ly: 240 },
+          { pts: [[664, 260], [664, 220]], color: 'loop', dashed: true, label: '调完重画', lx: 696, ly: 240 },
+          { pts: [[624, 382], [624, 492]], color: 'warn', label: '一起送审', lx: 624, ly: 433 },
+          { pts: [[730, 553], [761, 553], [761, 159], [794, 159]], color: 'pass', width: 2 },
+          { pts: [[890, 220], [890, 260]], color: 'pass', label: '主镜过关', lx: 854, ly: 240 },
+          { pts: [[1016, 260], [1016, 220]], color: 'loop', dashed: true, label: '改主镜重审', lx: 1054, ly: 240 },
+          { pts: [[946, 382], [946, 492]], color: 'pass', width: 2.4, label: '整场分镜过关', lx: 946, ly: 433 }
+        ],
+        takeaways: [
+          {
+            tag: '源头防偏',
+            title: '一份唯一底稿管到底 + 三次关键把关',
+            body: '意图未定不排站位，规划未确认不开画分镜，所有阶段围绕同一份锁定底稿推进，避免下游返工。'
+          },
+          {
+            tag: '体验可视',
+            title: '实画“情绪曲线图”，先控节奏再磨镜头',
+            body: '顺着镜序真实画出情绪与关注度起伏曲线，哪里平淡、哪里需要转折一目了然，改规划同步更新曲线图。'
+          },
+          {
+            tag: '两轮出图',
+            title: '先立关键主镜骨架，再按缺口补过渡镜',
+            body: '第一轮集中打牢决定故事理解的主镜并清零穿帮；第二轮只在相邻衔接存在缺口时按需补图，杜绝凑数废镜。'
+          }
+        ]
+      },
+
+      // 6. AI 演出工作流 · 制作篇
+      {
+        id: 'production',
+        module: '模块二 · AI 演出工作流（2/2）',
+        title: 'AI 演出工作流 · 制作篇（Production Phase）',
+        subtitle: '在真实 UE 引擎里落地成片：大世界切轻量小棚并行提速 + UE 与 AI 视频配合定表演 + 独立 AI 看片循环返修 + 回原图终验交付。',
+        width: 1196,
+        height: 716,
+        zones: [
+          { x: 18, y: 20, w: 252, h: 676, label: '阶段一 · 准备素材与提速', tone: 'accel' },
+          { x: 294, y: 20, w: 294, h: 676, label: '阶段二 · 搭出初版与定表演', tone: 'primary' },
+          { x: 612, y: 20, w: 292, h: 676, label: '阶段三 · 看片打分与循环改', tone: 'loop' },
+          { x: 928, y: 20, w: 250, h: 676, label: '阶段四 · 回原图终验与交付', tone: 'asset' }
+        ],
+        nodes: [
+          {
+            id: 'p1', x: 36, y: 72, w: 216, h: 126, tone: 'primary', step: '01',
+            title: '转成引擎制作清单',
+            lines: ['把设计包转成可执行制作单', '逐句核对动作、配音、口型字幕', '先试写单角色，验通再批量铺']
+          },
+          {
+            id: 'p2', x: 36, y: 254, w: 216, h: 186, tone: 'accel', step: '可选提速',
+            title: '切 1:1 轻量小场地',
+            lines: [
+              '大世界地图太卡加载慢时开启',
+              '• 原图只读提取建筑、光照与地形',
+              '• 独立打开小棚，大幅省显存',
+              '• 实测地面高度误差 ≤ 2 厘米',
+              '• 1:1 原坐标，回原图零偏移'
+            ]
+          },
+          {
+            id: 'p3', x: 36, y: 494, w: 216, h: 174, tone: 'accel', step: '多开并行',
+            title: '多开编辑器同时做',
+            lines: [
+              '• 同时开 2~3 个引擎做不同场',
+              '• 各自写独占目录，绝不打架',
+              '• 承接约 90% 的高频画面调整',
+              '• 录真声音时自动排队防串音'
+            ]
+          },
+          {
+            id: 'p4', x: 312, y: 72, w: 238, h: 124, tone: 'primary', step: '02',
+            title: '搭出 UE 第一版',
+            lines: ['摆好站位、走位、视线和相机', '对齐台词时间、字幕、配音口型', '保存重载，录一版完整回放']
+          },
+          {
+            id: 'p5', x: 312, y: 228, w: 238, h: 102, tone: 'gate', step: '方式选择',
+            title: '要不要用 AI 预演定表演？',
+            lines: ['重点场次先看整场 AI 视频定节奏', '常规场次可直接进动作精修']
+          },
+          {
+            id: 'p6', x: 312, y: 364, w: 238, h: 168, tone: 'gate', step: '人机配合',
+            title: 'Seedance 2.5 整场预演',
+            lines: [
+              '① 策划看 UE 第一版锁死机位构图',
+              '② 按锁定镜头生成整场 AI 表演片',
+              '③ 策划看片定语速、留白和反应',
+              '④ 改机位回①；改表演整镜重生成',
+              '   （严禁拿工具硬 P 视频画面）'
+            ]
+          },
+          {
+            id: 'p7', x: 312, y: 564, w: 238, h: 104, tone: 'primary', step: '03',
+            title: '回修最终版与细挑动作',
+            lines: ['对照定好的视频时间点调停顿', '从动作库精选贴合语意的手势']
+          },
+          {
+            id: 'p8', x: 654, y: 72, w: 234, h: 124, tone: 'primary', step: '04',
+            title: '重载 + 录真声音实机片',
+            lines: ['从硬盘重载，排除内存假生效', '锁定窗口，录真实画面和游戏音', '对齐时间点并绑定版本指纹']
+          },
+          {
+            id: 'p9', x: 654, y: 232, w: 234, h: 126, tone: 'loop', step: '05',
+            title: '独立评审 AI 看片打分',
+            lines: ['另起独立 AI 完整看片听音', '按 10 维度打分，踩红线即封顶', '输出精确到秒的问题单与改法']
+          },
+          {
+            id: 'p10', x: 654, y: 394, w: 234, h: 104, tone: 'gate', step: '过关门禁',
+            title: '总分 ≥90 且没硬伤？',
+            lines: ['无严重缺陷 · 音画证据齐全', '确认之前修好的部分没退步']
+          },
+          {
+            id: 'p11', x: 654, y: 544, w: 234, h: 124, tone: 'loop', step: '06',
+            title: '照着问题单实机返修',
+            lines: ['把每条意见转成明确轨道修改', '实改引擎资产并回读确认', '留好旧版备份 → 重录再送审']
+          },
+          {
+            id: 'p12', x: 944, y: 72, w: 218, h: 156, tone: 'asset', step: '07',
+            title: '回真实大地图核对 10%',
+            lines: ['切回原大世界单开，零位置偏移', '复查脚底贴地、远景和真实光影', '查清没混进任何临时小棚文件']
+          },
+          {
+            id: 'p13', x: 944, y: 274, w: 218, h: 174, tone: 'gate', step: '08',
+            title: '进真实任务实机跑通',
+            lines: ['字幕和序列配置统一写回主表', '从正式任务入口实跑全流程：', '• 真实 NPC 与玩家镜头无缝交接', '• 选项跳转、跳过与恢复操控']
+          },
+          {
+            id: 'p14', x: 944, y: 494, w: 218, h: 174, tone: 'asset', step: '09 · 交付',
+            title: '自动核验 + 正式交付',
+            lines: ['真大地图再录终版确认无回退', '跑自动脚本核对全部文件证据', '交付：随时可再编辑的成品', '+ 同版完整录像 + 简明说明']
+          }
+        ],
+        edges: [
+          { pts: [[144, 198], [144, 254]], color: 'accel', dashed: true, label: '大地图启用', lx: 144, ly: 226 },
+          { pts: [[144, 440], [144, 494]], color: 'accel', dashed: true, label: '小棚就绪', lx: 144, ly: 467 },
+          { pts: [[252, 128], [312, 128]], color: 'main', label: '常规图', lx: 282, ly: 114 },
+          { pts: [[252, 581], [282, 581], [282, 158], [312, 158]], color: 'accel', dashed: true },
+          { pts: [[431, 196], [431, 228]], color: 'main' },
+          { pts: [[431, 330], [431, 364]], color: 'warn', label: '启用预演', lx: 431, ly: 347 },
+          { pts: [[431, 532], [431, 564]], color: 'pass', label: '视频拍板', lx: 431, ly: 548 },
+          { pts: [[550, 279], [573, 279], [573, 608], [550, 608]], color: 'main', dashed: true, label: '跳过', lx: 573, ly: 444 },
+          { pts: [[550, 636], [600, 636], [600, 124], [654, 124]], color: 'primary', width: 2.2 },
+          { pts: [[771, 196], [771, 232]], color: 'primary' },
+          { pts: [[771, 358], [771, 394]], color: 'loop' },
+          { pts: [[771, 498], [771, 544]], color: 'loop', label: '没过关', lx: 771, ly: 521 },
+          {
+            pts: [[654, 606], [631, 606], [631, 160], [654, 160]],
+            color: 'loop', width: 2.3, dashed: true,
+            label: '重录 ↺', lx: 631, ly: 382
+          },
+          { pts: [[888, 446], [916, 446], [916, 150], [944, 150]], color: 'pass', width: 2.4, label: '过关', lx: 916, ly: 298 },
+          { pts: [[1053, 228], [1053, 274]], color: 'pass' },
+          { pts: [[1053, 448], [1053, 494]], color: 'pass' }
+        ],
+        takeaways: [
+          {
+            tag: '并行提速',
+            title: '90% 迭代在 1:1 轻量小棚并行，10% 回原图终验',
+            body: '面对大型开放世界地图，自动切出原坐标轻量场地支持多开同时推进；回迁原大地图时零位置偏移，大幅减少加载等待。'
+          },
+          {
+            tag: '预演协同',
+            title: 'UE 定准空间与机位，AI 视频定准语速与节奏',
+            body: '先由 UE 第一版锁定真实构图，再借 Seedance 2.5 产出整场表演参考供策划批复时间点，最后回修引擎，显著降低沟通成本。'
+          },
+          {
+            tag: '实机门禁',
+            title: '真声音录屏 + 独立评审闭环 + 真实任务实跑',
+            body: '每轮修改均须重载录屏并交由独立评审打分，跨过质量门禁后再回真实大地图完成任务入口、镜头交接与跳过恢复终验。'
+          }
+        ]
+      }
+    ];
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+      }
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function buildRoundedPolyline(pts, r = 10) {
+      if (pts.length < 2) return '';
+      if (pts.length === 2) return `M ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1]}`;
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const prev = pts[i - 1], curr = pts[i], next = pts[i + 1];
+        const v1x = curr[0] - prev[0], v1y = curr[1] - prev[1];
+        const v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+        const len1 = Math.hypot(v1x, v1y), len2 = Math.hypot(v2x, v2y);
+        const rad = Math.min(r, len1 / 2, len2 / 2);
+        const p1x = curr[0] - (v1x / len1) * rad;
+        const p1y = curr[1] - (v1y / len1) * rad;
+        const p2x = curr[0] + (v2x / len2) * rad;
+        const p2y = curr[1] + (v2y / len2) * rad;
+        d += ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${curr[0]} ${curr[1]} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` L ${last[0]} ${last[1]}`;
+      return d;
+    }
+
+    function estimateTextWidth(str, fontSize = 11.5) {
+      let w = 0;
+      for (const ch of str) {
+        w += /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? fontSize : fontSize * 0.58;
+      }
+      return w;
+    }
+
+    function renderFlowchartSVG(chart) {
+      const uid = `svg_${chart.id}_${Math.random().toString(36).slice(2, 7)}`;
+      const svg = el('svg', {
+        viewBox: `0 0 ${chart.width} ${chart.height}`,
+        width: '100%',
+        height: 'auto',
+        xmlns: SVG_NS,
+        style: 'display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;'
+      });
+
+      const defs = el('defs');
+      for (const [key, colorVar] of Object.entries(EDGE_COLORS)) {
+        const marker = el('marker', {
+          id: `${uid}_arrow_${key}`,
+          viewBox: '0 0 10 10',
+          refX: '8.5',
+          refY: '5',
+          markerWidth: '6.5',
+          markerHeight: '6.5',
+          orient: 'auto-start-reverse'
+        });
+        marker.appendChild(el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: colorVar }));
+        defs.appendChild(marker);
+      }
+      svg.appendChild(defs);
+
+      const zoneLayer = el('g');
+      for (const z of (chart.zones || [])) {
+        const t = TONES[z.tone] || TONES.neutral;
+        zoneLayer.appendChild(el('rect', {
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 14, ry: 14,
+          fill: t.zoneFill,
+          stroke: t.zoneStroke,
+          'stroke-width': z.dashed ? 1.5 : 1.3,
+          'stroke-dasharray': z.dashed ? '6 4' : null
+        }));
+
+        const labelW = Math.min(z.w - 24, estimateTextWidth(z.label, 12) + 22);
+        zoneLayer.appendChild(el('rect', {
+          x: z.x + 12, y: z.y + 10, width: labelW, height: 24, rx: 7, ry: 7,
+          fill: t.badgeBg
+        }));
+        zoneLayer.appendChild(el('text', {
+          x: z.x + 23, y: z.y + 26,
+          fill: t.badgeText,
+          'font-size': '12',
+          'font-weight': '700'
+        }, z.label));
+      }
+      svg.appendChild(zoneLayer);
+
+      const edgeLayer = el('g');
+      const edgeLabelLayer = el('g');
+      for (const e of (chart.edges || [])) {
+        const cKey = e.color || 'main';
+        const strokeColor = EDGE_COLORS[cKey] || EDGE_COLORS.main;
+        edgeLayer.appendChild(el('path', {
+          d: buildRoundedPolyline(e.pts, 10),
+          fill: 'none',
+          stroke: strokeColor,
+          'stroke-width': e.width || 1.9,
+          'stroke-dasharray': e.dashed ? '6 4' : null,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'marker-end': `url(#${uid}_arrow_${cKey})`
+        }));
+
+        if (e.label) {
+          const tw = estimateTextWidth(e.label, 11.2) + 14;
+          const th = 21;
+          edgeLabelLayer.appendChild(el('rect', {
+            x: e.lx - tw / 2,
+            y: e.ly - th / 2,
+            width: tw,
+            height: th,
+            rx: 6,
+            ry: 6,
+            fill: 'var(--card)',
+            stroke: strokeColor,
+            'stroke-opacity': '0.45',
+            'stroke-width': 1
+          }));
+          edgeLabelLayer.appendChild(el('text', {
+            x: e.lx,
+            y: e.ly + 4,
+            'text-anchor': 'middle',
+            fill: strokeColor,
+            'font-size': '11.2',
+            'font-weight': '600'
+          }, e.label));
+        }
+      }
+      svg.appendChild(edgeLayer);
+
+      const nodeLayer = el('g');
+      for (const n of (chart.nodes || [])) {
+        const t = TONES[n.tone] || TONES.neutral;
+        const g = el('g', { class: 'node-group' });
+
+        if (n.kind === 'diamond') {
+          const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+          const pts = `${cx},${n.y} ${n.x + n.w},${cy} ${cx},${n.y + n.h} ${n.x},${cy}`;
+          g.appendChild(el('polygon', {
+            points: pts,
+            fill: t.fill,
+            stroke: t.stroke,
+            'stroke-width': 2
+          }));
+          g.appendChild(el('text', {
+            x: cx, y: cy - 4,
+            'text-anchor': 'middle',
+            fill: 'var(--fg)',
+            'font-size': '13.5',
+            'font-weight': '700'
+          }, n.title));
+          (n.lines || []).forEach((line, idx) => {
+            g.appendChild(el('text', {
+              x: cx, y: cy + 16 + idx * 16,
+              'text-anchor': 'middle',
+              fill: 'var(--muted)',
+              'font-size': '11.2',
+              'font-weight': '500'
+            }, line));
+          });
+        } else if (n.kind === 'pill') {
+          g.appendChild(el('rect', {
+            x: n.x, y: n.y, width: n.w, height: n.h, rx: n.h / 2, ry: n.h / 2,
+            fill: 'var(--card)',
+            stroke: 'var(--border-strong)',
+            'stroke-width': 1.2,
+            'stroke-dasharray': '4 3'
+          }));
+          g.appendChild(el('text', {
+            x: n.x + n.w / 2, y: n.y + n.h / 2 + 4.5,
+            'text-anchor': 'middle',
+            fill: 'var(--muted)',
+            'font-size': '11.5',
+            'font-weight': '600'
+          }, n.title));
+        } else {
+          g.appendChild(el('rect', {
+            x: n.x, y: n.y, width: n.w, height: n.h, rx: 11, ry: 11,
+            fill: t.fill,
+            stroke: t.stroke,
+            'stroke-width': 1.6,
+            'stroke-dasharray': t.dashed ? '6 3' : null
+          }));
+          g.appendChild(el('rect', {
+            x: n.x + 1, y: n.y + 10, width: 4, height: n.h - 20, rx: 2, ry: 2,
+            fill: t.bar
+          }));
+
+          let titleY = n.y + 26;
+          if (n.step) {
+            const bw = Math.max(28, estimateTextWidth(n.step, 10.5) + 14);
+            g.appendChild(el('rect', {
+              x: n.x + 14, y: n.y + 10, width: bw, height: 19, rx: 5, ry: 5,
+              fill: t.badgeBg
+            }));
+            g.appendChild(el('text', {
+              x: n.x + 14 + bw / 2, y: n.y + 23,
+              'text-anchor': 'middle',
+              fill: t.badgeText,
+              'font-size': '10.5',
+              'font-weight': '700'
+            }, n.step));
+            titleY = n.y + 47;
+          }
+
+          g.appendChild(el('text', {
+            x: n.x + 14, y: titleY,
+            fill: 'var(--fg)',
+            'font-size': '13.5',
+            'font-weight': '700'
+          }, n.title));
+
+          const startLineY = titleY + 20;
+          const lineStep = 18.5;
+          (n.lines || []).forEach((line, idx) => {
+            g.appendChild(el('text', {
+              x: n.x + 14,
+              y: startLineY + idx * lineStep,
+              fill: 'var(--muted)',
+              'font-size': '11.6',
+              'font-weight': '400'
+            }, line));
+          });
+        }
+
+        nodeLayer.appendChild(g);
+      }
+      svg.appendChild(nodeLayer);
+      svg.appendChild(edgeLabelLayer);
+      return svg;
+    }
+
+    let activeId = 'compound';
+    let isOverview = false;
+
+    function getActiveChart() {
+      return CHARTS.find(c => c.id === activeId) || CHARTS[0];
+    }
+
+    function renderTakeawaysHTML(items) {
+      return items.map(item => `
+        <div class="takeaway-card">
+          <span class="takeaway-tag">${item.tag}</span>
+          <h3 class="takeaway-title">${item.title}</h3>
+          <p class="takeaway-body">${item.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSingle() {
+      const chart = getActiveChart();
+      const idx = CHARTS.findIndex(c => c.id === chart.id);
+
+      document.getElementById('chartBadge').textContent = chart.module;
+      document.getElementById('chartTitle').textContent = chart.title;
+      document.getElementById('chartSubtitle').textContent = chart.subtitle;
+      document.getElementById('chartStepIndicator').textContent = `${idx + 1} / ${CHARTS.length}`;
+
+      const host = document.getElementById('svgHost');
+      host.innerHTML = '';
+      host.appendChild(renderFlowchartSVG(chart));
+
+      document.getElementById('takeawaysPanel').innerHTML = renderTakeawaysHTML(chart.takeaways);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === activeId);
+      });
+    }
+
+    function renderOverview() {
+      const container = document.getElementById('overviewView');
+      container.innerHTML = '';
+      CHARTS.forEach((chart, idx) => {
+        const card = document.createElement('section');
+        card.className = 'overview-card';
+        card.innerHTML = `
+          <div class="overview-head">
+            <div class="info-left">
+              <div class="info-title-row">
+                <span class="module-chip">${chart.module}</span>
+                <h2 class="chart-title">${idx + 1}. ${chart.title}</h2>
+              </div>
+              <p class="chart-subtitle">${chart.subtitle}</p>
+            </div>
+            <button data-focus="${chart.id}" class="btn">展开单页</button>
+          </div>
+          <div class="svg-stage"><div class="svg-host" data-overview-host="${chart.id}"></div></div>
+        `;
+        container.appendChild(card);
+        card.querySelector(`[data-overview-host="${chart.id}"]`).appendChild(renderFlowchartSVG(chart));
+        card.querySelector('[data-focus]').addEventListener('click', () => {
+          activeId = chart.id;
+          toggleOverview(false);
+        });
+      });
+    }
+
+    function buildPrintDeck() {
+      const deck = document.getElementById('printDeck');
+      deck.innerHTML = '';
+      CHARTS.forEach((chart, idx) => {
+        const slide = document.createElement('section');
+        slide.className = 'print-slide';
+        slide.innerHTML = `
+          <div class="info-bar">
+            <div class="info-left">
+              <div class="info-title-row">
+                <span class="module-chip">${chart.module}</span>
+                <h2 class="chart-title">${idx + 1}. ${chart.title}</h2>
+              </div>
+              <p class="chart-subtitle">${chart.subtitle}</p>
+            </div>
+            <span class="step-chip">${idx + 1} / ${CHARTS.length}</span>
+          </div>
+          <div class="svg-stage"><div class="svg-host" data-print-host="${chart.id}"></div></div>
+          <div class="takeaways-grid">${renderTakeawaysHTML(chart.takeaways)}</div>
+        `;
+        deck.appendChild(slide);
+        slide.querySelector(`[data-print-host="${chart.id}"]`).appendChild(renderFlowchartSVG(chart));
+      });
+    }
+
+    function toggleOverview(forceState) {
+      isOverview = typeof forceState === 'boolean' ? forceState : !isOverview;
+      document.getElementById('singleView').classList.toggle('hidden', isOverview);
+      document.getElementById('tabNav').classList.toggle('hidden', isOverview);
+      document.getElementById('pagerControls').classList.toggle('hidden', isOverview);
+      document.getElementById('overviewView').classList.toggle('hidden', !isOverview);
+      document.getElementById('btnOverview').textContent = isOverview ? '返回单页视图' : '全览视图';
+      if (isOverview) {
+        renderOverview();
+      } else {
+        renderSingle();
+      }
+    }
+
+    function stepPage(delta) {
+      const idx = CHARTS.findIndex(c => c.id === activeId);
+      const nextIdx = (idx + delta + CHARTS.length) % CHARTS.length;
+      activeId = CHARTS[nextIdx].id;
+      renderSingle();
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('btnTheme').textContent = theme === 'dark' ? '浅色模式' : '深色模式';
+    }
+
+    // 在暗色宿主环境打开时自动对齐深色；在独立浏览器默认使用高对比浅色投屏主题
+    if (document.documentElement.classList.contains('dark')) {
+      setTheme('dark');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.tab;
+        renderSingle();
+      });
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => stepPage(-1));
+    document.getElementById('btnNext').addEventListener('click', () => stepPage(1));
+    document.getElementById('btnOverview').addEventListener('click', () => toggleOverview());
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme');
+      setTheme(curr === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      document.getElementById('btnFullscreen').textContent = document.fullscreenElement ? '退出全屏' : '全屏演示';
+    });
+
+    window.addEventListener('keydown', (ev) => {
+      if (isOverview) return;
+      if (ev.key === 'ArrowRight' || ev.key === 'PageDown') {
+        ev.preventDefault();
+        stepPage(1);
+      } else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {
+        ev.preventDefault();
+        stepPage(-1);
+      }
+    });
+
+    renderSingle();
+    buildPrintDeck();
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+    if (window !== window.parent) {
+      document.querySelector('.home-link').hidden = true;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1923 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18241f">
+  <meta name="description" content="Yishan 的游戏任务与叙事设计作品集。观看个人游戏片段，了解剧情与 AI 演出的工作方法。">
+  <meta property="og:title" content="Yishan · 任务设计手记">
+  <meta property="og:description" content="游戏里的选择、一路同行的人，以及我做任务设计的方法。">
+  <meta property="og:type" content="website">
+  <title>Yishan · 任务设计手记</title>
+  <link rel="icon" href="media/yishan-mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="media/type/noto-serif-sc-title.ttf">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clips.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#works">跳到游戏作品</a>
+<header class="nav-band">
+  <div class="rail nav-inner">
+    <a class="wordmark" href="#top" aria-label="Yishan 首页"><img src="media/yishan-mark.svg" width="33" height="33" alt="">Yishan</a>
+    <nav aria-label="主导航"><a href="#works">游戏作品</a><a href="#method">工作方法</a><a href="#contact">联系</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="rail hero-inner">
+      <div class="hero-copy">
+        <p class="role">游戏剧情与任务策划</p>
+        <h1 id="title"><span>任务设计</span><span>手记</span></h1>
+        <a class="cta" href="#works">观看游戏作品</a>
+      </div>
+      <figure class="cover">
+        <a class="art-link" href="media/jade-ox.webp" aria-label="查看旷野老牛完整原画">
+          <img class="hero-art" src="media/jade-ox.webp" width="1672" height="941" fetchpriority="high" alt="夕阳下，巨大的老牛半闭着眼衔草，小牛仰头蹭着它的脸颊。两只牛角玉化的深浅不同，蹄边卧着一只野兔。">
+        </a>
+        <figcaption><span><cite>旷野老牛</cite><span class="art-location">白玉京</span></span><span>生物概念原画</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="works" class="works">
+    <div class="rail">
+      <h2 class="section-title">游戏作品</h2>
+      <div class="gallery">
+        <article class="project" id="mist">
+          <figure>
+            <video controls playsinline preload="none" width="968" height="480" poster="media/mist.jpg" aria-label="迷雾之地宣传片节选，约 29 秒" src="media/mist.mp4"></video>
+            <figcaption><span>宣传片节选</span><time datetime="PT28.88S">00:48–01:16.88 ／ 约 29 秒</time></figcaption>
+          </figure>
+          <div class="project-notes">
+            <p class="meta">2024 年个人早期尝试</p>
+            <h3>迷雾之地</h3>
+            <p class="topic">支线任务与剧情分支</p>
+            <p class="copy">一次林间偶遇，把玩家身上的生命药剂变成了一个选择。我想让玩家自己决定，要不要为路上遇见的人付出一点东西。</p>
+          </div>
+        </article>
+        <article class="project" id="oath">
+          <figure>
+            <video controls playsinline preload="none" width="852" height="480" poster="media/oath.jpg" aria-label="破咒誓约宣传片节选，25 秒" src="media/oath.mp4"></video>
+            <figcaption><span>宣传片节选</span><time datetime="PT25S">00:15–00:40 ／ 25 秒</time></figcaption>
+          </figure>
+          <div class="project-notes">
+            <p class="meta">2024 年个人早期尝试</p>
+            <h3>破咒誓约</h3>
+            <p class="topic">同行 NPC 与共同经历</p>
+            <p class="copy">我设计了 NPC 同行系统，让玩家和同伴一起闯过路上的难关。我希望每次过关都成为两人共同的经历，让玩家一点点加深对同伴的感情。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="method" class="method">
+    <div class="rail method-grid">
+      <div>
+        <p class="role">个人工作方法</p>
+        <h2>我怎样用 AI<br>做剧情演出</h2>
+        <p class="intro">做一场戏，我先决定观众这一刻该看谁、该感受到什么。等镜头进了引擎，我会把带声音的实机录像交给独立评审，再决定哪些地方要重做。</p>
+      </div>
+      <div class="process">
+        <h3>从台本到实机，我在哪些地方做判断？</h3>
+        <ol>
+          <li><strong>定演出方向</strong><span>读台本、看参考，确定这场戏的情绪转折。</span></li>
+          <li><strong>确认空间与站位</strong><span>对照场地和角色位置，锁定同一份底稿。</span></li>
+          <li><strong>拍板分镜规划</strong><span>顺一遍情绪曲线，先画关键主镜，再补过渡。</span></li>
+        </ol>
+        <details><summary>我的四项 AI 使用经验</summary>
+          <dl><dt>图表工程</dt><dd>先把流程画出来，找到上下游缺了什么。</dd>
+          <dt>制定标准</dt><dd>把“自然一点”拆成可以回看的视线、构图和节奏。</dd>
+          <dt>循环工程</dt><dd>看片、定位、返修。反复卡在同一处时，由策划重看方向。</dd>
+          <dt>复利工程</dt><dd>把跑通的办法留下来。例如把录屏无声的排查步骤写进工具箱。</dd></dl>
+        </details>
+      </div>
+    </div>
+    <details class="rail workflow-fold" id="workflow">
+      <summary><span class="fold-closed">展开完整方法图解</span><span class="fold-open">收起完整方法图解</span></summary>
+      <!-- workflow:start -->
+      <iframe title="AI 使用经验与演出工作流完整图解" allow="fullscreen" allowfullscreen srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot; data-theme=&quot;light&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;AI 使用经验 &amp; AI 演出工作流&lt;/title&gt;
+  &lt;style&gt;
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* 会议室默认浅色主题：高对比、防反光、投影最清晰 */
+    html[data-theme=&quot;light&quot;] {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --badge-bg: #f1f5f9;
+      --badge-fg: #334155;
+      --dot: rgba(15, 23, 42, 0.08);
+      --hover-bg: rgba(15, 23, 42, 0.05);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+
+      --c-primary: #2563eb;
+      --c-primary-fg: #ffffff;
+      --c-primary-fill: #eff6ff;
+      --c-primary-zone: #f5f9ff;
+      --c-primary-zstroke: #bfdbfe;
+      --c-primary-badge: #dbeafe;
+
+      --c-gate: #d97706;
+      --c-gate-fill: #fffbeb;
+      --c-gate-zone: #fefdf5;
+      --c-gate-zstroke: #fde68a;
+      --c-gate-badge: #fef3c7;
+
+      --c-asset: #059669;
+      --c-asset-fill: #ecfdf5;
+      --c-asset-zone: #f3fcf7;
+      --c-asset-zstroke: #a7f3d0;
+      --c-asset-badge: #d1fae5;
+
+      --c-loop: #7c3aed;
+      --c-loop-fill: #f5f3ff;
+      --c-loop-zone: #faf8ff;
+      --c-loop-zstroke: #ddd6fe;
+      --c-loop-badge: #ede9fe;
+
+      --c-accel: #0891b2;
+      --c-accel-fill: #ecfeff;
+      --c-accel-zone: #f4feff;
+      --c-accel-zstroke: #a5f3fc;
+      --c-accel-badge: #cffafe;
+
+      --c-neutral: #64748b;
+      --c-neutral-fill: #ffffff;
+      --c-neutral-zone: #f8fafc;
+      --c-neutral-zstroke: #cbd5e1;
+      --c-neutral-badge: #f1f5f9;
+    }
+
+    /* 暗灯会议室深色主题 */
+    html[data-theme=&quot;dark&quot;] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --badge-bg: #1e293b;
+      --badge-fg: #cbd5e1;
+      --dot: rgba(255, 255, 255, 0.07);
+      --hover-bg: rgba(255, 255, 255, 0.07);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+
+      --c-primary: #60a5fa;
+      --c-primary-fg: #0b1120;
+      --c-primary-fill: #14233c;
+      --c-primary-zone: #0f1b2e;
+      --c-primary-zstroke: #1e3a5f;
+      --c-primary-badge: #172c4d;
+
+      --c-gate: #fbbf24;
+      --c-gate-fill: #2a2011;
+      --c-gate-zone: #20180d;
+      --c-gate-zstroke: #523b16;
+      --c-gate-badge: #3b2b12;
+
+      --c-asset: #34d399;
+      --c-asset-fill: #0f2922;
+      --c-asset-zone: #0c201b;
+      --c-asset-zstroke: #164e3f;
+      --c-asset-badge: #13382e;
+
+      --c-loop: #a78bfa;
+      --c-loop-fill: #201838;
+      --c-loop-zone: #18132b;
+      --c-loop-zstroke: #3b2a66;
+      --c-loop-badge: #2a1f4a;
+
+      --c-accel: #22d3ee;
+      --c-accel-fill: #0e2832;
+      --c-accel-zone: #0b1f28;
+      --c-accel-zstroke: #164b5c;
+      --c-accel-badge: #113745;
+
+      --c-neutral: #94a3b8;
+      --c-neutral-fill: #161f30;
+      --c-neutral-zone: #0f1625;
+      --c-neutral-zstroke: #334155;
+      --c-neutral-badge: #1e293b;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 顶栏 */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pill-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--c-primary-badge);
+      color: var(--c-primary);
+      border: 1px solid var(--c-primary-zstroke);
+    }
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pager-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--hover-bg);
+    }
+    .btn-primary {
+      background: var(--c-primary);
+      color: var(--c-primary-fg);
+      border-color: var(--c-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--c-primary);
+    }
+
+    /* 双模块导航 */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1.9fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 1080px) {
+      .nav-grid { grid-template-columns: 1fr; }
+    }
+    .nav-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .nav-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 6px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--hover-bg);
+    }
+    .tab-btn.active {
+      background: var(--c-primary);
+      color: var(--c-primary-fg);
+      border-color: var(--c-primary);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    /* 主展示区 */
+    .main-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .info-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 1120px;
+    }
+    .info-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .module-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+    }
+    .chart-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .chart-subtitle {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .step-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    /* SVG 画布 */
+    .svg-stage {
+      background-color: var(--card);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    .svg-host {
+      width: 100%;
+      min-width: 900px;
+    }
+    .legend-bar {
+      margin-top: 10px;
+      padding: 10px 8px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* 解读卡片 */
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .takeaways-grid { grid-template-columns: 1fr; }
+    }
+    .takeaway-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .takeaway-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+    }
+    .takeaway-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.4;
+    }
+    .takeaway-body {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* 全览卡片 */
+    .overview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    svg text { user-select: none; }
+    .node-group { transition: opacity 0.15s ease; }
+
+    /* 打印 / Ctrl+P 另存为 PDF 专属排版：无论当前深浅色，强制输出高对比白底 6 页横向文稿 */
+    .print-deck { display: none; }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      html, html[data-theme=&quot;dark&quot;], html[data-theme=&quot;light&quot;] {
+        --bg: #ffffff;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --fg: #0f172a;
+        --muted: #475569;
+        --badge-bg: #f1f5f9;
+        --badge-fg: #334155;
+        --dot: rgba(15, 23, 42, 0.06);
+        --c-primary: #2563eb;
+        --c-primary-fill: #eff6ff;
+        --c-primary-zone: #f5f9ff;
+        --c-primary-zstroke: #bfdbfe;
+        --c-primary-badge: #dbeafe;
+        --c-gate: #d97706;
+        --c-gate-fill: #fffbeb;
+        --c-gate-zone: #fefdf5;
+        --c-gate-zstroke: #fde68a;
+        --c-gate-badge: #fef3c7;
+        --c-asset: #059669;
+        --c-asset-fill: #ecfdf5;
+        --c-asset-zone: #f3fcf7;
+        --c-asset-zstroke: #a7f3d0;
+        --c-asset-badge: #d1fae5;
+        --c-loop: #7c3aed;
+        --c-loop-fill: #f5f3ff;
+        --c-loop-zone: #faf8ff;
+        --c-loop-zstroke: #ddd6fe;
+        --c-loop-badge: #ede9fe;
+        --c-accel: #0891b2;
+        --c-accel-fill: #ecfeff;
+        --c-accel-zone: #f4feff;
+        --c-accel-zstroke: #a5f3fc;
+        --c-accel-badge: #cffafe;
+        --c-neutral: #64748b;
+        --c-neutral-fill: #ffffff;
+        --c-neutral-zone: #f8fafc;
+        --c-neutral-zstroke: #cbd5e1;
+        --c-neutral-badge: #f1f5f9;
+      }
+      body { background: #ffffff !important; color: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .top-header, .nav-grid, #singleView, #overviewView { display: none !important; }
+      .page-wrap { max-width: none; padding: 0; }
+      .print-deck { display: block !important; }
+      .print-slide {
+        page-break-after: always;
+        break-after: page;
+        padding: 4px 0 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .print-slide:last-child { page-break-after: auto; break-after: auto; }
+      .svg-stage { overflow: visible; padding: 10px; box-shadow: none; }
+      .svg-host { min-width: 0; }
+      .print-slide .svg-host svg { display: block; width: 100%; height: 115mm; }
+      .print-slide .takeaways-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .print-slide .info-bar, .print-slide .takeaway-card { padding: 6px 10px; }
+      .takeaway-card, .info-bar { box-shadow: none; }
+    }
+    .home-link { color: var(--fg); width: fit-content; text-underline-offset: .25em; font-weight: 650; }
+    @media screen and (max-width: 700px) {
+      .page-wrap { padding: 16px; }
+      .page-wrap &gt; *, .nav-group, .main-section &gt; *, .overview-list &gt; * { min-width: 0; }
+      .nav-grid { grid-template-columns: minmax(0,1fr); }
+      .svg-stage { max-width: 100%; box-sizing: border-box; }
+      .svg-stage::before { content: &quot;左右滑动查看完整流程图&quot;; display: block; margin-bottom: .5rem; color: var(--muted); font-size: .9rem; }
+      .btn, .tab-btn { min-height: 38px; font-size: 14px; }
+    }
+    @media print { .home-link { display: none; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;page-wrap&quot;&gt;
+    &lt;a class=&quot;home-link&quot; href=&quot;index.html#method&quot;&gt;返回 Yishan 的任务设计手记&lt;/a&gt;
+    &lt;!-- 顶栏 --&gt;
+    &lt;header class=&quot;top-header&quot;&gt;
+      &lt;div class=&quot;header-left&quot;&gt;
+        &lt;span class=&quot;pill-badge&quot;&gt;团队分享 · AI 协作与制作实践&lt;/span&gt;
+        &lt;h1 class=&quot;page-title&quot;&gt;AI 使用经验 &amp; AI 演出工作流&lt;/h1&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;header-actions&quot;&gt;
+        &lt;div id=&quot;pagerControls&quot; class=&quot;pager-group&quot;&gt;
+          &lt;button id=&quot;btnPrev&quot; class=&quot;btn&quot;&gt;← 上一页&lt;/button&gt;
+          &lt;button id=&quot;btnNext&quot; class=&quot;btn&quot;&gt;下一页 →&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;button id=&quot;btnOverview&quot; class=&quot;btn&quot;&gt;全览视图&lt;/button&gt;
+        &lt;button id=&quot;btnTheme&quot; class=&quot;btn&quot;&gt;深色模式&lt;/button&gt;
+        &lt;button id=&quot;btnPrint&quot; class=&quot;btn&quot;&gt;打印六张图解&lt;/button&gt;
+        &lt;button id=&quot;btnFullscreen&quot; class=&quot;btn btn-primary&quot;&gt;全屏演示&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;!-- 双模块导航 --&gt;
+    &lt;nav id=&quot;tabNav&quot; class=&quot;nav-grid&quot;&gt;
+      &lt;div class=&quot;nav-group&quot;&gt;
+        &lt;span class=&quot;nav-label&quot;&gt;模块一 · AI 使用经验&lt;/span&gt;
+        &lt;button data-tab=&quot;compound&quot; class=&quot;tab-btn active&quot;&gt;1. 复利工程 (Compound)&lt;/button&gt;
+        &lt;button data-tab=&quot;graph&quot; class=&quot;tab-btn&quot;&gt;2. 图表工程 (Graph)&lt;/button&gt;
+        &lt;button data-tab=&quot;loop&quot; class=&quot;tab-btn&quot;&gt;3. 循环工程 (Loop)&lt;/button&gt;
+        &lt;button data-tab=&quot;standard&quot; class=&quot;tab-btn&quot;&gt;4. 制定标准&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;nav-group&quot;&gt;
+        &lt;span class=&quot;nav-label&quot;&gt;模块二 · AI 演出工作流&lt;/span&gt;
+        &lt;button data-tab=&quot;design&quot; class=&quot;tab-btn&quot;&gt;5. 设计篇&lt;/button&gt;
+        &lt;button data-tab=&quot;production&quot; class=&quot;tab-btn&quot;&gt;6. 制作篇&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- 单页展示 --&gt;
+    &lt;main id=&quot;singleView&quot; class=&quot;main-section&quot;&gt;
+      &lt;section class=&quot;info-bar&quot;&gt;
+        &lt;div class=&quot;info-left&quot;&gt;
+          &lt;div class=&quot;info-title-row&quot;&gt;
+            &lt;span id=&quot;chartBadge&quot; class=&quot;module-chip&quot;&gt;&lt;/span&gt;
+            &lt;h2 id=&quot;chartTitle&quot; class=&quot;chart-title&quot;&gt;&lt;/h2&gt;
+          &lt;/div&gt;
+          &lt;p id=&quot;chartSubtitle&quot; class=&quot;chart-subtitle&quot;&gt;&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;span id=&quot;chartStepIndicator&quot; class=&quot;step-chip&quot;&gt;1 / 6&lt;/span&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;svg-stage&quot;&gt;
+        &lt;div id=&quot;svgHost&quot; class=&quot;svg-host&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;legend-bar&quot;&gt;
+          &lt;div class=&quot;legend-items&quot;&gt;
+            &lt;span class=&quot;legend-item&quot;&gt;&lt;span class=&quot;swatch&quot; style=&quot;background:var(--c-primary-fill);border:1.5px solid var(--c-primary)&quot;&gt;&lt;/span&gt;核心执行 / 协作&lt;/span&gt;
+            &lt;span class=&quot;legend-item&quot;&gt;&lt;span class=&quot;swatch&quot; style=&quot;background:var(--c-gate-fill);border:1.5px solid var(--c-gate)&quot;&gt;&lt;/span&gt;策划把关 / 过关检查&lt;/span&gt;
+            &lt;span class=&quot;legend-item&quot;&gt;&lt;span class=&quot;swatch&quot; style=&quot;background:var(--c-asset-fill);border:1.5px solid var(--c-asset)&quot;&gt;&lt;/span&gt;锁定底稿 / 沉淀工具 / 成品&lt;/span&gt;
+            &lt;span class=&quot;legend-item&quot;&gt;&lt;span class=&quot;swatch&quot; style=&quot;background:var(--c-loop-fill);border:1.5px solid var(--c-loop)&quot;&gt;&lt;/span&gt;评审挑刺 / 循环返修&lt;/span&gt;
+            &lt;span class=&quot;legend-item&quot;&gt;&lt;span class=&quot;swatch&quot; style=&quot;background:var(--c-accel-fill);border:1.5px dashed var(--c-accel)&quot;&gt;&lt;/span&gt;可选提速方案&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span&gt;支持键盘 ← / → 或翻页笔切换&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section id=&quot;takeawaysPanel&quot; class=&quot;takeaways-grid&quot;&gt;&lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;!-- 六图全览 --&gt;
+    &lt;main id=&quot;overviewView&quot; class=&quot;overview-list hidden&quot;&gt;&lt;/main&gt;
+
+    &lt;!-- 打印/另存为 PDF 专用 6 页容器 --&gt;
+    &lt;div id=&quot;printDeck&quot; class=&quot;print-deck&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    const TONES = {
+      primary: {
+        stroke: &#x27;var(--c-primary)&#x27;,
+        fill: &#x27;var(--c-primary-fill)&#x27;,
+        zoneFill: &#x27;var(--c-primary-zone)&#x27;,
+        zoneStroke: &#x27;var(--c-primary-zstroke)&#x27;,
+        bar: &#x27;var(--c-primary)&#x27;,
+        badgeBg: &#x27;var(--c-primary-badge)&#x27;,
+        badgeText: &#x27;var(--c-primary)&#x27;
+      },
+      gate: {
+        stroke: &#x27;var(--c-gate)&#x27;,
+        fill: &#x27;var(--c-gate-fill)&#x27;,
+        zoneFill: &#x27;var(--c-gate-zone)&#x27;,
+        zoneStroke: &#x27;var(--c-gate-zstroke)&#x27;,
+        bar: &#x27;var(--c-gate)&#x27;,
+        badgeBg: &#x27;var(--c-gate-badge)&#x27;,
+        badgeText: &#x27;var(--c-gate)&#x27;
+      },
+      asset: {
+        stroke: &#x27;var(--c-asset)&#x27;,
+        fill: &#x27;var(--c-asset-fill)&#x27;,
+        zoneFill: &#x27;var(--c-asset-zone)&#x27;,
+        zoneStroke: &#x27;var(--c-asset-zstroke)&#x27;,
+        bar: &#x27;var(--c-asset)&#x27;,
+        badgeBg: &#x27;var(--c-asset-badge)&#x27;,
+        badgeText: &#x27;var(--c-asset)&#x27;
+      },
+      loop: {
+        stroke: &#x27;var(--c-loop)&#x27;,
+        fill: &#x27;var(--c-loop-fill)&#x27;,
+        zoneFill: &#x27;var(--c-loop-zone)&#x27;,
+        zoneStroke: &#x27;var(--c-loop-zstroke)&#x27;,
+        bar: &#x27;var(--c-loop)&#x27;,
+        badgeBg: &#x27;var(--c-loop-badge)&#x27;,
+        badgeText: &#x27;var(--c-loop)&#x27;
+      },
+      accel: {
+        stroke: &#x27;var(--c-accel)&#x27;,
+        fill: &#x27;var(--c-accel-fill)&#x27;,
+        zoneFill: &#x27;var(--c-accel-zone)&#x27;,
+        zoneStroke: &#x27;var(--c-accel-zstroke)&#x27;,
+        bar: &#x27;var(--c-accel)&#x27;,
+        badgeBg: &#x27;var(--c-accel-badge)&#x27;,
+        badgeText: &#x27;var(--c-accel)&#x27;,
+        dashed: true
+      },
+      neutral: {
+        stroke: &#x27;var(--border-strong)&#x27;,
+        fill: &#x27;var(--c-neutral-fill)&#x27;,
+        zoneFill: &#x27;var(--c-neutral-zone)&#x27;,
+        zoneStroke: &#x27;var(--c-neutral-zstroke)&#x27;,
+        bar: &#x27;var(--c-neutral)&#x27;,
+        badgeBg: &#x27;var(--c-neutral-badge)&#x27;,
+        badgeText: &#x27;var(--muted)&#x27;
+      }
+    };
+
+    const EDGE_COLORS = {
+      main: &#x27;var(--muted)&#x27;,
+      primary: &#x27;var(--c-primary)&#x27;,
+      pass: &#x27;var(--c-asset)&#x27;,
+      warn: &#x27;var(--c-gate)&#x27;,
+      loop: &#x27;var(--c-loop)&#x27;,
+      accel: &#x27;var(--c-accel)&#x27;
+    };
+
+    const CHARTS = [
+      // 1. 复利工程（Compound Engineering）
+      {
+        id: &#x27;compound&#x27;,
+        module: &#x27;模块一 · AI 使用经验&#x27;,
+        title: &#x27;复利工程（Compound Engineering）&#x27;,
+        subtitle: &#x27;每次完成任务，不只交付当期结果，还要把踩过的坑和跑通的方法存进工具箱，让下一次直接站在这次的肩膀上。&#x27;,
+        width: 1100,
+        height: 540,
+        zones: [
+          { x: 22, y: 20, w: 762, h: 176, label: &#x27;单次任务 · 把眼前的活干完&#x27;, tone: &#x27;neutral&#x27; },
+          { x: 22, y: 242, w: 762, h: 274, label: &#x27;复利飞轮 · 把经验存成下次直接能用的工具&#x27;, tone: &#x27;asset&#x27; },
+          { x: 814, y: 20, w: 264, h: 496, label: &#x27;长期复利效果&#x27;, tone: &#x27;primary&#x27; }
+        ],
+        nodes: [
+          {
+            id: &#x27;c1&#x27;, x: 44, y: 66, w: 188, h: 102, tone: &#x27;neutral&#x27;, step: &#x27;01&#x27;,
+            title: &#x27;接到真实需求&#x27;,
+            lines: [&#x27;明确要做什么、做到哪步&#x27;, &#x27;面对真实项目的各种限制和坑&#x27;]
+          },
+          {
+            id: &#x27;c2&#x27;, x: 294, y: 66, w: 204, h: 102, tone: &#x27;primary&#x27;, step: &#x27;02&#x27;,
+            title: &#x27;摸索试错并跑通&#x27;,
+            lines: [&#x27;边查边试，把流程打通&#x27;, &#x27;先解决眼前的具体难题&#x27;]
+          },
+          {
+            id: &#x27;c3&#x27;, x: 560, y: 66, w: 200, h: 102, tone: &#x27;asset&#x27;, step: &#x27;03&#x27;,
+            title: &#x27;交出本次成品&#x27;,
+            lines: [&#x27;当次任务顺利交差&#x27;, &#x27;但如果到此结束，下次还得重来&#x27;]
+          },
+          {
+            id: &#x27;c4&#x27;, x: 556, y: 294, w: 208, h: 122, tone: &#x27;gate&#x27;, step: &#x27;04&#x27;,
+            title: &#x27;花几分钟做复盘&#x27;,
+            lines: [&#x27;别让经验烂在聊天记录里&#x27;, &#x27;挑出下次还能用上的做法&#x27;, &#x27;记下踩过的坑和避雷规则&#x27;]
+          },
+          {
+            id: &#x27;c5&#x27;, x: 268, y: 276, w: 228, h: 214, tone: &#x27;asset&#x27;, step: &#x27;05&#x27;,
+            title: &#x27;存进团队工具箱&#x27;,
+            lines: [
+              &#x27;• 操作手册（Skill / 固定步骤）&#x27;,
+              &#x27;• 省力脚本（切图 / 录屏 / 检查）&#x27;,
+              &#x27;• 验收清单（模板与质量红线）&#x27;,
+              &#x27;• 正反案例（好坏参考随时翻）&#x27;,
+              &#x27;→ 每干完一票，工具箱厚一层&#x27;
+            ]
+          },
+          {
+            id: &#x27;c6&#x27;, x: 44, y: 294, w: 180, h: 122, tone: &#x27;primary&#x27;, step: &#x27;06&#x27;,
+            title: &#x27;下次开局直接用&#x27;,
+            lines: [&#x27;直接挂载现成手册和脚本&#x27;, &#x27;跳过一大半重复踩坑时间&#x27;, &#x27;在更高起点上再叠新经验&#x27;]
+          },
+          {
+            id: &#x27;e1&#x27;, x: 836, y: 74, w: 220, h: 120, tone: &#x27;primary&#x27;, step: &#x27;↓&#x27;,
+            title: &#x27;越做越省事&#x27;,
+            lines: [&#x27;同类活不用每次从头教 AI&#x27;, &#x27;重复步骤交给脚本一键跑&#x27;, &#x27;把时间省下来做创意&#x27;]
+          },
+          {
+            id: &#x27;e2&#x27;, x: 836, y: 214, w: 220, h: 120, tone: &#x27;asset&#x27;, step: &#x27;↑&#x27;,
+            title: &#x27;越做越稳&#x27;,
+            lines: [&#x27;踩过的坑变成自动检查项&#x27;, &#x27;同一个错不会反复犯&#x27;, &#x27;作品下限越来越扎实&#x27;]
+          },
+          {
+            id: &#x27;e3&#x27;, x: 836, y: 354, w: 220, h: 120, tone: &#x27;gate&#x27;, step: &#x27;∞&#x27;,
+            title: &#x27;个人经验变团队资产&#x27;,
+            lines: [&#x27;能力不再绑在某个聊天窗口&#x27;, &#x27;换新同事、换 AI 都能直接用&#x27;, &#x27;整个团队效率一起拉高&#x27;]
+          }
+        ],
+        edges: [
+          { pts: [[232, 117], [294, 117]], color: &#x27;main&#x27; },
+          { pts: [[498, 117], [560, 117]], color: &#x27;pass&#x27;, label: &#x27;交差&#x27;, lx: 529, ly: 102 },
+          { pts: [[660, 168], [660, 294]], color: &#x27;warn&#x27;, label: &#x27;收尾多走一步&#x27;, lx: 660, ly: 220 },
+          { pts: [[556, 350], [496, 350]], color: &#x27;pass&#x27;, label: &#x27;沉淀&#x27;, lx: 526, ly: 336 },
+          { pts: [[268, 350], [224, 350]], color: &#x27;primary&#x27; },
+          {
+            pts: [[134, 294], [134, 218], [396, 218], [396, 168]],
+            color: &#x27;primary&#x27;, width: 2.4,
+            label: &#x27;下次直接复用，越滚越大 ↺&#x27;, lx: 265, ly: 218
+          },
+          { pts: [[784, 380], [814, 380]], color: &#x27;primary&#x27;, dashed: true }
+        ],
+        takeaways: [
+          {
+            tag: &#x27;核心理念&#x27;,
+            title: &#x27;把 AI 当成可升级的产线，而不是一次性外包&#x27;,
+            body: &#x27;如果只顾着把眼前这次做完，下次换对话还得从零教起；每次收尾留下一块可复用的方法或脚本，后续产出才会越滚越快。&#x27;
+          },
+          {
+            tag: &#x27;项目实践&#x27;,
+            title: &#x27;从反复手工排障到开局自带工具包&#x27;,
+            body: &#x27;此前在过场制作中碰到的录屏无声、大世界卡顿、多开冲突等难题，均已沉淀为独立脚本与规则，新场次开局即可直接绕过老坑。&#x27;
+          },
+          {
+            tag: &#x27;日常习惯&#x27;,
+            title: &#x27;花 5 分钟沉淀，省下未来几小时&#x27;,
+            body: &#x27;凡是耗时超过半小时才解决的工程或协作问题，收尾时顺手总结为避坑清单、模板或脚本存入 Skill，经验就能在团队内持续复用。&#x27;
+          }
+        ]
+      },
+
+      // 2. 图表工程（Graph Engineering）
+      {
+        id: &#x27;graph&#x27;,
+        module: &#x27;模块一 · AI 使用经验&#x27;,
+        title: &#x27;图表工程（Graph Engineering）&#x27;,
+        subtitle: &#x27;开始一项新工作时，先用图表建立工作流——这不仅是给 AI 看的执行路径，更是帮助策划理顺全流程的机会；只有先吃透全流程，才能指导 AI 制作、定出管用的标准。&#x27;,
+        width: 1120,
+        height: 552,
+        zones: [
+          { x: 22, y: 20, w: 690, h: 312, label: &#x27;新工作起步 · 先用图表把流程理清楚&#x27;, tone: &#x27;primary&#x27; },
+          { x: 742, y: 20, w: 356, h: 312, label: &#x27;吃透全流程后的两大关键能力&#x27;, tone: &#x27;gate&#x27; },
+          { x: 22, y: 362, w: 1076, h: 170, label: &#x27;为什么必须先画图，再让 AI 动手？&#x27;, tone: &#x27;neutral&#x27; }
+        ],
+        nodes: [
+          {
+            id: &#x27;gr1&#x27;, x: 44, y: 74, w: 186, h: 122, tone: &#x27;neutral&#x27;, step: &#x27;01&#x27;,
+            title: &#x27;开启一项新工作&#x27;,
+            lines: [&#x27;面对新任务或复杂制作&#x27;, &#x27;先别急着直接让 AI 开干&#x27;, &#x27;把它当成梳理流程的机会&#x27;]
+          },
+          {
+            id: &#x27;gr2&#x27;, x: 268, y: 74, w: 200, h: 122, tone: &#x27;primary&#x27;, step: &#x27;02&#x27;,
+            title: &#x27;用图表画出工作流&#x27;,
+            lines: [&#x27;拆清每个阶段与前后顺序&#x27;, &#x27;标明输入、产出和交接点&#x27;, &#x27;分清哪步归人、哪步归 AI&#x27;]
+          },
+          {
+            id: &#x27;gr3&#x27;, x: 506, y: 74, w: 186, h: 122, tone: &#x27;asset&#x27;, step: &#x27;03&#x27;,
+            title: &#x27;策划吃透全流程&#x27;,
+            lines: [&#x27;把脑中模糊经验摊平到图上&#x27;, &#x27;提前暴露卡点与漏掉的环节&#x27;, &#x27;真正理顺每一步的前后因果&#x27;]
+          },
+          {
+            id: &#x27;gr_loop&#x27;, x: 188, y: 230, w: 460, h: 84, tone: &#x27;loop&#x27;, step: &#x27;低成本补漏&#x27;,
+            title: &#x27;边画边修，比进引擎返工省 10 倍成本&#x27;,
+            lines: [&#x27;图上发现衔接不通或分工不清？直接在纸面上改通，再投入制作&#x27;]
+          },
+          {
+            id: &#x27;gr4&#x27;, x: 766, y: 68, w: 308, h: 112, tone: &#x27;primary&#x27;, step: &#x27;能力 A&#x27;,
+            title: &#x27;能够指导 AI 制作&#x27;,
+            lines: [&#x27;给 AI 一张清晰的“施工地图”&#x27;, &#x27;每一步按图推进，不瞎猜不跑偏&#x27;]
+          },
+          {
+            id: &#x27;gr5&#x27;, x: 766, y: 200, w: 308, h: 112, tone: &#x27;gate&#x27;, step: &#x27;能力 B&#x27;,
+            title: &#x27;能够给 AI 制定标准&#x27;,
+            lines: [&#x27;看清全流程节点，才知道关卡设在哪&#x27;, &#x27;定出真正切中要害的过关标准&#x27;]
+          },
+          {
+            id: &#x27;gr_bad&#x27;, x: 46, y: 412, w: 306, h: 102, tone: &#x27;neutral&#x27;, step: &#x27;无图直干&#x27;,
+            title: &#x27;想到哪改到哪，问题难定位&#x27;,
+            lines: [&#x27;流程全靠口头临时凑，上下游脱节&#x27;, &#x27;出了质量问题，说不清卡在哪个环节&#x27;]
+          },
+          {
+            id: &#x27;gr_good&#x27;, x: 398, y: 412, w: 320, h: 102, tone: &#x27;primary&#x27;, step: &#x27;先图后做&#x27;,
+            title: &#x27;人与 AI 共用同一张流程图&#x27;,
+            lines: [&#x27;每个节点的输入、产出和责任人一目了然&#x27;, &#x27;哪里出问题，精准定位到具体环节优化&#x27;]
+          },
+          {
+            id: &#x27;gr_next&#x27;, x: 766, y: 412, w: 308, h: 102, tone: &#x27;asset&#x27;, step: &#x27;衔接后续&#x27;,
+            title: &#x27;为循环与标准打好底座&#x27;,
+            lines: [&#x27;节点清楚 → 才能放进循环工程迭代&#x27;, &#x27;关卡清楚 → 才能落成可执行的门禁&#x27;]
+          }
+        ],
+        edges: [
+          { pts: [[230, 135], [268, 135]], color: &#x27;main&#x27; },
+          { pts: [[468, 135], [506, 135]], color: &#x27;pass&#x27; },
+          { pts: [[580, 196], [580, 230]], color: &#x27;loop&#x27;, dashed: true, label: &#x27;暴露缺口&#x27;, lx: 622, ly: 213 },
+          { pts: [[368, 230], [368, 196]], color: &#x27;loop&#x27;, dashed: true, label: &#x27;补全流程&#x27;, lx: 324, ly: 213 },
+          { pts: [[692, 135], [726, 135], [726, 124], [766, 124]], color: &#x27;primary&#x27;, width: 2.2 },
+          { pts: [[726, 135], [726, 256], [766, 256]], color: &#x27;warn&#x27;, width: 2.2 },
+          { pts: [[352, 463], [398, 463]], color: &#x27;primary&#x27;, label: &#x27;升级&#x27;, lx: 375, ly: 448 },
+          { pts: [[718, 463], [766, 463]], color: &#x27;pass&#x27;, label: &#x27;落地&#x27;, lx: 742, ly: 448 }
+        ],
+        takeaways: [
+          {
+            tag: &#x27;梳理契机&#x27;,
+            title: &#x27;画图本身，就是帮策划把流程想透的过程&#x27;,
+            body: &#x27;很多制作经验平时停留在脑子里的感觉，一旦落成节点图，输入、依赖和交接漏洞立刻一目了然，强迫我们先把事理顺。&#x27;
+          },
+          {
+            tag: &#x27;指导制作&#x27;,
+            title: &#x27;自己先看清全局，才能指挥 AI 走对路&#x27;,
+            body: &#x27;AI 擅长在明确轨道上高效执行，但不擅长替人猜全局目标。先有一张清晰的流程地图，指导 AI 制作时才能步步有依据。&#x27;
+          },
+          {
+            tag: &#x27;制定前提&#x27;,
+            title: &#x27;看不清全流程，就定不出好标准&#x27;,
+            body: &#x27;只有把整条产线的关键节点画出来，才知道哪些地方必须设门禁、哪些成果需要真证据验收，标准才不会流于空泛。&#x27;
+          }
+        ]
+      },
+
+      // 3. 循环工程（Loop Engineering）
+      {
+        id: &#x27;loop&#x27;,
+        module: &#x27;模块一 · AI 使用经验&#x27;,
+        title: &#x27;循环工程（Loop Engineering）&#x27;,
+        subtitle: &#x27;依托梳理好的工作流图，不指望一条提示词“抽卡”直接出完美成品，而是让 AI 动手真改、跑起来真看、找独立评审挑刺，一轮轮把质量磨上去。&#x27;,
+        width: 1120,
+        height: 584,
+        zones: [
+          { x: 244, y: 28, w: 530, h: 416, label: &#x27;小步快跑的修改闭环（每轮存备份 · 分数只认最新这一版）&#x27;, tone: &#x27;loop&#x27; }
+        ],
+        nodes: [
+          {
+            id: &#x27;l_in&#x27;, x: 20, y: 84, w: 186, h: 118, tone: &#x27;asset&#x27;, step: &#x27;前置起点&#x27;,
+            title: &#x27;先画流程图、定及格线&#x27;,
+            lines: [&#x27;先用图表理清全流程节点&#x27;, &#x27;定好各关标准与过关门槛&#x27;, &#x27;放弃“一次抽卡就完美”&#x27;]
+          },
+          {
+            id: &#x27;l1&#x27;, x: 274, y: 84, w: 214, h: 118, tone: &#x27;primary&#x27;, step: &#x27;01&#x27;,
+            title: &#x27;动手真改&#x27;,
+            lines: [&#x27;直接改真实文件或镜头轨道&#x27;, &#x27;真正保存并重开确认生效&#x27;, &#x27;不接受“嘴上说改好了”&#x27;]
+          },
+          {
+            id: &#x27;l2&#x27;, x: 536, y: 84, w: 214, h: 118, tone: &#x27;primary&#x27;, step: &#x27;02&#x27;,
+            title: &#x27;跑起来真看&#x27;,
+            lines: [&#x27;进实机跑一遍拿一手结果&#x27;, &#x27;录带真声音的完整视频&#x27;, &#x27;标清版本号，防止看错版&#x27;]
+          },
+          {
+            id: &#x27;l3&#x27;, x: 536, y: 296, w: 214, h: 122, tone: &#x27;loop&#x27;, step: &#x27;03&#x27;,
+            title: &#x27;独立评审挑刺&#x27;,
+            lines: [&#x27;换个独立 AI 专职看片打分&#x27;, &#x27;不让干活的自己给自己打满分&#x27;, &#x27;写清第几秒哪不对、怎么改&#x27;]
+          },
+          {
+            id: &#x27;l4&#x27;, x: 274, y: 296, w: 214, h: 122, tone: &#x27;loop&#x27;, step: &#x27;04&#x27;,
+            title: &#x27;对照问题逐条修&#x27;,
+            lines: [&#x27;优先修最影响体验的大毛病&#x27;, &#x27;把意见拆成明确修改单落地&#x27;, &#x27;顺手查旧问题，防止修新坏旧&#x27;]
+          },
+          {
+            id: &#x27;l_mid&#x27;, x: 432, y: 224, w: 156, h: 48, tone: &#x27;neutral&#x27;, kind: &#x27;pill&#x27;,
+            title: &#x27;每轮留档 · 不吃老本&#x27;
+          },
+          {
+            id: &#x27;l_gate&#x27;, x: 848, y: 297, w: 180, h: 120, tone: &#x27;gate&#x27;, kind: &#x27;diamond&#x27;,
+            title: &#x27;达到交付标准？&#x27;,
+            lines: [&#x27;高分 · 没硬伤 · 没改坏&#x27;]
+          },
+          {
+            id: &#x27;l_out&#x27;, x: 816, y: 84, w: 244, h: 118, tone: &#x27;asset&#x27;, step: &#x27;交付&#x27;,
+            title: &#x27;挑最好的一版交付&#x27;,
+            lines: [&#x27;交出能直接再编辑的真成品&#x27;, &#x27;配上同一版本的完整实机录像&#x27;, &#x27;过关就收手，不盲追虚构满分&#x27;]
+          },
+          {
+            id: &#x27;l_fuse&#x27;, x: 244, y: 478, w: 530, h: 86, tone: &#x27;gate&#x27;, step: &#x27;刹车机制&#x27;,
+            title: &#x27;防空转兜底（避免死循环烧时间）&#x27;,
+            lines: [&#x27;连改 2 轮没起色，或同一毛病反复出现 → 立刻停手别盲调，重新找根因、换思路或叫人拍板&#x27;]
+          }
+        ],
+        edges: [
+          { pts: [[206, 143], [274, 143]], color: &#x27;pass&#x27; },
+          { pts: [[488, 143], [536, 143]], color: &#x27;primary&#x27; },
+          { pts: [[643, 202], [643, 296]], color: &#x27;primary&#x27;, label: &#x27;一手录像&#x27;, lx: 643, ly: 249 },
+          { pts: [[750, 357], [848, 357]], color: &#x27;loop&#x27;, label: &#x27;问题清单&#x27;, lx: 799, ly: 342 },
+          { pts: [[938, 297], [938, 202]], color: &#x27;pass&#x27;, width: 2.4, label: &#x27;过关 (Yes)&#x27;, lx: 938, ly: 249 },
+          {
+            pts: [[938, 417], [938, 456], [430, 456], [430, 418]],
+            color: &#x27;loop&#x27;, width: 2.2, dashed: true,
+            label: &#x27;没过关 (No) · 拿着问题单进下一轮 ↺&#x27;, lx: 684, ly: 456
+          },
+          { pts: [[381, 296], [381, 202]], color: &#x27;loop&#x27;, width: 2.2, label: &#x27;进入下一轮&#x27;, lx: 381, ly: 249 },
+          { pts: [[320, 418], [320, 478]], color: &#x27;warn&#x27;, dashed: true, label: &#x27;卡住了&#x27;, lx: 290, ly: 446 }
+        ],
+        takeaways: [
+          {
+            tag: &#x27;收敛逻辑&#x27;,
+            title: &#x27;用可控的纠错循环，替代“赌一次完美输出”&#x27;,
+            body: &#x27;AI 单次生成存在波动，但只要接入真实运行反馈（实机录屏、自动校验、独立看片），经过两三轮迭代就能稳定逼近高质量。&#x27;
+          },
+          {
+            tag: &#x27;角色隔离&#x27;,
+            title: &#x27;制作与验收分离，只认真实画面与声音&#x27;,
+            body: &#x27;干活的 AI 容易对自身改动过于乐观；交由独立评审 AI 完整观看带声音的实机录像，穿帮、口型偏移与节奏问题都能被精准定位。&#x27;
+          },
+          {
+            tag: &#x27;熔断止损&#x27;,
+            title: &#x27;设置清晰刹车条件，防止原地空转&#x27;,
+            body: &#x27;若连续两轮无实质改善或老问题复发，立即停止盲目微调，转向排查根因、调整策略或由策划直接拍板。&#x27;
+          }
+        ]
+      },
+
+      // 4. 制定标准（及四个经验的协同关系）
+      {
+        id: &#x27;standard&#x27;,
+        module: &#x27;模块一 · AI 使用经验&#x27;,
+        title: &#x27;制定标准（及四个经验的协同关系）&#x27;,
+        subtitle: &#x27;AI 容易“嘴上说完美、一看全穿帮”，是因为缺一把清晰的尺子。把标准定明白，人、干活的 AI 和挑刺的 AI 才能对齐同一套口径。&#x27;,
+        width: 1120,
+        height: 560,
+        zones: [
+          { x: 22, y: 20, w: 1076, h: 274, label: &#x27;怎么给 AI 定一套能落地的标准（4 步）&#x27;, tone: &#x27;gate&#x27; },
+          { x: 22, y: 322, w: 1076, h: 218, label: &#x27;方法论全景：四个经验如何协同运转&#x27;, tone: &#x27;primary&#x27; }
+        ],
+        nodes: [
+          {
+            id: &#x27;s1&#x27;, x: 46, y: 74, w: 226, h: 192, tone: &#x27;primary&#x27;, step: &#x27;01&#x27;,
+            title: &#x27;先立规矩和唯一底稿&#x27;,
+            lines: [
+              &#x27;• 说清哪些能动、哪些绝不能改&#x27;,
+              &#x27;• 确立一份公认的“唯一底稿”&#x27;,
+              &#x27;  比如定好的台词站位与参数表&#x27;,
+              &#x27;• 后面画图做片全按底稿走&#x27;,
+              &#x27;• 防止 AI 做到一半自由发挥&#x27;
+            ]
+          },
+          {
+            id: &#x27;s2&#x27;, x: 314, y: 74, w: 226, h: 192, tone: &#x27;gate&#x27;, step: &#x27;02&#x27;,
+            title: &#x27;把“好看”拆成打分项&#x27;,
+            lines: [
+              &#x27;• 别只说“做好看点、有电影感”&#x27;,
+              &#x27;• 拆成构图、视线、节奏等具体项&#x27;,
+              &#x27;• 分出“必须修”和“锦上添花”&#x27;,
+              &#x27;• 踩红线一票封顶，不能混过关&#x27;,
+              &#x27;• 定死及格线（如 90 分无硬伤）&#x27;
+            ]
+          },
+          {
+            id: &#x27;s3&#x27;, x: 582, y: 74, w: 226, h: 192, tone: &#x27;loop&#x27;, step: &#x27;03&#x27;,
+            title: &#x27;拿真证据，不信自夸&#x27;,
+            lines: [
+              &#x27;• 说清楚什么才算“真做完了”&#x27;,
+              &#x27;• 必须交带真声音的实机录像&#x27;,
+              &#x27;• 资产和录像对应同一版本&#x27;,
+              &#x27;• 截图和口头汇报不能代验收&#x27;,
+              &#x27;• 没来得及验的必须如实标出&#x27;
+            ]
+          },
+          {
+            id: &#x27;s4&#x27;, x: 850, y: 74, w: 226, h: 192, tone: &#x27;asset&#x27;, step: &#x27;04&#x27;,
+            title: &#x27;把规则做成自动检查&#x27;,
+            lines: [
+              &#x27;• 别让规范只躺在文档里吃灰&#x27;,
+              &#x27;• 固化成固定模板和检查脚本&#x27;,
+              &#x27;• 漏项或版本对不上自动拦截&#x27;,
+              &#x27;• 砸大成本前强制停下找人确认&#x27;,
+              &#x27;• 人、干活与验收用同一把尺子&#x27;
+            ]
+          },
+          {
+            id: &#x27;m1&#x27;, x: 46, y: 374, w: 226, h: 112, tone: &#x27;primary&#x27;, step: &#x27;画地图&#x27;,
+            title: &#x27;图表工程 (Graph)&#x27;,
+            lines: [&#x27;先用图表吃透全流程&#x27;, &#x27;看清阶段分工与关键节点&#x27;]
+          },
+          {
+            id: &#x27;m2&#x27;, x: 314, y: 374, w: 226, h: 112, tone: &#x27;gate&#x27;, step: &#x27;定尺子&#x27;,
+            title: &#x27;制定标准&#x27;,
+            lines: [&#x27;在关键节点定出硬标准&#x27;, &#x27;让 AI 知道往哪使劲&#x27;]
+          },
+          {
+            id: &#x27;m3&#x27;, x: 582, y: 374, w: 226, h: 112, tone: &#x27;loop&#x27;, step: &#x27;跑收敛&#x27;,
+            title: &#x27;循环工程 (Loop)&#x27;,
+            lines: [&#x27;照着图和尺子反复看片改&#x27;, &#x27;把波动输出磨成稳成品&#x27;]
+          },
+          {
+            id: &#x27;m4&#x27;, x: 850, y: 374, w: 226, h: 112, tone: &#x27;asset&#x27;, step: &#x27;滚雪球&#x27;,
+            title: &#x27;复利工程 (Compound)&#x27;,
+            lines: [&#x27;沉淀跑通的流程与工具&#x27;, &#x27;下次开局更快、底线更稳&#x27;]
+          }
+        ],
+        edges: [
+          { pts: [[272, 170], [314, 170]], color: &#x27;main&#x27; },
+          { pts: [[540, 170], [582, 170]], color: &#x27;main&#x27; },
+          { pts: [[808, 170], [850, 170]], color: &#x27;pass&#x27; },
+          { pts: [[272, 430], [314, 430]], color: &#x27;primary&#x27;, width: 2 },
+          { pts: [[540, 430], [582, 430]], color: &#x27;warn&#x27;, width: 2 },
+          { pts: [[808, 430], [850, 430]], color: &#x27;pass&#x27;, width: 2 },
+          {
+            pts: [[963, 486], [963, 518], [159, 518], [159, 486]],
+            color: &#x27;primary&#x27;, width: 2.2, dashed: true,
+            label: &#x27;每次实战经验沉淀下来，反向升级流程与标准 ↺&#x27;, lx: 561, ly: 518
+          }
+        ],
+        takeaways: [
+          {
+            tag: &#x27;清晰口径&#x27;,
+            title: &#x27;用具体可观测项，替代模糊的形容词&#x27;,
+            body: &#x27;只说“要有电影感、自然点”很容易被糊弄过关；把观感拆解成视线、构图、节奏和红线指标后，执行与评审才能对齐。&#x27;
+          },
+          {
+            tag: &#x27;自动卡控&#x27;,
+            title: &#x27;把机械核查交给脚本，让人专注审美决策&#x27;,
+            body: &#x27;版本号是否一致、台词有无遗漏、证据是否齐全，交由自动检查脚本瞬间完成；人的精力集中投入到最值钱的创意拍板中。&#x27;
+          },
+          {
+            tag: &#x27;四位一体&#x27;,
+            title: &#x27;画地图 → 定尺子 → 跑收敛 → 滚雪球&#x27;,
+            body: &#x27;图表工程理顺全流程，制定标准明确过关线，循环工程把质量磨达标，复利工程把全部成果沉淀复用，形成持续进化的团队能力。&#x27;
+          }
+        ]
+      },
+
+      // 5. AI 演出工作流 · 设计篇
+      {
+        id: &#x27;design&#x27;,
+        module: &#x27;模块二 · AI 演出工作流（1/2）&#x27;,
+        title: &#x27;AI 演出工作流 · 设计篇（Design Phase）&#x27;,
+        subtitle: &#x27;从台本文字到锁死的分镜包：靠「唯一底稿 + 三次策划拍板 + 情绪曲线 + 先主镜后过渡镜」，把大返工消灭在进引擎之前。&#x27;,
+        width: 1160,
+        height: 656,
+        zones: [
+          { x: 20, y: 20, w: 1120, h: 400, label: &#x27;AI 协作与出图区（整理 · 排调度 · 画曲线 · 出分镜）&#x27;, tone: &#x27;primary&#x27; },
+          { x: 20, y: 446, w: 1120, h: 190, label: &#x27;策划 / 导演把关区 · 关键节点停下拍板（没点头不砸下一步成本）&#x27;, tone: &#x27;gate&#x27; },
+          { x: 500, y: 60, w: 248, h: 340, label: &#x27;体验节奏打磨&#x27;, tone: &#x27;loop&#x27;, dashed: true },
+          { x: 774, y: 60, w: 344, h: 340, label: &#x27;分镜两轮出图（统一手绘画风 · 逐张单帧）&#x27;, tone: &#x27;loop&#x27;, dashed: true }
+        ],
+        nodes: [
+          {
+            id: &#x27;d1&#x27;, x: 42, y: 78, w: 190, h: 122, tone: &#x27;neutral&#x27;, step: &#x27;01&#x27;,
+            title: &#x27;吃透台本与参考&#x27;,
+            lines: [&#x27;读懂剧情台本和情绪节点&#x27;, &#x27;看齐角色原图与真实场景&#x27;, &#x27;实看 3A 参考片拆解好在哪&#x27;]
+          },
+          {
+            id: &#x27;d2&#x27;, x: 42, y: 254, w: 190, h: 122, tone: &#x27;primary&#x27;, step: &#x27;02&#x27;,
+            title: &#x27;明确这场戏的目标&#x27;,
+            lines: [&#x27;写出演出目标分析报告&#x27;, &#x27;说清角色意图和最关键瞬间&#x27;, &#x27;划出绝不能改的剧情事实&#x27;]
+          },
+          {
+            id: &#x27;g1&#x27;, x: 42, y: 492, w: 190, h: 122, tone: &#x27;gate&#x27;, step: &#x27;把关 1&#x27;,
+            title: &#x27;策划拍板演出方向&#x27;,
+            lines: [&#x27;认可情绪重点和核心目标&#x27;, &#x27;方向没对齐，不往后排镜头&#x27;]
+          },
+          {
+            id: &#x27;d3&#x27;, x: 274, y: 78, w: 196, h: 122, tone: &#x27;primary&#x27;, step: &#x27;03&#x27;,
+            title: &#x27;看场地、排站位&#x27;,
+            lines: [&#x27;看清场地走位和遮挡物&#x27;, &#x27;画出平面站位与移动路线&#x27;, &#x27;定死镜头朝向、左右不跳轴&#x27;]
+          },
+          {
+            id: &#x27;d4&#x27;, x: 274, y: 254, w: 196, h: 122, tone: &#x27;asset&#x27;, step: &#x27;04&#x27;,
+            title: &#x27;锁定演出底稿&#x27;,
+            lines: [&#x27;生成唯一底稿 (DialogueSet)&#x27;, &#x27;统一台词、站位、情绪与动作&#x27;, &#x27;下游画图做片全认这份底稿&#x27;]
+          },
+          {
+            id: &#x27;g2&#x27;, x: 274, y: 492, w: 196, h: 122, tone: &#x27;gate&#x27;, step: &#x27;把关 2&#x27;,
+            title: &#x27;确认空间与底稿&#x27;,
+            lines: [&#x27;核对实景站位和镜头朝向&#x27;, &#x27;想加新创意须审批再回写&#x27;]
+          },
+          {
+            id: &#x27;d5&#x27;, x: 518, y: 98, w: 212, h: 122, tone: &#x27;primary&#x27;, step: &#x27;05&#x27;,
+            title: &#x27;写分镜表 + 画情绪曲线&#x27;,
+            lines: [&#x27;写出每镜拍谁、景别和氛围&#x27;, &#x27;调用生图真画一张情绪曲线&#x27;, &#x27;一眼看清哪里平淡、哪里爆发&#x27;]
+          },
+          {
+            id: &#x27;d6&#x27;, x: 518, y: 260, w: 212, h: 122, tone: &#x27;loop&#x27;, step: &#x27;06&#x27;,
+            title: &#x27;整场顺一遍，不对就调&#x27;,
+            lines: [&#x27;从头顺读，挑出最大体验落差&#x27;, &#x27;每次聚焦调一个关键点&#x27;, &#x27;改完同步更新镜表和曲线图&#x27;]
+          },
+          {
+            id: &#x27;g3&#x27;, x: 518, y: 492, w: 212, h: 122, tone: &#x27;gate&#x27;, step: &#x27;把关 3&#x27;,
+            title: &#x27;策划拍板分镜规划&#x27;,
+            lines: [&#x27;对照镜表和情绪曲线审看&#x27;, &#x27;点头后再启动耗时画分镜&#x27;]
+          },
+          {
+            id: &#x27;d7&#x27;, x: 794, y: 98, w: 304, h: 122, tone: &#x27;loop&#x27;, step: &#x27;07 · 第一轮&#x27;,
+            title: &#x27;先画关键主镜，立住故事骨架&#x27;,
+            lines: [&#x27;只画决定剧情能不能看懂的关键镜&#x27;, &#x27;重点查长相、服装、朝向、视线穿帮&#x27;, &#x27;主镜硬伤清零后，才准进下一轮&#x27;]
+          },
+          {
+            id: &#x27;d8&#x27;, x: 794, y: 260, w: 304, h: 122, tone: &#x27;loop&#x27;, step: &#x27;08 · 第二轮&#x27;,
+            title: &#x27;按缺口补过渡镜，整场过关&#x27;,
+            lines: [&#x27;看相邻主镜哪接不上、缺反应，按需补图&#x27;, &#x27;按播放顺序串通分支选项和结尾退场&#x27;, &#x27;整场静态分镜验收通过&#x27;]
+          },
+          {
+            id: &#x27;g4&#x27;, x: 794, y: 492, w: 304, h: 122, tone: &#x27;asset&#x27;, step: &#x27;设计定稿&#x27;,
+            title: &#x27;打包锁定设计 → 转入制作篇&#x27;,
+            lines: [&#x27;交出：锁定底稿 + 分镜规划表&#x27;, &#x27;+ 情绪曲线图 + 逐张手绘分镜&#x27;, &#x27;（非锁视角 CG 可同步接预演/需求单）&#x27;]
+          }
+        ],
+        edges: [
+          { pts: [[137, 200], [137, 254]], color: &#x27;main&#x27; },
+          { pts: [[137, 376], [137, 492]], color: &#x27;warn&#x27;, label: &#x27;停下确认&#x27;, lx: 137, ly: 433 },
+          { pts: [[232, 553], [253, 553], [253, 139], [274, 139]], color: &#x27;pass&#x27;, width: 2 },
+          { pts: [[372, 200], [372, 254]], color: &#x27;main&#x27; },
+          { pts: [[372, 376], [372, 492]], color: &#x27;warn&#x27;, label: &#x27;锁定底稿&#x27;, lx: 372, ly: 433 },
+          { pts: [[470, 553], [486, 553], [486, 159], [518, 159]], color: &#x27;pass&#x27;, width: 2 },
+          { pts: [[584, 220], [584, 260]], color: &#x27;primary&#x27;, label: &#x27;顺读&#x27;, lx: 562, ly: 240 },
+          { pts: [[664, 260], [664, 220]], color: &#x27;loop&#x27;, dashed: true, label: &#x27;调完重画&#x27;, lx: 696, ly: 240 },
+          { pts: [[624, 382], [624, 492]], color: &#x27;warn&#x27;, label: &#x27;一起送审&#x27;, lx: 624, ly: 433 },
+          { pts: [[730, 553], [761, 553], [761, 159], [794, 159]], color: &#x27;pass&#x27;, width: 2 },
+          { pts: [[890, 220], [890, 260]], color: &#x27;pass&#x27;, label: &#x27;主镜过关&#x27;, lx: 854, ly: 240 },
+          { pts: [[1016, 260], [1016, 220]], color: &#x27;loop&#x27;, dashed: true, label: &#x27;改主镜重审&#x27;, lx: 1054, ly: 240 },
+          { pts: [[946, 382], [946, 492]], color: &#x27;pass&#x27;, width: 2.4, label: &#x27;整场分镜过关&#x27;, lx: 946, ly: 433 }
+        ],
+        takeaways: [
+          {
+            tag: &#x27;源头防偏&#x27;,
+            title: &#x27;一份唯一底稿管到底 + 三次关键把关&#x27;,
+            body: &#x27;意图未定不排站位，规划未确认不开画分镜，所有阶段围绕同一份锁定底稿推进，避免下游返工。&#x27;
+          },
+          {
+            tag: &#x27;体验可视&#x27;,
+            title: &#x27;实画“情绪曲线图”，先控节奏再磨镜头&#x27;,
+            body: &#x27;顺着镜序真实画出情绪与关注度起伏曲线，哪里平淡、哪里需要转折一目了然，改规划同步更新曲线图。&#x27;
+          },
+          {
+            tag: &#x27;两轮出图&#x27;,
+            title: &#x27;先立关键主镜骨架，再按缺口补过渡镜&#x27;,
+            body: &#x27;第一轮集中打牢决定故事理解的主镜并清零穿帮；第二轮只在相邻衔接存在缺口时按需补图，杜绝凑数废镜。&#x27;
+          }
+        ]
+      },
+
+      // 6. AI 演出工作流 · 制作篇
+      {
+        id: &#x27;production&#x27;,
+        module: &#x27;模块二 · AI 演出工作流（2/2）&#x27;,
+        title: &#x27;AI 演出工作流 · 制作篇（Production Phase）&#x27;,
+        subtitle: &#x27;在真实 UE 引擎里落地成片：大世界切轻量小棚并行提速 + UE 与 AI 视频配合定表演 + 独立 AI 看片循环返修 + 回原图终验交付。&#x27;,
+        width: 1196,
+        height: 716,
+        zones: [
+          { x: 18, y: 20, w: 252, h: 676, label: &#x27;阶段一 · 准备素材与提速&#x27;, tone: &#x27;accel&#x27; },
+          { x: 294, y: 20, w: 294, h: 676, label: &#x27;阶段二 · 搭出初版与定表演&#x27;, tone: &#x27;primary&#x27; },
+          { x: 612, y: 20, w: 292, h: 676, label: &#x27;阶段三 · 看片打分与循环改&#x27;, tone: &#x27;loop&#x27; },
+          { x: 928, y: 20, w: 250, h: 676, label: &#x27;阶段四 · 回原图终验与交付&#x27;, tone: &#x27;asset&#x27; }
+        ],
+        nodes: [
+          {
+            id: &#x27;p1&#x27;, x: 36, y: 72, w: 216, h: 126, tone: &#x27;primary&#x27;, step: &#x27;01&#x27;,
+            title: &#x27;转成引擎制作清单&#x27;,
+            lines: [&#x27;把设计包转成可执行制作单&#x27;, &#x27;逐句核对动作、配音、口型字幕&#x27;, &#x27;先试写单角色，验通再批量铺&#x27;]
+          },
+          {
+            id: &#x27;p2&#x27;, x: 36, y: 254, w: 216, h: 186, tone: &#x27;accel&#x27;, step: &#x27;可选提速&#x27;,
+            title: &#x27;切 1:1 轻量小场地&#x27;,
+            lines: [
+              &#x27;大世界地图太卡加载慢时开启&#x27;,
+              &#x27;• 原图只读提取建筑、光照与地形&#x27;,
+              &#x27;• 独立打开小棚，大幅省显存&#x27;,
+              &#x27;• 实测地面高度误差 ≤ 2 厘米&#x27;,
+              &#x27;• 1:1 原坐标，回原图零偏移&#x27;
+            ]
+          },
+          {
+            id: &#x27;p3&#x27;, x: 36, y: 494, w: 216, h: 174, tone: &#x27;accel&#x27;, step: &#x27;多开并行&#x27;,
+            title: &#x27;多开编辑器同时做&#x27;,
+            lines: [
+              &#x27;• 同时开 2~3 个引擎做不同场&#x27;,
+              &#x27;• 各自写独占目录，绝不打架&#x27;,
+              &#x27;• 承接约 90% 的高频画面调整&#x27;,
+              &#x27;• 录真声音时自动排队防串音&#x27;
+            ]
+          },
+          {
+            id: &#x27;p4&#x27;, x: 312, y: 72, w: 238, h: 124, tone: &#x27;primary&#x27;, step: &#x27;02&#x27;,
+            title: &#x27;搭出 UE 第一版&#x27;,
+            lines: [&#x27;摆好站位、走位、视线和相机&#x27;, &#x27;对齐台词时间、字幕、配音口型&#x27;, &#x27;保存重载，录一版完整回放&#x27;]
+          },
+          {
+            id: &#x27;p5&#x27;, x: 312, y: 228, w: 238, h: 102, tone: &#x27;gate&#x27;, step: &#x27;方式选择&#x27;,
+            title: &#x27;要不要用 AI 预演定表演？&#x27;,
+            lines: [&#x27;重点场次先看整场 AI 视频定节奏&#x27;, &#x27;常规场次可直接进动作精修&#x27;]
+          },
+          {
+            id: &#x27;p6&#x27;, x: 312, y: 364, w: 238, h: 168, tone: &#x27;gate&#x27;, step: &#x27;人机配合&#x27;,
+            title: &#x27;Seedance 2.5 整场预演&#x27;,
+            lines: [
+              &#x27;① 策划看 UE 第一版锁死机位构图&#x27;,
+              &#x27;② 按锁定镜头生成整场 AI 表演片&#x27;,
+              &#x27;③ 策划看片定语速、留白和反应&#x27;,
+              &#x27;④ 改机位回①；改表演整镜重生成&#x27;,
+              &#x27;   （严禁拿工具硬 P 视频画面）&#x27;
+            ]
+          },
+          {
+            id: &#x27;p7&#x27;, x: 312, y: 564, w: 238, h: 104, tone: &#x27;primary&#x27;, step: &#x27;03&#x27;,
+            title: &#x27;回修最终版与细挑动作&#x27;,
+            lines: [&#x27;对照定好的视频时间点调停顿&#x27;, &#x27;从动作库精选贴合语意的手势&#x27;]
+          },
+          {
+            id: &#x27;p8&#x27;, x: 654, y: 72, w: 234, h: 124, tone: &#x27;primary&#x27;, step: &#x27;04&#x27;,
+            title: &#x27;重载 + 录真声音实机片&#x27;,
+            lines: [&#x27;从硬盘重载，排除内存假生效&#x27;, &#x27;锁定窗口，录真实画面和游戏音&#x27;, &#x27;对齐时间点并绑定版本指纹&#x27;]
+          },
+          {
+            id: &#x27;p9&#x27;, x: 654, y: 232, w: 234, h: 126, tone: &#x27;loop&#x27;, step: &#x27;05&#x27;,
+            title: &#x27;独立评审 AI 看片打分&#x27;,
+            lines: [&#x27;另起独立 AI 完整看片听音&#x27;, &#x27;按 10 维度打分，踩红线即封顶&#x27;, &#x27;输出精确到秒的问题单与改法&#x27;]
+          },
+          {
+            id: &#x27;p10&#x27;, x: 654, y: 394, w: 234, h: 104, tone: &#x27;gate&#x27;, step: &#x27;过关门禁&#x27;,
+            title: &#x27;总分 ≥90 且没硬伤？&#x27;,
+            lines: [&#x27;无严重缺陷 · 音画证据齐全&#x27;, &#x27;确认之前修好的部分没退步&#x27;]
+          },
+          {
+            id: &#x27;p11&#x27;, x: 654, y: 544, w: 234, h: 124, tone: &#x27;loop&#x27;, step: &#x27;06&#x27;,
+            title: &#x27;照着问题单实机返修&#x27;,
+            lines: [&#x27;把每条意见转成明确轨道修改&#x27;, &#x27;实改引擎资产并回读确认&#x27;, &#x27;留好旧版备份 → 重录再送审&#x27;]
+          },
+          {
+            id: &#x27;p12&#x27;, x: 944, y: 72, w: 218, h: 156, tone: &#x27;asset&#x27;, step: &#x27;07&#x27;,
+            title: &#x27;回真实大地图核对 10%&#x27;,
+            lines: [&#x27;切回原大世界单开，零位置偏移&#x27;, &#x27;复查脚底贴地、远景和真实光影&#x27;, &#x27;查清没混进任何临时小棚文件&#x27;]
+          },
+          {
+            id: &#x27;p13&#x27;, x: 944, y: 274, w: 218, h: 174, tone: &#x27;gate&#x27;, step: &#x27;08&#x27;,
+            title: &#x27;进真实任务实机跑通&#x27;,
+            lines: [&#x27;字幕和序列配置统一写回主表&#x27;, &#x27;从正式任务入口实跑全流程：&#x27;, &#x27;• 真实 NPC 与玩家镜头无缝交接&#x27;, &#x27;• 选项跳转、跳过与恢复操控&#x27;]
+          },
+          {
+            id: &#x27;p14&#x27;, x: 944, y: 494, w: 218, h: 174, tone: &#x27;asset&#x27;, step: &#x27;09 · 交付&#x27;,
+            title: &#x27;自动核验 + 正式交付&#x27;,
+            lines: [&#x27;真大地图再录终版确认无回退&#x27;, &#x27;跑自动脚本核对全部文件证据&#x27;, &#x27;交付：随时可再编辑的成品&#x27;, &#x27;+ 同版完整录像 + 简明说明&#x27;]
+          }
+        ],
+        edges: [
+          { pts: [[144, 198], [144, 254]], color: &#x27;accel&#x27;, dashed: true, label: &#x27;大地图启用&#x27;, lx: 144, ly: 226 },
+          { pts: [[144, 440], [144, 494]], color: &#x27;accel&#x27;, dashed: true, label: &#x27;小棚就绪&#x27;, lx: 144, ly: 467 },
+          { pts: [[252, 128], [312, 128]], color: &#x27;main&#x27;, label: &#x27;常规图&#x27;, lx: 282, ly: 114 },
+          { pts: [[252, 581], [282, 581], [282, 158], [312, 158]], color: &#x27;accel&#x27;, dashed: true },
+          { pts: [[431, 196], [431, 228]], color: &#x27;main&#x27; },
+          { pts: [[431, 330], [431, 364]], color: &#x27;warn&#x27;, label: &#x27;启用预演&#x27;, lx: 431, ly: 347 },
+          { pts: [[431, 532], [431, 564]], color: &#x27;pass&#x27;, label: &#x27;视频拍板&#x27;, lx: 431, ly: 548 },
+          { pts: [[550, 279], [573, 279], [573, 608], [550, 608]], color: &#x27;main&#x27;, dashed: true, label: &#x27;跳过&#x27;, lx: 573, ly: 444 },
+          { pts: [[550, 636], [600, 636], [600, 124], [654, 124]], color: &#x27;primary&#x27;, width: 2.2 },
+          { pts: [[771, 196], [771, 232]], color: &#x27;primary&#x27; },
+          { pts: [[771, 358], [771, 394]], color: &#x27;loop&#x27; },
+          { pts: [[771, 498], [771, 544]], color: &#x27;loop&#x27;, label: &#x27;没过关&#x27;, lx: 771, ly: 521 },
+          {
+            pts: [[654, 606], [631, 606], [631, 160], [654, 160]],
+            color: &#x27;loop&#x27;, width: 2.3, dashed: true,
+            label: &#x27;重录 ↺&#x27;, lx: 631, ly: 382
+          },
+          { pts: [[888, 446], [916, 446], [916, 150], [944, 150]], color: &#x27;pass&#x27;, width: 2.4, label: &#x27;过关&#x27;, lx: 916, ly: 298 },
+          { pts: [[1053, 228], [1053, 274]], color: &#x27;pass&#x27; },
+          { pts: [[1053, 448], [1053, 494]], color: &#x27;pass&#x27; }
+        ],
+        takeaways: [
+          {
+            tag: &#x27;并行提速&#x27;,
+            title: &#x27;90% 迭代在 1:1 轻量小棚并行，10% 回原图终验&#x27;,
+            body: &#x27;面对大型开放世界地图，自动切出原坐标轻量场地支持多开同时推进；回迁原大地图时零位置偏移，大幅减少加载等待。&#x27;
+          },
+          {
+            tag: &#x27;预演协同&#x27;,
+            title: &#x27;UE 定准空间与机位，AI 视频定准语速与节奏&#x27;,
+            body: &#x27;先由 UE 第一版锁定真实构图，再借 Seedance 2.5 产出整场表演参考供策划批复时间点，最后回修引擎，显著降低沟通成本。&#x27;
+          },
+          {
+            tag: &#x27;实机门禁&#x27;,
+            title: &#x27;真声音录屏 + 独立评审闭环 + 真实任务实跑&#x27;,
+            body: &#x27;每轮修改均须重载录屏并交由独立评审打分，跨过质量门禁后再回真实大地图完成任务入口、镜头交接与跳过恢复终验。&#x27;
+          }
+        ]
+      }
+    ];
+
+    const SVG_NS = &#x27;http://www.w3.org/2000/svg&#x27;;
+
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== undefined &amp;&amp; v !== null) node.setAttribute(k, String(v));
+      }
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function buildRoundedPolyline(pts, r = 10) {
+      if (pts.length &lt; 2) return &#x27;&#x27;;
+      if (pts.length === 2) return `M ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1]}`;
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i &lt; pts.length - 1; i++) {
+        const prev = pts[i - 1], curr = pts[i], next = pts[i + 1];
+        const v1x = curr[0] - prev[0], v1y = curr[1] - prev[1];
+        const v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+        const len1 = Math.hypot(v1x, v1y), len2 = Math.hypot(v2x, v2y);
+        const rad = Math.min(r, len1 / 2, len2 / 2);
+        const p1x = curr[0] - (v1x / len1) * rad;
+        const p1y = curr[1] - (v1y / len1) * rad;
+        const p2x = curr[0] + (v2x / len2) * rad;
+        const p2y = curr[1] + (v2y / len2) * rad;
+        d += ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${curr[0]} ${curr[1]} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` L ${last[0]} ${last[1]}`;
+      return d;
+    }
+
+    function estimateTextWidth(str, fontSize = 11.5) {
+      let w = 0;
+      for (const ch of str) {
+        w += /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? fontSize : fontSize * 0.58;
+      }
+      return w;
+    }
+
+    function renderFlowchartSVG(chart) {
+      const uid = `svg_${chart.id}_${Math.random().toString(36).slice(2, 7)}`;
+      const svg = el(&#x27;svg&#x27;, {
+        viewBox: `0 0 ${chart.width} ${chart.height}`,
+        width: &#x27;100%&#x27;,
+        height: &#x27;auto&#x27;,
+        xmlns: SVG_NS,
+        style: &#x27;display:block;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;&#x27;
+      });
+
+      const defs = el(&#x27;defs&#x27;);
+      for (const [key, colorVar] of Object.entries(EDGE_COLORS)) {
+        const marker = el(&#x27;marker&#x27;, {
+          id: `${uid}_arrow_${key}`,
+          viewBox: &#x27;0 0 10 10&#x27;,
+          refX: &#x27;8.5&#x27;,
+          refY: &#x27;5&#x27;,
+          markerWidth: &#x27;6.5&#x27;,
+          markerHeight: &#x27;6.5&#x27;,
+          orient: &#x27;auto-start-reverse&#x27;
+        });
+        marker.appendChild(el(&#x27;path&#x27;, { d: &#x27;M 0 1.2 L 9 5 L 0 8.8 z&#x27;, fill: colorVar }));
+        defs.appendChild(marker);
+      }
+      svg.appendChild(defs);
+
+      const zoneLayer = el(&#x27;g&#x27;);
+      for (const z of (chart.zones || [])) {
+        const t = TONES[z.tone] || TONES.neutral;
+        zoneLayer.appendChild(el(&#x27;rect&#x27;, {
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 14, ry: 14,
+          fill: t.zoneFill,
+          stroke: t.zoneStroke,
+          &#x27;stroke-width&#x27;: z.dashed ? 1.5 : 1.3,
+          &#x27;stroke-dasharray&#x27;: z.dashed ? &#x27;6 4&#x27; : null
+        }));
+
+        const labelW = Math.min(z.w - 24, estimateTextWidth(z.label, 12) + 22);
+        zoneLayer.appendChild(el(&#x27;rect&#x27;, {
+          x: z.x + 12, y: z.y + 10, width: labelW, height: 24, rx: 7, ry: 7,
+          fill: t.badgeBg
+        }));
+        zoneLayer.appendChild(el(&#x27;text&#x27;, {
+          x: z.x + 23, y: z.y + 26,
+          fill: t.badgeText,
+          &#x27;font-size&#x27;: &#x27;12&#x27;,
+          &#x27;font-weight&#x27;: &#x27;700&#x27;
+        }, z.label));
+      }
+      svg.appendChild(zoneLayer);
+
+      const edgeLayer = el(&#x27;g&#x27;);
+      const edgeLabelLayer = el(&#x27;g&#x27;);
+      for (const e of (chart.edges || [])) {
+        const cKey = e.color || &#x27;main&#x27;;
+        const strokeColor = EDGE_COLORS[cKey] || EDGE_COLORS.main;
+        edgeLayer.appendChild(el(&#x27;path&#x27;, {
+          d: buildRoundedPolyline(e.pts, 10),
+          fill: &#x27;none&#x27;,
+          stroke: strokeColor,
+          &#x27;stroke-width&#x27;: e.width || 1.9,
+          &#x27;stroke-dasharray&#x27;: e.dashed ? &#x27;6 4&#x27; : null,
+          &#x27;stroke-linecap&#x27;: &#x27;round&#x27;,
+          &#x27;stroke-linejoin&#x27;: &#x27;round&#x27;,
+          &#x27;marker-end&#x27;: `url(#${uid}_arrow_${cKey})`
+        }));
+
+        if (e.label) {
+          const tw = estimateTextWidth(e.label, 11.2) + 14;
+          const th = 21;
+          edgeLabelLayer.appendChild(el(&#x27;rect&#x27;, {
+            x: e.lx - tw / 2,
+            y: e.ly - th / 2,
+            width: tw,
+            height: th,
+            rx: 6,
+            ry: 6,
+            fill: &#x27;var(--card)&#x27;,
+            stroke: strokeColor,
+            &#x27;stroke-opacity&#x27;: &#x27;0.45&#x27;,
+            &#x27;stroke-width&#x27;: 1
+          }));
+          edgeLabelLayer.appendChild(el(&#x27;text&#x27;, {
+            x: e.lx,
+            y: e.ly + 4,
+            &#x27;text-anchor&#x27;: &#x27;middle&#x27;,
+            fill: strokeColor,
+            &#x27;font-size&#x27;: &#x27;11.2&#x27;,
+            &#x27;font-weight&#x27;: &#x27;600&#x27;
+          }, e.label));
+        }
+      }
+      svg.appendChild(edgeLayer);
+
+      const nodeLayer = el(&#x27;g&#x27;);
+      for (const n of (chart.nodes || [])) {
+        const t = TONES[n.tone] || TONES.neutral;
+        const g = el(&#x27;g&#x27;, { class: &#x27;node-group&#x27; });
+
+        if (n.kind === &#x27;diamond&#x27;) {
+          const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+          const pts = `${cx},${n.y} ${n.x + n.w},${cy} ${cx},${n.y + n.h} ${n.x},${cy}`;
+          g.appendChild(el(&#x27;polygon&#x27;, {
+            points: pts,
+            fill: t.fill,
+            stroke: t.stroke,
+            &#x27;stroke-width&#x27;: 2
+          }));
+          g.appendChild(el(&#x27;text&#x27;, {
+            x: cx, y: cy - 4,
+            &#x27;text-anchor&#x27;: &#x27;middle&#x27;,
+            fill: &#x27;var(--fg)&#x27;,
+            &#x27;font-size&#x27;: &#x27;13.5&#x27;,
+            &#x27;font-weight&#x27;: &#x27;700&#x27;
+          }, n.title));
+          (n.lines || []).forEach((line, idx) =&gt; {
+            g.appendChild(el(&#x27;text&#x27;, {
+              x: cx, y: cy + 16 + idx * 16,
+              &#x27;text-anchor&#x27;: &#x27;middle&#x27;,
+              fill: &#x27;var(--muted)&#x27;,
+              &#x27;font-size&#x27;: &#x27;11.2&#x27;,
+              &#x27;font-weight&#x27;: &#x27;500&#x27;
+            }, line));
+          });
+        } else if (n.kind === &#x27;pill&#x27;) {
+          g.appendChild(el(&#x27;rect&#x27;, {
+            x: n.x, y: n.y, width: n.w, height: n.h, rx: n.h / 2, ry: n.h / 2,
+            fill: &#x27;var(--card)&#x27;,
+            stroke: &#x27;var(--border-strong)&#x27;,
+            &#x27;stroke-width&#x27;: 1.2,
+            &#x27;stroke-dasharray&#x27;: &#x27;4 3&#x27;
+          }));
+          g.appendChild(el(&#x27;text&#x27;, {
+            x: n.x + n.w / 2, y: n.y + n.h / 2 + 4.5,
+            &#x27;text-anchor&#x27;: &#x27;middle&#x27;,
+            fill: &#x27;var(--muted)&#x27;,
+            &#x27;font-size&#x27;: &#x27;11.5&#x27;,
+            &#x27;font-weight&#x27;: &#x27;600&#x27;
+          }, n.title));
+        } else {
+          g.appendChild(el(&#x27;rect&#x27;, {
+            x: n.x, y: n.y, width: n.w, height: n.h, rx: 11, ry: 11,
+            fill: t.fill,
+            stroke: t.stroke,
+            &#x27;stroke-width&#x27;: 1.6,
+            &#x27;stroke-dasharray&#x27;: t.dashed ? &#x27;6 3&#x27; : null
+          }));
+          g.appendChild(el(&#x27;rect&#x27;, {
+            x: n.x + 1, y: n.y + 10, width: 4, height: n.h - 20, rx: 2, ry: 2,
+            fill: t.bar
+          }));
+
+          let titleY = n.y + 26;
+          if (n.step) {
+            const bw = Math.max(28, estimateTextWidth(n.step, 10.5) + 14);
+            g.appendChild(el(&#x27;rect&#x27;, {
+              x: n.x + 14, y: n.y + 10, width: bw, height: 19, rx: 5, ry: 5,
+              fill: t.badgeBg
+            }));
+            g.appendChild(el(&#x27;text&#x27;, {
+              x: n.x + 14 + bw / 2, y: n.y + 23,
+              &#x27;text-anchor&#x27;: &#x27;middle&#x27;,
+              fill: t.badgeText,
+              &#x27;font-size&#x27;: &#x27;10.5&#x27;,
+              &#x27;font-weight&#x27;: &#x27;700&#x27;
+            }, n.step));
+            titleY = n.y + 47;
+          }
+
+          g.appendChild(el(&#x27;text&#x27;, {
+            x: n.x + 14, y: titleY,
+            fill: &#x27;var(--fg)&#x27;,
+            &#x27;font-size&#x27;: &#x27;13.5&#x27;,
+            &#x27;font-weight&#x27;: &#x27;700&#x27;
+          }, n.title));
+
+          const startLineY = titleY + 20;
+          const lineStep = 18.5;
+          (n.lines || []).forEach((line, idx) =&gt; {
+            g.appendChild(el(&#x27;text&#x27;, {
+              x: n.x + 14,
+              y: startLineY + idx * lineStep,
+              fill: &#x27;var(--muted)&#x27;,
+              &#x27;font-size&#x27;: &#x27;11.6&#x27;,
+              &#x27;font-weight&#x27;: &#x27;400&#x27;
+            }, line));
+          });
+        }
+
+        nodeLayer.appendChild(g);
+      }
+      svg.appendChild(nodeLayer);
+      svg.appendChild(edgeLabelLayer);
+      return svg;
+    }
+
+    let activeId = &#x27;compound&#x27;;
+    let isOverview = false;
+
+    function getActiveChart() {
+      return CHARTS.find(c =&gt; c.id === activeId) || CHARTS[0];
+    }
+
+    function renderTakeawaysHTML(items) {
+      return items.map(item =&gt; `
+        &lt;div class=&quot;takeaway-card&quot;&gt;
+          &lt;span class=&quot;takeaway-tag&quot;&gt;${item.tag}&lt;/span&gt;
+          &lt;h3 class=&quot;takeaway-title&quot;&gt;${item.title}&lt;/h3&gt;
+          &lt;p class=&quot;takeaway-body&quot;&gt;${item.body}&lt;/p&gt;
+        &lt;/div&gt;
+      `).join(&#x27;&#x27;);
+    }
+
+    function renderSingle() {
+      const chart = getActiveChart();
+      const idx = CHARTS.findIndex(c =&gt; c.id === chart.id);
+
+      document.getElementById(&#x27;chartBadge&#x27;).textContent = chart.module;
+      document.getElementById(&#x27;chartTitle&#x27;).textContent = chart.title;
+      document.getElementById(&#x27;chartSubtitle&#x27;).textContent = chart.subtitle;
+      document.getElementById(&#x27;chartStepIndicator&#x27;).textContent = `${idx + 1} / ${CHARTS.length}`;
+
+      const host = document.getElementById(&#x27;svgHost&#x27;);
+      host.innerHTML = &#x27;&#x27;;
+      host.appendChild(renderFlowchartSVG(chart));
+
+      document.getElementById(&#x27;takeawaysPanel&#x27;).innerHTML = renderTakeawaysHTML(chart.takeaways);
+
+      document.querySelectorAll(&#x27;.tab-btn&#x27;).forEach(btn =&gt; {
+        btn.classList.toggle(&#x27;active&#x27;, btn.dataset.tab === activeId);
+      });
+    }
+
+    function renderOverview() {
+      const container = document.getElementById(&#x27;overviewView&#x27;);
+      container.innerHTML = &#x27;&#x27;;
+      CHARTS.forEach((chart, idx) =&gt; {
+        const card = document.createElement(&#x27;section&#x27;);
+        card.className = &#x27;overview-card&#x27;;
+        card.innerHTML = `
+          &lt;div class=&quot;overview-head&quot;&gt;
+            &lt;div class=&quot;info-left&quot;&gt;
+              &lt;div class=&quot;info-title-row&quot;&gt;
+                &lt;span class=&quot;module-chip&quot;&gt;${chart.module}&lt;/span&gt;
+                &lt;h2 class=&quot;chart-title&quot;&gt;${idx + 1}. ${chart.title}&lt;/h2&gt;
+              &lt;/div&gt;
+              &lt;p class=&quot;chart-subtitle&quot;&gt;${chart.subtitle}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;button data-focus=&quot;${chart.id}&quot; class=&quot;btn&quot;&gt;展开单页&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;svg-stage&quot;&gt;&lt;div class=&quot;svg-host&quot; data-overview-host=&quot;${chart.id}&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        `;
+        container.appendChild(card);
+        card.querySelector(`[data-overview-host=&quot;${chart.id}&quot;]`).appendChild(renderFlowchartSVG(chart));
+        card.querySelector(&#x27;[data-focus]&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+          activeId = chart.id;
+          toggleOverview(false);
+        });
+      });
+    }
+
+    function buildPrintDeck() {
+      const deck = document.getElementById(&#x27;printDeck&#x27;);
+      deck.innerHTML = &#x27;&#x27;;
+      CHARTS.forEach((chart, idx) =&gt; {
+        const slide = document.createElement(&#x27;section&#x27;);
+        slide.className = &#x27;print-slide&#x27;;
+        slide.innerHTML = `
+          &lt;div class=&quot;info-bar&quot;&gt;
+            &lt;div class=&quot;info-left&quot;&gt;
+              &lt;div class=&quot;info-title-row&quot;&gt;
+                &lt;span class=&quot;module-chip&quot;&gt;${chart.module}&lt;/span&gt;
+                &lt;h2 class=&quot;chart-title&quot;&gt;${idx + 1}. ${chart.title}&lt;/h2&gt;
+              &lt;/div&gt;
+              &lt;p class=&quot;chart-subtitle&quot;&gt;${chart.subtitle}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;span class=&quot;step-chip&quot;&gt;${idx + 1} / ${CHARTS.length}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;svg-stage&quot;&gt;&lt;div class=&quot;svg-host&quot; data-print-host=&quot;${chart.id}&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;takeaways-grid&quot;&gt;${renderTakeawaysHTML(chart.takeaways)}&lt;/div&gt;
+        `;
+        deck.appendChild(slide);
+        slide.querySelector(`[data-print-host=&quot;${chart.id}&quot;]`).appendChild(renderFlowchartSVG(chart));
+      });
+    }
+
+    function toggleOverview(forceState) {
+      isOverview = typeof forceState === &#x27;boolean&#x27; ? forceState : !isOverview;
+      document.getElementById(&#x27;singleView&#x27;).classList.toggle(&#x27;hidden&#x27;, isOverview);
+      document.getElementById(&#x27;tabNav&#x27;).classList.toggle(&#x27;hidden&#x27;, isOverview);
+      document.getElementById(&#x27;pagerControls&#x27;).classList.toggle(&#x27;hidden&#x27;, isOverview);
+      document.getElementById(&#x27;overviewView&#x27;).classList.toggle(&#x27;hidden&#x27;, !isOverview);
+      document.getElementById(&#x27;btnOverview&#x27;).textContent = isOverview ? &#x27;返回单页视图&#x27; : &#x27;全览视图&#x27;;
+      if (isOverview) {
+        renderOverview();
+      } else {
+        renderSingle();
+      }
+    }
+
+    function stepPage(delta) {
+      const idx = CHARTS.findIndex(c =&gt; c.id === activeId);
+      const nextIdx = (idx + delta + CHARTS.length) % CHARTS.length;
+      activeId = CHARTS[nextIdx].id;
+      renderSingle();
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute(&#x27;data-theme&#x27;, theme);
+      document.getElementById(&#x27;btnTheme&#x27;).textContent = theme === &#x27;dark&#x27; ? &#x27;浅色模式&#x27; : &#x27;深色模式&#x27;;
+    }
+
+    // 在暗色宿主环境打开时自动对齐深色；在独立浏览器默认使用高对比浅色投屏主题
+    if (document.documentElement.classList.contains(&#x27;dark&#x27;)) {
+      setTheme(&#x27;dark&#x27;);
+    }
+
+    document.querySelectorAll(&#x27;.tab-btn&#x27;).forEach(btn =&gt; {
+      btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+        activeId = btn.dataset.tab;
+        renderSingle();
+      });
+    });
+
+    document.getElementById(&#x27;btnPrev&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; stepPage(-1));
+    document.getElementById(&#x27;btnNext&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; stepPage(1));
+    document.getElementById(&#x27;btnOverview&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; toggleOverview());
+    document.getElementById(&#x27;btnTheme&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      const curr = document.documentElement.getAttribute(&#x27;data-theme&#x27;);
+      setTheme(curr === &#x27;dark&#x27; ? &#x27;light&#x27; : &#x27;dark&#x27;);
+    });
+    document.getElementById(&#x27;btnFullscreen&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen &amp;&amp; document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen &amp;&amp; document.exitFullscreen();
+      }
+    });
+    document.addEventListener(&#x27;fullscreenchange&#x27;, () =&gt; {
+      document.getElementById(&#x27;btnFullscreen&#x27;).textContent = document.fullscreenElement ? &#x27;退出全屏&#x27; : &#x27;全屏演示&#x27;;
+    });
+
+    window.addEventListener(&#x27;keydown&#x27;, (ev) =&gt; {
+      if (isOverview) return;
+      if (ev.key === &#x27;ArrowRight&#x27; || ev.key === &#x27;PageDown&#x27;) {
+        ev.preventDefault();
+        stepPage(1);
+      } else if (ev.key === &#x27;ArrowLeft&#x27; || ev.key === &#x27;PageUp&#x27;) {
+        ev.preventDefault();
+        stepPage(-1);
+      }
+    });
+
+    renderSingle();
+    buildPrintDeck();
+    document.getElementById(&#x27;btnPrint&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; window.print());
+    if (window !== window.parent) {
+      document.querySelector(&#x27;.home-link&#x27;).hidden = true;
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+      <!-- workflow:end -->
+    </details>
+  </section>
+  <section id="game-history" class="history" aria-labelledby="history-title">
+    <div class="rail">
+      <h2 class="section-title" id="history-title">个人游戏经历<span class="selection">（节选）</span></h2>
+      <p class="history-intro">《巫师 3：狂猎》是对我影响最大的游戏。我钟爱多分支叙事，也热爱设计精良的任务体验。</p>
+      <!-- game-history:start -->
+      <details>
+        <summary><span class="when-closed">展开游戏清单</span><span class="when-open">收起游戏清单</span>
+          <span class="history-count">75 款游戏 · 13 个品类</span></summary>
+        <div class="history-groups">
+          <section class="history-group"><h3>开放世界 RPG</h3><ul class="history-list">
+            <li><span>巫师 3：狂猎</span><span class="hours">186 小时</span><span class="game-note">对我影响最大的作品。</span></li>
+            <li><span>艾尔登法环</span><span class="hours">180 小时</span><span class="game-note">全成就</span></li>
+            <li><span>赛博朋克 2077</span><span class="hours">170 小时</span></li>
+            <li><span>地平线：西之绝境（完整版）</span><span class="hours">135 小时</span></li>
+            <li><span>刺客信条：奥德赛</span><span class="hours">127 小时</span></li>
+            <li><span>天国：拯救 2</span><span class="hours">117 小时</span></li>
+            <li><span>刺客信条：英灵殿</span><span class="hours">112 小时</span></li>
+            <li><span>燕云十六声</span><span class="hours">101 小时</span></li>
+            <li><span>星空</span><span class="hours">100 小时</span></li>
+            <li><span>荒野大镖客：救赎 2</span><span class="hours">82 小时</span></li>
+            <li><span>刺客信条：影</span><span class="hours">64 小时</span></li>
+            <li><span>刺客信条：起源</span><span class="hours">61 小时</span></li>
+            <li><span>天国：拯救</span><span class="hours">60 小时</span></li>
+            <li><span>红色沙漠</span><span class="hours">55 小时</span></li>
+            <li><span>渡神纪：芬尼斯崛起</span><span class="hours">38 小时</span></li>
+            <li><span>地平线：零之曙光（完整版）</span><span class="hours">34 小时</span></li>
+            <li><span>中土世界：战争之影</span><span class="hours">13 小时</span></li>
+            <li><span>上古卷轴 5：天际（特别版）</span><span class="hours">10 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>动作 RPG</h3><ul class="history-list">
+            <li><span>怪物猎人：世界</span><span class="hours">152 小时</span></li>
+            <li><span>恶意不息</span><span class="hours">77 小时</span></li>
+            <li><span>黑神话：悟空</span><span class="hours">75 小时</span></li>
+            <li><span>暗黑破坏神 4</span><span class="hours">52 小时</span></li>
+            <li><span>影之刃零</span><span class="hours">47 小时</span><span class="game-note">全成就</span></li>
+            <li><span>尼尔：机械纪元</span><span class="hours">36 小时</span></li>
+            <li><span>明末：渊虚之羽</span><span class="hours">35 小时</span></li>
+            <li><span>黑暗之魂 3</span><span class="hours">35 小时</span></li>
+            <li><span>恐怖黎明</span><span class="hours">17 小时</span></li>
+            <li><span>古剑奇谭三</span><span class="hours">13 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>叙事 RPG</h3><ul class="history-list">
+            <li><span>博德之门 3</span><span class="hours">56 小时</span></li>
+            <li><span>光与影：33号远征队</span><span class="hours">39 小时</span></li>
+            <li><span>极乐迪斯科</span><span class="hours">36 小时</span></li>
+            <li><span>骇游侠探（决定版）</span><span class="hours">14 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>MMORPG</h3><ul class="history-list">
+            <li><span>激战 2</span><span class="hours">200 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>动作冒险</h3><ul class="history-list">
+            <li><span>塞尔达传说：旷野之息</span><span class="hours">150 小时</span></li>
+            <li><span>只狼：影逝二度</span><span class="hours">56 小时</span></li>
+            <li><span>消逝的光芒</span><span class="hours">42 小时</span></li>
+            <li><span>战神（2018）</span><span class="hours">42 小时</span></li>
+            <li><span>刺客信条：大革命</span><span class="hours">41 小时</span></li>
+            <li><span>漫威蜘蛛侠：重制版</span><span class="hours">38 小时</span></li>
+            <li><span>死亡搁浅</span><span class="hours">37 小时</span></li>
+            <li><span>古墓丽影：崛起</span><span class="hours">27 小时</span></li>
+            <li><span>最后生还者 第 II 部分（重制版）</span><span class="hours">25 小时</span></li>
+            <li><span>生化危机 4（重制版）</span><span class="hours">21 小时</span></li>
+            <li><span>最后生还者 第 I 部分</span><span class="hours">20 小时</span></li>
+            <li><span>战锤：末世鼠疫 2</span><span class="hours">15 小时</span></li>
+            <li><span>看门狗 2</span><span class="hours">11 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>叙事冒险</h3><ul class="history-list">
+            <li><span>超英派遣中心</span><span class="hours">18 小时</span></li>
+            <li><span>OPUS：龙脉常歌（最终版）</span><span class="hours">17 小时</span></li>
+            <li><span>沉没意志</span><span class="hours">17 小时</span></li>
+            <li><span>底特律：化身为人</span><span class="hours">12 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>银河恶魔城</h3><ul class="history-list">
+            <li><span>空洞骑士</span><span class="hours">34 小时</span></li>
+            <li><span>奥日与萤火意志</span><span class="hours">27 小时</span></li>
+            <li><span>赤痕：夜之仪式</span><span class="hours">21 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>Roguelike</h3><ul class="history-list">
+            <li><span>梦之形</span><span class="hours">39 小时</span></li>
+            <li><span>苍翼：混沌效应</span><span class="hours">32 小时</span></li>
+            <li><span>哈迪斯 2</span><span class="hours">31 小时</span></li>
+            <li><span>哈迪斯</span><span class="hours">16 小时</span></li>
+            <li><span>矩阵：零日危机</span><span class="hours">14 小时</span></li>
+            <li><span>风中行者</span><span class="hours">12 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>卡牌策略</h3><ul class="history-list">
+            <li><span>杀戮尖塔</span><span class="hours">31 小时</span></li>
+            <li><span>苏丹的游戏</span><span class="hours">17 小时</span></li>
+            <li><span>邪恶冥刻</span><span class="hours">15 小时</span></li>
+            <li><span>杀戮尖塔 2</span><span class="hours">14 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>沙盒生存</h3><ul class="history-list">
+            <li><span>无人深空</span><span class="hours">61 小时</span></li>
+            <li><span>幻兽帕鲁</span><span class="hours">38 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>射击</h3><ul class="history-list">
+            <li><span>Apex 英雄</span><span class="hours">869 小时</span><span class="game-note">大师段位，全成就</span></li>
+            <li><span>命运 2</span><span class="hours">42 小时</span></li>
+            <li><span>无限法则</span><span class="hours">33 小时</span></li>
+            <li><span>第一后裔</span><span class="hours">27 小时</span></li>
+            <li><span>绝地求生</span><span class="hours">15 小时</span></li>
+            <li><span>泰坦陨落 2</span><span class="hours">12 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>竞技对战</h3><ul class="history-list">
+            <li><span>英雄联盟</span><span class="hours">4000 小时</span><span class="game-note">端游、手游双端大师</span></li>
+            <li><span>街头霸王 6</span><span class="hours">72 小时</span></li>
+            <li><span>永劫无间</span><span class="hours">14 小时</span></li>
+          </ul></section>
+          <section class="history-group"><h3>竞速</h3><ul class="history-list">
+            <li><span>极限竞速：地平线 4</span><span class="hours">19 小时</span></li>
+          </ul></section>
+        </div>
+      </details>
+      <!-- game-history:end -->
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="rail">
+    <span class="foot-sign"><img src="media/yishan-mark.svg" width="29" height="29" alt="">Yishan</span>
+    <a href="mailto:791750975@qq.com" aria-label="发送邮件至 791750975@qq.com">邮箱：791750975@qq.com</a>
+    <a href="#top">回到页首</a>
+  </div>
+</footer>
+</body>
+</html>
