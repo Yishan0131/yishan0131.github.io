@@ -50,7 +50,8 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance }
 .project h3 { font-size: clamp(28px, 2.7vw, 42px); line-height: 1.12; letter-spacing: -.055em; grid-column: 1; grid-row: 1 }
 .meta { grid-column: 1; grid-row: 2; color: var(--muted) }
 .topic { font-size: 1rem; font-weight: 600; grid-column: 2; grid-row: 1; align-self: end }
-.copy { grid-column: 2; grid-row: 2; font-size: 1rem; line-height: 1.68; max-width: 37em }
+.copy { grid-column: 2; grid-row: 2; font-size: 1rem; line-height: 1.68; max-width: 37em; margin: 0; padding-inline-start: 1.15em }
+.copy li + li { margin-top: .45em }
 .method-grid { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gutter); padding-top: 18px }
 .method .role { color: var(--muted); margin-bottom: .5rem }
 .intro, .history-intro { max-width: 32em; margin-block: 1rem 1.2rem }
