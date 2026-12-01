@@ -1139,19 +1139,21 @@ function resetGame(){
 }
 function begin(again=false){
  if(!started||again)resetGame();if(mode==='end')free=true;started=true;mode='play';last=0;el('menu').hidden=true;el('hud').hidden=false;
- audioFX.start();const pl=renderer.domElement.requestPointerLock?.();pl?.catch?.(()=>notify('鼠标靠近边缘环顾，方向键可转头'));
+ resetMouseLook();audioFX.start();const pl=renderer.domElement.requestPointerLock?.();pl?.catch?.(()=>notify('移动鼠标环顾，也可用方向键转头'));
 }
 el('begin').onclick=()=>begin();el('again').onclick=()=>begin(true);el('sound').onclick=()=>{audioFX.mute();el('sound').textContent=audioFX.muted?'声音关':'声音开';};
 function stopInput(){keys.clear();absorbing=drawing=false;if(mode==='play')menu('pause');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopInput();});window.addEventListener('blur',stopInput);
-document.addEventListener('pointerlockchange',()=>{const now=!!document.pointerLockElement;if(locked&&!now&&mode==='play')stopInput();locked=now;});
+document.addEventListener('pointerlockchange',()=>{const now=document.pointerLockElement===pointer;resetMouseLook();if(locked&&!now&&mode==='play')stopInput();locked=now;});
 window.addEventListener('keydown',e=>{if(mode!=='play')return;
  if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();stopInput();return;}
  if(/^Key[WASDQE]$/.test(e.code)||e.code.startsWith('Arrow')){e.preventDefault();keys.add(e.code);}
 });window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('contextmenu',e=>e.preventDefault());
 const pointer=renderer.domElement;
-let fallbackX=.5,fallbackY=.5;
+let freshLook=true,lastMouseX=0,lastMouseY=0;
+function resetMouseLook(){freshLook=true;}
+pointer.addEventListener('pointerleave',()=>{if(!locked)resetMouseLook();});
 pointer.addEventListener('pointerdown',e=>{
  if(mode!=='play')return;e.preventDefault();if(!document.pointerLockElement)pointer.setPointerCapture?.(e.pointerId);
  if(e.button===2&&!absorbing){drawing=true;startCut();pen.x=locked?innerWidth/2:e.clientX;pen.y=locked?innerHeight/2:e.clientY;trail.push({x:pen.x,y:pen.y,t:clock,first:true});}
@@ -1163,17 +1165,22 @@ window.addEventListener('pointermove',e=>{
   const samples=e.getCoalescedEvents?.()||[];for(const a of samples.length?samples:[e]){
    const old={...pen};pen.x=clamp(locked?pen.x+a.movementX:a.clientX,1,innerWidth-1);pen.y=clamp(locked?pen.y+a.movementY:a.clientY,1,innerHeight-1);
    queueCut(old,pen);trail.push({x:pen.x,y:pen.y,t:clock,first:false});}
- }else if(locked){yaw-=e.movementX*.00245;pitch=clamp(pitch-e.movementY*.00245,-1.53,1.45);aimCamera();}
- else{fallbackX=e.clientX/innerWidth;fallbackY=e.clientY/innerHeight;}
+ }else{
+  if(locked!==(document.pointerLockElement===pointer))return;
+  const dx=locked?e.movementX:e.clientX-lastMouseX,dy=locked?e.movementY:e.clientY-lastMouseY;
+  lastMouseX=e.clientX;lastMouseY=e.clientY;
+  // The first sample after capture or a slash belongs to the preceding cursor position.
+  if(freshLook){freshLook=false;return;}
+  yaw-=dx*.00245;pitch=clamp(pitch-dy*.00245,-1.53,1.45);aimCamera();
+ }
 });
-window.addEventListener('pointerup',e=>{if(mode!=='play')return;if(e.button===2)drawing=false;if(e.button===0&&absorbing){pullingCore=absorbing=false;throwFist();}});
-window.addEventListener('pointercancel',()=>{pullingCore=absorbing=drawing=false;});
+window.addEventListener('pointerup',e=>{if(mode!=='play')return;if(e.button===2&&drawing){drawing=false;resetMouseLook();}if(e.button===0&&absorbing){pullingCore=absorbing=false;throwFist();}});
+window.addEventListener('pointercancel',()=>{pullingCore=absorbing=drawing=false;resetMouseLook();});
 function movement(dt){
  let strafe=Number(keys.has('KeyD'))-Number(keys.has('KeyA')),forward=Number(keys.has('KeyW'))-Number(keys.has('KeyS'));
  const length=Math.hypot(strafe,forward);if(length>1){strafe/=length;forward/=length;}
  if(!drawing){yaw+=(Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight')))*dt*1.65;
- pitch=clamp(pitch+(Number(keys.has('ArrowUp'))-Number(keys.has('ArrowDown')))*dt*1.4,-1.53,1.45);
- if(!locked){const edge=a=>a<.1?-(.1-a)*10:a>.9?(a-.9)*10:0;yaw-=edge(fallbackX)*dt*1.25;pitch=clamp(pitch-edge(fallbackY)*dt*1.15,-1.53,1.45);}}
+ pitch=clamp(pitch+(Number(keys.has('ArrowUp'))-Number(keys.has('ArrowDown')))*dt*1.4,-1.53,1.45);}
  const lift=Number(keys.has('KeyQ'))-Number(keys.has('KeyE')),pace=grounded?12:34;
  const step=V((Math.cos(yaw)*strafe-Math.sin(yaw)*forward)*pace,29*lift-(grounded?0:1.65),(-Math.sin(yaw)*strafe-Math.cos(yaw)*forward)*pace);
  step.add(velocity).multiplyScalar(dt);const distance=step.length();
