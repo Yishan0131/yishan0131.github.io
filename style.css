@@ -23,27 +23,21 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 .nav-inner { position: relative; height: 70px; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start }
 .nav-inner nav { display: flex; gap: clamp(18px, 2vw, 38px) }
 .nav-inner nav a { display: inline-block; font-size: .89rem; font-weight: 650; padding-block: 15px; text-decoration: none }
-.nav-inner nav a:hover, .right-nav a:hover, .info-action:hover { text-decoration: underline }
+.nav-inner nav a:hover, .right-nav a:hover { text-decoration: underline }
 .right-nav { justify-self: end }
 .wordmark, .foot-sign { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: -.075em }
 .wordmark { font-size: 2.3rem; text-decoration: none; padding: 8px 5px }
 .mobile-menu { display: none }
 .cover { margin: 6px 6px 0; position: relative; background: #5e5344 }
 .hero-art { width: 100%; display: block; height: clamp(350px, 45.5vw, 76svh); object-fit: cover; object-position: 54% 59% }
-.cover-play { color: white; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 78px; height: 78px; }
-.cover-play svg { width: 40px; height: 54px; overflow: visible; fill: #1212121a; stroke: currentColor; stroke-width: 1.7; filter: drop-shadow(0 1px 3px #211a10); transition: fill .16s ease }
-.cover-play:is(:hover,:focus-visible) svg { fill: #fff9 }
-.film-info { display: grid; grid-template-columns: 5fr 3fr 2fr 2fr; margin-block: clamp(22px, 2.5vw, 42px) clamp(40px, 4.8vw, 82px); align-items: start }
+.film-info { display: grid; grid-template-columns: 2fr 1fr; margin-block: clamp(22px, 2.5vw, 42px) clamp(40px, 4.8vw, 82px); align-items: start }
 h1, h2, h3 { font-weight: 500; text-wrap: balance }
 .film-info h1 { font-size: clamp(54px, 6.65vw, 108px); letter-spacing: -.045em; line-height: 1.03; padding: 0 .15em .06em 0 }
 .film-info h1 span { display: block }
-.film-overview, .credits { border-left: 1px solid var(--line); padding-inline: var(--gutter) }
-.film-overview p { max-width: 22em; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.52 }
-.info-action { display: inline-block; margin-top: 1.1rem; padding-block: .4rem; font-size: .88rem; text-underline-offset: .35em }
+.credits { border-left: 1px solid var(--line); padding-inline: var(--gutter) }
 .credits dt, .role, .meta, .project figcaption, .selection, .history-count { font: 500 .81rem/1.5 var(--mono); letter-spacing: .015em }
 .credits dd { font-size: clamp(15px, 1.22vw, 19px); line-height: 1.4; margin: .25rem 0 1.15rem }
 .credits dd:last-child { margin-bottom: 0 }
-.art-link { text-decoration-color: #aaa }
 .works, .method, .history { margin-bottom: clamp(52px, 6.8vw, 115px); scroll-margin-top: 14px }
 .works .rail, .method-grid, .history .rail { border-top: 1px solid var(--ink) }
 .section-title, .method h2 { font-size: clamp(32px, 3.7vw, 60px); line-height: 1.12; letter-spacing: -.055em }
@@ -91,16 +85,9 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance }
 footer { background: var(--ink); color: white }
 footer .rail { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 1rem; padding-block: 2.1rem }
 .foot-sign { font-size: 2.3rem } footer a { font-size: .95rem }
-.screening { width: min(96vw, 980px); padding: 12px; max-height: 94dvh; border: 0; color: white; background: #111 }
-.screening::backdrop { background: #080808df }
-.screen-bar, .screen-picker { display: flex; align-items: center; justify-content: space-between; gap: .7rem }
-.screen-bar h2 { font-size: 1rem } .screening button { background: none; border: 1px solid #aaa; padding: .38rem .85rem }
-.screen-video { width: 100%; display: block; background: black; max-height: 68dvh; margin-block: .75rem }
-.screen-picker { justify-content: start } .screen-picker [aria-pressed="true"] { background: white; color: black }
 @media (max-width: 850px) {
-  .film-info { grid-template-columns: 1.25fr 1fr 1fr; gap: 18px 0 }
-  .film-info h1 { grid-row: span 2; font-size: clamp(48px, 7vw, 68px) }
-  .film-overview { grid-column: 2 / span 2 }
+  .film-info { grid-template-columns: 3fr 2fr; gap: 18px 0 }
+  .film-info h1 { font-size: clamp(48px, 7vw, 68px) }
   .project-notes { display: flex; flex-direction: column; gap: .4rem } .project-notes h3 { order: -1 }
 }
 @media (max-width: 650px) {
@@ -119,12 +106,10 @@ footer .rail { display:flex; align-items:center; justify-content:space-between; 
   .mobile-menu[open] summary { margin-left:auto }
   .nav-inner .mobile-menu nav { display:grid; gap:0; min-width:140px }
   .mobile-menu nav a { padding:10px 16px; border-top:1px solid var(--line) }
-  .cover-play svg { width:27px; height:37px }
-  .film-info { grid-template-columns: 1fr 1fr; gap: 20px 0; margin-block: 22px 38px }
+  .film-info { grid-template-columns: 1fr; gap: 20px 0; margin-block: 22px 38px }
   .film-info h1 { grid-column: 1/-1; grid-row:auto; font-size:clamp(58px,15vw,82px); line-height:1.03 }
-  .film-overview { grid-column:1/-1; border:0; padding:0 }
-  .film-overview p { max-width:none; font-size:17px }
-  .info-action { margin-top:.5rem } .credits { padding-left:12px } .credits:first-of-type { border:0; padding-left:0 }
+
+  .credits { border:0; padding:0 }
   .credits dd { font-size:16px; margin-bottom:.7rem }
   .gallery, .method-grid { grid-template-columns:1fr; gap:24px }
   .gallery { gap:36px } .project-notes { padding-top:.6rem } .project figcaption { margin-bottom:.65rem }
@@ -132,4 +117,3 @@ footer .rail { display:flex; align-items:center; justify-content:space-between; 
   .history-groups { columns:1 } .history summary { flex-wrap:wrap }
   footer .rail { display:grid; grid-template-columns:1fr auto } .foot-sign { grid-column:1/-1 }
 }
-@media (prefers-reduced-motion: reduce) { .cover-play svg { transition:none } }
