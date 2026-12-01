@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'">
+<title>御风而行 · Winds over Vágar</title><link rel="stylesheet" href="./src/ui/coast.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body><canvas id="view"></canvas>
+<div id="loading-art" aria-hidden="true"></div>
+<canvas id="dissolve" aria-hidden="true" hidden></canvas>
+<section id="panel" aria-label="航行菜单">
+<div id="folio"><div class="overline"><i></i>北 大 西 洋　 /　 法 罗 群 岛</div>
+<div id="panels">
+<div id="home" class="sheet"><h1>御风而行</h1><div class="latin">Winds over Vágar</div><p class="intro">自花坡起剑，向海风深处飞去。</p><p class="starter">W / S 俯冲与爬升　 ·　 A / D 转向　 ·　 Shift 冲刺</p>
+<div id="loading"><span id="loadStatus">准备启航</span><a id="load-back" href="../../#works" hidden>返回作品页</a><div class="bar"><i id="loadFill"></i></div></div>
+<nav id="startnav" hidden><button id="launch">海岬巡游 <small>启程</small></button><button id="roam">自由御剑</button><button data-open="settings">设置与操作</button><button id="quit">离开游戏</button></nav></div>
+<div id="pause" class="sheet" hidden><h2>小憩</h2><p class="intro">风还在吹。</p><nav><button id="resume">继续飞行</button><button id="retry">从花坡重飞</button><button data-open="settings">设置与操作</button><button data-home>回到标题</button></nav></div>
+<div id="settings" class="sheet" hidden><h2>飞行设置</h2><p class="keylist">W / S　俯冲 / 爬升　　 A / D　转向<br>Shift　冲刺　　 空格　减速　　 F　自动引航<br>长按 S 空中回环。靠近流光补满剑息，每五秒自然回一格。<br>穿过原野花环或海上白色风环，免费冲刺。<br>C　镜头　　 P　隐藏仪表　　 <span id="photo-key">F12</span>　旅途照片<br>鼠标左键冲刺、右键减速　 ·　 Esc 暂停</p>
+<nav><button id="gentle"></button><button id="volume"></button><button id="full"></button><button data-open="credits">制作与来源</button><button data-back>返回</button></nav></div>
+<div id="credits" class="sheet" hidden><h2>制作与来源</h2><p class="keylist">岛形取自 Copernicus WorldDEM-30。<br>飞行、花海与尾涡表现基于 Jacob Miller 的 Petalwake 初版。<br>剑客、飞剑、岛屿和航线由本作制作。<br>飞行配乐《Race The Sun》 · Scott Buckley（CC BY 4.0）。<br><span id="legal-note">完整署名及许可见安装目录的 legal 文件夹。</span></p><nav><button data-back>返回设置</button></nav></div>
+<div id="finish" class="sheet" hidden><h2>风至海岬</h2><div class="latin">Múlafossur</div><p id="score" class="intro"></p><p id="best"></p><nav><button id="stay">留在群岛，自由飞行</button><button id="again">再飞一次</button><button data-home>回到标题</button></nav></div></div>
+<footer><span>↑ ↓ 选择　 ·　 Enter 确认</span><span>VÁGAR　/　62° N</span></footer></div></section>
+<main id="hud" hidden><div id="route"><small id="chapter"></small><strong id="location"></strong><span id="pilot"></span></div>
+<div id="marker"><i></i><span id="range"></span></div><div id="energy" aria-label="剑息"><small>剑 息</small><div id="pips"><b></b><b></b><b></b></div><span id="restore"></span></div>
+<div id="instrument"><strong id="speed">0</strong> km/h <small id="alt"></small></div><div id="hint"></div></main>
+<div id="toast" role="status"></div><div id="place"></div>
+<script type="module" src="./src/main.js"></script></body></html>

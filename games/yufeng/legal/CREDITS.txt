@@ -1,0 +1,21 @@
+御风而行 · Winds over Vágar
+场景、航线、摆放与植被分布、剑客、长剑、布带、海拱、房屋、海鸟、剑息系统与界面为本项目制作。
+
+飞行与环境系统使用 Jacob Miller 的 Petalwake 初版（2026），MIT。
+原始版本 https://github.com/jjcm/petalwake/tree/8b773736f40
+随附 Petalwake-LICENSE.txt。采用该版本的飞行、渲染、云海、草花、粒子、尾涡和声音实现，修改飞行规则、群岛地形、地标、角色、音画、流程及运行环境。随包岩石模型与材质出自该仓库，作者标注生成工具为 Meshy 和 fal。
+
+three.js r187 · MIT。随附 vendor/three/LICENSE。three.js 载入器第三方授权见各模块头。
+Electron v45.5.0 · MIT，含 Chromium 与其他开源组件。应用目录含 LICENSE.electron.txt 及 LICENSES.chromium.html。
+https://github.com/electron/electron/releases/tag/v45.5.0
+
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+Source: Copernicus DEM GLO-30, N62 W008. https://doi.org/10.5270/esa-c5d3d65
+随附 Copernicus-DEM.pdf。实测高程经裁切、缩距和修形。花地、海拱通径、岛峰、河床与航线为游戏比例。
+
+海鸟和冲刺使用 CC0 实录。作者、原始作品与处理方式详见 Field-recordings.txt。
+
+'Race The Sun' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+https://www.scottbuckley.com.au/library/race-the-sun/
+https://creativecommons.org/licenses/by/4.0/
+将作者的完整混音转为 Ogg Vorbis，降低 2 dB，游戏内按飞行状态调整音量。

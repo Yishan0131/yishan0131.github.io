@@ -105,3 +105,26 @@ footer .rail { display:flex; align-items:center; justify-content:space-between; 
   .history-groups { columns:1 } .history summary { flex-wrap:wrap }
   footer .rail { display:grid; grid-template-columns:1fr auto } .foot-sign { grid-column:1/-1 }
 }
+
+.flight-feature { grid-column:1/-1; display:grid; grid-template-columns:clamp(190px,25vw,288px) minmax(0,39rem); gap:clamp(24px,5vw,84px); align-items:center; padding:clamp(14px,2vw,28px); background:#f1f4ee; color:#172d2c }
+.flight-art,.flight-art img { display:block; width:100%; height:auto }
+.flight-copy { min-width:0; padding-block:6px }
+.flight-meta,.flight-device { font:.81rem/1.5 var(--mono); color:#475c56 }
+.flight-feature h3 { margin:.42em 0 .08em; font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif; font-size:clamp(36px,4.4vw,68px); font-weight:500; line-height:1.12; letter-spacing:.05em }
+.flight-latin { font:italic clamp(17px,1.7vw,26px)/1.4 Georgia,serif; color:#495d54 }
+.flight-blurb { max-width:27em; margin:clamp(14px,1.8vw,27px) 0; line-height:1.8 }
+.flight-play { display:inline-flex; gap:1.05em; align-items:center; padding:.65em 1.25em; background:#183936; color:white; font-weight:600; text-decoration:none }
+.flight-play:hover,.flight-play:focus-visible { background:#28584f }
+.flight-feature a:focus-visible { outline:3px solid #8d4a15; outline-offset:3px }
+.flight-device { margin-top:.65em; font-size:.76rem }
+@media (max-width:650px) {
+  .flight-feature { grid-template-columns:minmax(100px,38vw) minmax(0,1fr); gap:14px; padding:12px }
+  .flight-feature h3 { font-size:clamp(23px,6.2vw,38px) }
+  .flight-meta,.flight-device { font-size:.69rem }
+  .flight-latin { font-size:.92rem }
+  .flight-blurb { font-size:.82rem; line-height:1.55; margin:10px 0 }
+  .flight-play { font-size:.86rem; min-height:40px; padding:.55em .8em }
+}
+@media (max-width:355px) {
+  .flight-feature { grid-template-columns:minmax(92px,34vw) 1fr; gap:10px; padding:9px }
+}

@@ -1,0 +1,13 @@
+御风而行 · 实录环境拟音
+
+两项录音的作者作品页均标注 Creative Commons 0。根据参与场景进行了截取、高通滤波、尾音淡出、动态及峰值调整以及 Ogg Vorbis 转码。录音来自作者所列地点，用作游戏拟音。
+
+Snapper4298 — sea gulls.wav, 2012. 作者在英国惠特比附近录下海鸥聚集鸣叫。用于接近鸟群。
+https://freesound.org/people/Snapper4298/sounds/166703/
+
+qubodup — swosh-08.flac, “stick cutting air”, 2008. 用 Zoom H2 录制竹条掠过空气的声音。用于御剑冲刺。
+https://freesound.org/people/qubodup/sounds/59995/
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
