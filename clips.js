@@ -35,6 +35,22 @@ if (location.protocol !== "file:") {
   }
 }
 
+for (const button of document.querySelectorAll("[data-clip]")) {
+  const video = document.getElementById(button.dataset.clip);
+  const label = button.firstChild;
+  const icon = button.querySelector("span");
+  const update = () => {
+    const playing = !video.paused && !video.ended;
+    label.textContent = playing ? "暂停播放" : "播放片段";
+    icon.textContent = playing ? " Ⅱ" : " ▷";
+  };
+  button.addEventListener("click", () => {
+    if (video.paused) video.play().catch(() => video.focus());
+    else video.pause();
+  });
+  for (const event of ["play", "pause", "ended"]) video.addEventListener(event, update);
+}
+
 const menu = document.querySelector(".mobile-menu");
 menu.querySelector("nav").addEventListener("click", event => {
   if (event.target.closest("a")) menu.open = false;

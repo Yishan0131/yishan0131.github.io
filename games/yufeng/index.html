@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'">
-<title>御风而行 · Winds over Vágar</title><link rel="stylesheet" href="./src/ui/coast.css">
+<title>御风 · Winds over Vágar</title><link rel="stylesheet" href="./src/ui/coast.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head><body><canvas id="view"></canvas>
 <div id="loading-art" aria-hidden="true"></div>
@@ -9,7 +9,7 @@
 <section id="panel" aria-label="航行菜单">
 <div id="folio"><div class="overline"><i></i>北 大 西 洋　 /　 法 罗 群 岛</div>
 <div id="panels">
-<div id="home" class="sheet"><h1>御风而行</h1><div class="latin">Winds over Vágar</div><p class="intro">自花坡起剑，向海风深处飞去。</p><p class="starter">W / S 俯冲与爬升　 ·　 A / D 转向　 ·　 Shift 冲刺</p>
+<div id="home" class="sheet"><h1>御风</h1><div class="latin">Winds over Vágar</div><p class="intro">自花坡起剑，向海风深处飞去。</p><p class="starter">W / S 俯冲与爬升　 ·　 A / D 转向　 ·　 Shift 冲刺</p>
 <div id="loading"><span id="loadStatus">准备启航</span><a id="load-back" href="../../#works" hidden>返回作品页</a><div class="bar"><i id="loadFill"></i></div></div>
 <nav id="startnav" hidden><button id="launch">海岬巡游 <small>启程</small></button><button id="roam">自由御剑</button><button data-open="settings">设置与操作</button><button id="quit">离开游戏</button></nav></div>
 <div id="pause" class="sheet" hidden><h2>小憩</h2><p class="intro">风还在吹。</p><nav><button id="resume">继续飞行</button><button id="retry">从花坡重飞</button><button data-open="settings">设置与操作</button><button data-home>回到标题</button></nav></div>

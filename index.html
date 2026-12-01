@@ -11,8 +11,8 @@
   <title>单意 Yishan · 游戏剧情与任务设计</title>
   <link rel="icon" href="media/yishan-mark.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="style.css?v=yufeng-1">
-  <script defer src="clips.js?v=film-2"></script>
+  <link rel="stylesheet" href="style.css?v=works-2">
+  <script defer src="clips.js?v=works-2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#works">跳到游戏作品</a>
@@ -40,50 +40,46 @@
     <div class="rail">
       <h2 class="section-title">游戏作品</h2>
       <div class="gallery">
-        <article class="project flight-feature" id="yufeng">
-          <a class="flight-art" href="games/yufeng/" aria-label="试玩《御风而行》">
-            <img src="media/yufeng-poster-384.webp" srcset="media/yufeng-poster-384.webp 384w, media/yufeng-poster-640.webp 640w" sizes="(max-width: 650px) 38vw, (max-width: 1150px) 25vw, 288px" width="384" height="576" loading="lazy" decoding="async" alt="御风而行海报。剑客贴着花坡御剑，前方是法罗群岛的海拱。">
-          </a>
-          <div class="flight-copy">
-            <p class="flight-meta">独立游戏 · 御剑飞行</p>
-            <h3>御风而行</h3>
-            <p class="flight-latin" lang="en">Winds over Vágar</p>
-            <p class="flight-blurb">从法罗群岛的花坡起剑。压低剑尖，花瓣沿剑尾翻起；飞出崖缘，贴着海面穿过玄武岩海拱。</p>
-            <a class="flight-play" href="games/yufeng/">开始试玩<span aria-hidden="true"> ↗</span></a>
-            <p class="flight-device">电脑浏览器 · 键盘操作</p>
+        <article class="project" id="yufeng" aria-labelledby="yufeng-title">
+          <figure class="work-media work-media-game"><a href="games/yufeng/" aria-label="试玩《御风》"><img src="media/yufeng-keyart-384.webp" srcset="media/yufeng-keyart-384.webp 384w, media/yufeng-keyart-640.webp 640w" sizes="(max-width: 650px) 184px, 224px" width="384" height="576" alt="《御风》海报。剑客脚踏长剑，从花坡望向法罗群岛的海拱。" loading="lazy" decoding="async"></a></figure>
+          <div class="work-info">
+            <h3 id="yufeng-title">御风</h3><p class="work-english" lang="en">Winds over Vágar</p>
+            <dl class="work-facts">
+              <div><dt>制作时间</dt><dd><time datetime="2026-12">2026 年 12 月</time></dd></div>
+              <div><dt>类型</dt><dd>玩法Demo</dd></div>
+              <div><dt>制作方式</dt><dd>前端纯代码</dd></div>
+            </dl>
+            <div class="work-summary"><h4>简介</h4><p>从法罗群岛的花坡上御剑出发。俯冲时借势加速，贴近花梢能卷起一串花瓣；飞出崖缘，还能压低剑尖，沿海面穿过玄武岩海拱。</p></div>
+            <div class="work-entry"><a class="work-action" href="games/yufeng/">开始试玩<span aria-hidden="true"> ↗</span></a><small>电脑浏览器 · 键盘操作</small></div>
           </div>
         </article>
-        <article class="project" id="mist">
-          <figure>
-            <video controls playsinline preload="none" width="968" height="480" poster="media/mist.jpg" aria-label="迷雾之地宣传片节选，约 29 秒" src="media/mist.mp4"></video>
-            <figcaption><span>宣传片节选</span><time datetime="PT28.88S">00:48–01:16.88 ／ 约 29 秒</time></figcaption>
-          </figure>
-          <div class="project-notes">
-            <p class="meta">2024 年个人早期尝试<br>网易 Y3 编辑器</p>
-            <h3>迷雾之地</h3>
-            <p class="topic">原型侧重 · 玩家的选择如何改变剧情</p>
-            <ul class="copy">
-              <li>在危险的迷雾中遇到求助者，玩家要决定是否交出随身的生命药剂。</li>
-              <li>我把这次取舍设计成支线的分岔点。交出药剂或留给自己，会让故事走向不同的后续剧情。</li>
-            </ul>
+        <article class="project" id="mist" aria-labelledby="mist-title">
+          <figure class="work-media work-media-video"><video id="mist-clip" controls playsinline preload="none" width="968" height="480" poster="media/mist.jpg" aria-label="《迷雾之地》宣传片节选，原片 00:48 至 01:16.88" src="media/mist.mp4"></video></figure>
+          <div class="work-info">
+            <h3 id="mist-title">迷雾之地</h3>
+            <dl class="work-facts">
+              <div><dt>制作时间</dt><dd><time datetime="2024">2024 年</time></dd></div>
+              <div><dt>类型</dt><dd>叙事Demo</dd></div>
+              <div><dt>制作方式</dt><dd>网易 Y3 编辑器</dd></div>
+            </dl>
+            <div class="work-summary"><h4>简介</h4><p>在迷雾中遇到求助的人，玩家要决定是否交出随身的生命药剂。我把这次取舍做成支线的分岔点，交出药剂和留给自己会走向不同的后续剧情。</p></div>
+            <div class="work-entry"><button class="work-action" type="button" data-clip="mist-clip" aria-controls="mist-clip">播放片段<span aria-hidden="true"> ▷</span></button><small>个人早期尝试 · 节选约 29 秒</small></div>
           </div>
         </article>
-        <article class="project" id="oath">
-          <figure>
-            <video controls playsinline preload="none" width="852" height="480" poster="media/oath.jpg" aria-label="破咒誓约宣传片节选，25 秒" src="media/oath.mp4"></video>
-            <figcaption><span>宣传片节选</span><time datetime="PT25S">00:15–00:40 ／ 25 秒</time></figcaption>
-          </figure>
-          <div class="project-notes">
-            <p class="meta">2024 年个人早期尝试<br>网易 Y3 编辑器</p>
-            <h3>破咒誓约</h3>
-            <p class="topic">原型侧重 · 共同经历如何加深同伴感情</p>
-            <ul class="copy">
-              <li>一道魔咒让两个人结伴上路。我设计了 NPC 同行系统，让玩家和同伴一起面对沿途的障碍。</li>
-              <li>我希望玩家回想起这名同伴时，能记得两人一起闯过的某个难关，让感情从这些共同经历中慢慢加深。</li>
-            </ul>
+        <article class="project" id="oath" aria-labelledby="oath-title">
+          <figure class="work-media work-media-video"><video id="oath-clip" controls playsinline preload="none" width="852" height="480" poster="media/oath.jpg" aria-label="《破咒誓约》宣传片节选，原片 00:15 至 00:40" src="media/oath.mp4"></video></figure>
+          <div class="work-info">
+            <h3 id="oath-title">破咒誓约</h3>
+            <dl class="work-facts">
+              <div><dt>制作时间</dt><dd><time datetime="2024">2024 年</time></dd></div>
+              <div><dt>类型</dt><dd>叙事Demo</dd></div>
+              <div><dt>制作方式</dt><dd>网易 Y3 编辑器</dd></div>
+            </dl>
+            <div class="work-summary"><h4>简介</h4><p>一道魔咒让两个陌生人结伴上路。我设计了同伴同行系统，让玩家和同伴一起面对沿途的障碍。我希望玩家回想起这位同伴时，还能记得两人一起闯过的难关。</p></div>
+            <div class="work-entry"><button class="work-action" type="button" data-clip="oath-clip" aria-controls="oath-clip">播放片段<span aria-hidden="true"> ▷</span></button><small>个人早期尝试 · 节选 25 秒</small></div>
           </div>
         </article>
-      </div>
+      </div><!-- works:end -->
     </div>
   </section>
   <section id="method" class="method">

@@ -100,7 +100,7 @@ export class Voyage {
       $('view').toBlob(blob=>{
         if(!blob)return;
         const url=URL.createObjectURL(blob),a=document.createElement('a');
-        a.href=url;a.download='御风而行-'+Date.now()+'.jpg';a.click();
+        a.href=url;a.download='御风-'+Date.now()+'.jpg';a.click();
         setTimeout(()=>URL.revokeObjectURL(url),30000);
       },'image/jpeg',.92);return;
     }

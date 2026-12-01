@@ -1,4 +1,4 @@
-御风而行 · Winds over Vágar
+御风 · Winds over Vágar
 场景、航线、摆放与植被分布、剑客、长剑、布带、海拱、房屋、海鸟、剑息系统与界面为本项目制作。
 
 飞行与环境系统使用 Jacob Miller 的 Petalwake 初版（2026），MIT。
