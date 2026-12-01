@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Yishan 的游戏任务与叙事设计作品集。观看个人游戏片段，了解剧情与 AI 演出的工作方法。">
-  <meta property="og:title" content="Yishan · 任务设计手记">
+  <meta property="og:title" content="单意 Yishan · 游戏剧情与任务设计">
   <meta property="og:description" content="游戏里的选择、一路同行的人，以及我做任务设计的方法。">
   <meta property="og:type" content="website">
-  <title>Yishan · 任务设计手记</title>
+  <title>单意 Yishan · 游戏剧情与任务设计</title>
   <link rel="icon" href="media/yishan-mark.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="style.css?v=film-3">
+  <link rel="stylesheet" href="style.css?v=folio-4">
   <script defer src="clips.js?v=film-2"></script>
 </head>
 <body id="top">
@@ -31,9 +31,9 @@
     <div class="cover">
       <img class="hero-art" src="media/jade-ox.webp" width="1672" height="941" fetchpriority="high" alt="夕阳下，小牛仰头蹭着老牛的脸颊。老牛半闭着眼衔草，两只牛角玉化的深浅不同，蹄边卧着一只野兔。">
     </div>
-    <div class="rail film-info">
-      <h1 id="title"><span>任务设计</span><span>手记</span></h1>
-      <dl class="credits"><dt>策划</dt><dd>单意 <span lang="en">Yishan</span></dd><dt>方向</dt><dd>游戏剧情与任务设计</dd></dl>
+    <div class="rail byline">
+      <h1 id="title">单意 <span lang="en">Yishan</span></h1>
+      <p>游戏剧情与任务设计</p>
     </div>
   </section>
   <section id="works" class="works">
@@ -74,29 +74,11 @@
     </div>
   </section>
   <section id="method" class="method">
-    <div class="rail method-grid">
-      <div>
-        <p class="role">个人工作方法</p>
-        <h2>我怎样用 AI<br>做剧情演出</h2>
-        <p class="intro">做一场戏，我先决定观众这一刻该看谁、该感受到什么。等镜头进了引擎，我会把带声音的实机录像交给独立评审，再决定哪些地方要重做。</p>
-      </div>
-      <div class="process">
-        <h3>从台本到实机，我在哪些地方做判断？</h3>
-        <ol>
-          <li><strong>定演出方向</strong><span>读台本、看参考，确定这场戏的情绪转折。</span></li>
-          <li><strong>确认空间与站位</strong><span>对照场地和角色位置，锁定同一份底稿。</span></li>
-          <li><strong>拍板分镜规划</strong><span>顺一遍情绪曲线，先画关键主镜，再补过渡。</span></li>
-        </ol>
-        <details><summary>我的四项 AI 使用经验</summary>
-          <dl><dt>图表工程</dt><dd>先把流程画出来，找到上下游缺了什么。</dd>
-          <dt>制定标准</dt><dd>把“自然一点”拆成可以回看的视线、构图和节奏。</dd>
-          <dt>循环工程</dt><dd>看片、定位、返修。反复卡在同一处时，由策划重看方向。</dd>
-          <dt>复利工程</dt><dd>把跑通的办法留下来。例如把录屏无声的排查步骤写进工具箱。</dd></dl>
-        </details>
-      </div>
+    <div class="rail method-head">
+      <h2 class="section-title">个人工作方法</h2>
     </div>
     <details class="rail workflow-fold" id="workflow" open>
-      <summary><span class="fold-closed">展开完整方法图解</span><span class="fold-open">收起完整方法图解</span></summary>
+      <summary><span class="method-subtitle">我怎样用 AI 做剧情演出</span><span class="fold-open">收起图解</span><span class="fold-closed">展开图解</span></summary>
       <!-- workflow:start -->
       <iframe title="AI 使用经验与演出工作流完整图解" allow="fullscreen" allowfullscreen srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-theme=&quot;light&quot;&gt;
@@ -244,17 +226,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-    }
-    .pill-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--c-primary-badge);
-      color: var(--c-primary);
-      border: 1px solid var(--c-primary-zstroke);
     }
     .page-title {
       margin: 0;
@@ -606,16 +577,42 @@
       .svg-stage::before { content: &quot;左右滑动查看完整流程图&quot;; display: block; margin-bottom: .5rem; color: var(--muted); font-size: .9rem; }
       .btn, .tab-btn { min-height: 38px; font-size: 14px; }
     }
-    @media print { .home-link { display: none; } }
+    @media screen {
+      .embedded[data-theme=&quot;light&quot;] { --bg:#f7f6f2; --fg:#24221f; --muted:#56544d; --card:#fffefa; --border:#dedbd4; --border-strong:#c5c2b9 }
+      .embedded .page-wrap { max-width:none; padding:0; gap:0 }
+      .embedded .top-header, .embedded #tabNav { display:none }
+      .embedded .reader-bar { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:6px; position:relative; z-index:1; padding:8px 12px; border-block:1px solid var(--border); background:var(--bg) }
+      .reader-bar label, .reader-tools summary { display:flex; align-items:center; gap:8px; font-size:13px; min-height:40px }
+      .reader-bar select { font-family:inherit; font-size:14px; font-weight:600; color:var(--fg); background:var(--card); padding:6px; min-height:36px; border:1px solid var(--border-strong); border-radius:2px }
+      .fit-control { display:none }
+      @media (max-width:1000px) {
+        .embedded .svg-host { min-width:1200px }
+        .embedded.fit .svg-host { min-width:0 }
+        .embedded.fit .svg-stage::before { display:none }
+        .reader-bar .fit-control { display:block; margin-left:auto; min-height:40px; border:0; background:transparent; color:var(--fg); text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+      }
+      @media (max-width:320px) {
+        .reader-bar .select-caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      }
+      .reader-tools summary { cursor:pointer; text-decoration:underline; text-underline-offset:3px }
+      .reader-tools .header-actions { position:absolute; right:6px; top:calc(100% - 4px); padding:12px; max-width:min(420px,96%); background:var(--card); border:1px solid var(--border-strong); box-shadow:0 5px 15px #0002 }
+      .embedded .main-section { gap:0 }
+      .embedded .svg-stage { order:-1; border:0; border-radius:0; box-shadow:none; padding:12px; background:var(--card) }
+      .embedded .svg-host { max-width:1380px; margin-inline:auto }
+      .embedded .svg-host svg { display:block }
+      .embedded .info-bar, .embedded .takeaway-card { border-radius:0; box-shadow:none }
+      .embedded .takeaways-grid { gap:0 }
+      .embedded .overview-list { padding:10px }
+    }
+    @media print { .reader-bar, .home-link { display: none; } }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class=&quot;page-wrap&quot;&gt;
-    &lt;a class=&quot;home-link&quot; href=&quot;index.html#method&quot;&gt;返回 Yishan 的任务设计手记&lt;/a&gt;
+    &lt;a class=&quot;home-link&quot; href=&quot;index.html#method&quot;&gt;返回单意的个人工作方法&lt;/a&gt;
     &lt;!-- 顶栏 --&gt;
     &lt;header class=&quot;top-header&quot;&gt;
       &lt;div class=&quot;header-left&quot;&gt;
-        &lt;span class=&quot;pill-badge&quot;&gt;团队分享 · AI 协作与制作实践&lt;/span&gt;
         &lt;h1 class=&quot;page-title&quot;&gt;AI 使用经验 &amp; AI 演出工作流&lt;/h1&gt;
       &lt;/div&gt;
       &lt;div class=&quot;header-actions&quot;&gt;
@@ -629,6 +626,12 @@
         &lt;button id=&quot;btnFullscreen&quot; class=&quot;btn btn-primary&quot;&gt;全屏演示&lt;/button&gt;
       &lt;/div&gt;
     &lt;/header&gt;
+
+    &lt;div class=&quot;reader-bar&quot; hidden&gt;
+      &lt;label&gt;&lt;span class=&quot;select-caption&quot;&gt;选择图解&lt;/span&gt; &lt;select id=&quot;readerSelect&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+      &lt;button class=&quot;fit-control&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;看全图&lt;/button&gt;
+      &lt;details class=&quot;reader-tools&quot;&gt;&lt;summary&gt;图解工具&lt;/summary&gt;&lt;/details&gt;
+    &lt;/div&gt;
 
     &lt;!-- 双模块导航 --&gt;
     &lt;nav id=&quot;tabNav&quot; class=&quot;nav-grid&quot;&gt;
@@ -659,7 +662,7 @@
         &lt;span id=&quot;chartStepIndicator&quot; class=&quot;step-chip&quot;&gt;1 / 6&lt;/span&gt;
       &lt;/section&gt;
 
-      &lt;section class=&quot;svg-stage&quot;&gt;
+      &lt;section class=&quot;svg-stage&quot; tabindex=&quot;0&quot; aria-label=&quot;流程图，可横向滚动&quot;&gt;
         &lt;div id=&quot;svgHost&quot; class=&quot;svg-host&quot;&gt;&lt;/div&gt;
         &lt;div class=&quot;legend-bar&quot;&gt;
           &lt;div class=&quot;legend-items&quot;&gt;
@@ -1656,6 +1659,7 @@
       document.getElementById(&#x27;chartSubtitle&#x27;).textContent = chart.subtitle;
       document.getElementById(&#x27;chartStepIndicator&#x27;).textContent = `${idx + 1} / ${CHARTS.length}`;
 
+      document.getElementById(&#x27;readerSelect&#x27;).value = activeId;
       const host = document.getElementById(&#x27;svgHost&#x27;);
       host.innerHTML = &#x27;&#x27;;
       host.appendChild(renderFlowchartSVG(chart));
@@ -1777,7 +1781,7 @@
     });
 
     window.addEventListener(&#x27;keydown&#x27;, (ev) =&gt; {
-      if (isOverview) return;
+      if (isOverview || ev.target.closest?.(&#x27;select, .svg-stage&#x27;)) return;
       if (ev.key === &#x27;ArrowRight&#x27; || ev.key === &#x27;PageDown&#x27;) {
         ev.preventDefault();
         stepPage(1);
@@ -1787,12 +1791,56 @@
       }
     });
 
+    if (window !== window.parent) {
+      document.documentElement.classList.add(&#x27;embedded&#x27;);
+      document.querySelector(&#x27;.home-link&#x27;).hidden = true;
+      const reader = document.querySelector(&#x27;.reader-bar&#x27;);
+      reader.hidden = false;
+      reader.querySelector(&#x27;.reader-tools&#x27;).append(document.querySelector(&#x27;.header-actions&#x27;));
+      const select = reader.querySelector(&#x27;select&#x27;);
+      document.querySelectorAll(&#x27;.nav-group&#x27;).forEach(group =&gt; {
+        const options = document.createElement(&#x27;optgroup&#x27;);
+        options.label = group.querySelector(&#x27;.nav-label&#x27;).textContent;
+        for (const tab of group.querySelectorAll(&#x27;.tab-btn&#x27;)) {
+          options.append(new Option(tab.textContent.replace(/^\d+\. /, &#x27;&#x27;).split(&#x27; (&#x27;)[0], tab.dataset.tab));
+        }
+        select.append(options);
+      });
+      select.addEventListener(&#x27;change&#x27;, () =&gt; {
+        activeId = select.value;
+        toggleOverview(false);
+      });
+      const toolsMenu = reader.querySelector(&#x27;details&#x27;);
+      function closeTools() {
+        toolsMenu.open = false;
+        toolsMenu.querySelector(&#x27;summary&#x27;).focus({preventScroll:true});
+      }
+      toolsMenu.querySelector(&#x27;.header-actions&#x27;).addEventListener(&#x27;click&#x27;, event =&gt; {
+        if (event.target.closest(&#x27;button&#x27;)) closeTools();
+      });
+      reader.addEventListener(&#x27;keydown&#x27;, event =&gt; {
+        if (event.key === &#x27;Escape&#x27; &amp;&amp; toolsMenu.open) closeTools();
+      });
+      const fit = reader.querySelector(&#x27;.fit-control&#x27;);
+      fit.addEventListener(&#x27;click&#x27;, () =&gt; {
+        const fitted = document.documentElement.classList.toggle(&#x27;fit&#x27;);
+        fit.setAttribute(&#x27;aria-pressed&#x27;, String(fitted));
+        fit.textContent = fitted ? &#x27;读细节&#x27; : &#x27;看全图&#x27;;
+      });
+      // The inline reader shares the homepage scroll; a standalone presentation keeps its own viewport.
+      const wrap = document.querySelector(&#x27;.page-wrap&#x27;);
+      if (window.frameElement &amp;&amp; window.ResizeObserver) {
+        new ResizeObserver(() =&gt; {
+          const height = Math.ceil(wrap.getBoundingClientRect().height);
+          if (height &gt; 0 &amp;&amp; !document.fullscreenElement) window.frameElement.style.height = height + &#x27;px&#x27;;
+        }).observe(wrap);
+      }
+      activeId = &#x27;design&#x27;;
+    }
     renderSingle();
     buildPrintDeck();
     document.getElementById(&#x27;btnPrint&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; window.print());
-    if (window !== window.parent) {
-      document.querySelector(&#x27;.home-link&#x27;).hidden = true;
-    }
+
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;

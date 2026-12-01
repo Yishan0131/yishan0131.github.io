@@ -2,7 +2,7 @@
   --ink: #101010;
   --muted: #525252;
   --line: #dededb;
-  --gutter: clamp(14px, 1.5vw, 32px);
+  --gutter: clamp(18px, 4vw, 84px);
   --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", "Microsoft YaHei", monospace;
   font-family: var(--sans);
@@ -19,7 +19,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 .rail { margin-inline: var(--gutter) }
 .skip { position: absolute; z-index: 9; top: -6rem; left: 14px; padding: .6rem; background: white }
 .skip:focus { top: 6px }
-.nav-band { position: absolute; z-index: 2; top: 6px; left: 6px; right: 6px; color: #fff; background: linear-gradient(#15131085, transparent) }
+.nav-band { position: absolute; z-index: 2; top: 6px; left: 6px; right: 6px; color: #fff; background: linear-gradient(#16110fd4, #16110f7a 58%, transparent) }
 .nav-inner { position: relative; height: 70px; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start }
 .nav-inner nav { display: flex; gap: clamp(18px, 2vw, 38px) }
 .nav-inner nav a { display: inline-block; font-size: .89rem; font-weight: 650; padding-block: 15px; text-decoration: none }
@@ -29,51 +29,46 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 .wordmark { font-size: 2.3rem; text-decoration: none; padding: 8px 5px }
 .mobile-menu { display: none }
 .cover { margin: 6px 6px 0; position: relative; background: #5e5344 }
-.hero-art { width: 100%; display: block; height: clamp(350px, 45.5vw, 76svh); object-fit: cover; object-position: 54% 59% }
-.film-info { display: grid; grid-template-columns: 2fr 1fr; margin-block: clamp(22px, 2.5vw, 42px) clamp(40px, 4.8vw, 82px); align-items: start }
-h1, h2, h3 { font-weight: 500; text-wrap: balance }
-.film-info h1 { font-size: clamp(54px, 6.65vw, 108px); letter-spacing: -.045em; line-height: 1.03; padding: 0 .15em .06em 0 }
-.film-info h1 span { display: block }
-.credits { border-left: 1px solid var(--line); padding-inline: var(--gutter) }
-.credits dt, .role, .meta, .project figcaption, .selection, .history-count { font: 500 .81rem/1.5 var(--mono); letter-spacing: .015em }
-.credits dd { font-size: clamp(15px, 1.22vw, 19px); line-height: 1.4; margin: .25rem 0 1.15rem }
-.credits dd:last-child { margin-bottom: 0 }
-.works, .method, .history { margin-bottom: clamp(52px, 6.8vw, 115px); scroll-margin-top: 14px }
-.works .rail, .method-grid, .history .rail { border-top: 1px solid var(--ink) }
-.section-title, .method h2 { font-size: clamp(32px, 3.7vw, 60px); line-height: 1.12; letter-spacing: -.055em }
-.works .section-title { margin: .28em 0 .7em }
+.hero-art { width: 100%; display: block; height: clamp(310px, 39vw, 61svh); object-fit: cover; object-position: 54% 62% }
+.byline { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 18px; padding-block:14px 19px }
+.byline h1 { font-weight:650; font-size:clamp(22px,2vw,29px); line-height:1.15; letter-spacing:-.035em }
+.byline h1 span { font:italic 1em Georgia,serif }
+.byline p { font-size:clamp(14px,1.1vw,17px); color:var(--muted) }
+.meta, .project figcaption, .selection, .history-count { font:500 .81rem/1.5 var(--mono) }
+.works, .method, .history { margin-bottom:clamp(46px,4.8vw,78px); scroll-margin-top:14px }
+.works .rail, .method-head, .history .rail { border-top:1px solid var(--ink) }
+.section-title { font-size:clamp(30px,2.7vw,44px); line-height:1.2; font-weight:650; letter-spacing:-.035em }
+.works .section-title, .method-head .section-title, .history .section-title { margin:0; padding-top:18px }
+.works .section-title { padding-bottom:18px }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.4vw, 44px) }
 .project { min-width: 0 }
-.project video { width: 100%; display: block; aspect-ratio: 1.9; object-fit: contain; background: #111 }
+.project video { width: 100%; height:auto; display: block; aspect-ratio: 1.9; object-fit: contain; background: #111 }
 .project figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; flex-wrap: wrap; color: var(--muted); margin: .5rem 0 1.1rem }
-.project-notes { display: grid; grid-template-columns: 1fr 1.3fr; gap: .32rem 1.2rem; border-top: 1px solid var(--line); padding-top: .85rem }
-.project h3 { font-size: clamp(28px, 2.7vw, 42px); line-height: 1.12; letter-spacing: -.055em; grid-column: 1; grid-row: 1 }
-.meta { grid-column: 1; grid-row: 2; color: var(--muted) }
-.topic { font-size: 1rem; font-weight: 600; grid-column: 2; grid-row: 1; align-self: end }
-.copy { grid-column: 2; grid-row: 2; font-size: 1rem; line-height: 1.68; max-width: 37em; margin: 0; padding-inline-start: 1.15em }
-.copy li + li { margin-top: .45em }
-.method-grid { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gutter); padding-top: 18px }
-.method .role { color: var(--muted); margin-bottom: .5rem }
-.intro, .history-intro { max-width: 32em; margin-block: 1rem 1.2rem }
-.process { padding-left: var(--gutter); border-left: 1px solid var(--line) }
-.process h3 { font-size: clamp(21px,2vw,30px); line-height: 1.3; letter-spacing: -.035em }
-.process ol { list-style: none; counter-reset: stage; padding: .8rem 0 }
-.process li { counter-increment: stage; display: grid; grid-template-columns: 2.5rem minmax(0,1fr); padding: .7rem 0; border-top: 1px solid var(--line) }
-.process li::before { content: counter(stage, decimal-leading-zero); grid-row: span 2; font: .88rem/1.8 var(--mono); color: var(--muted) }
-.process li span, .process dd, .game-note { color: var(--muted) }
-.process summary, .workflow-fold summary, .history summary { padding-block: .9rem; font-weight: 550 }
-.process dl { padding: .4rem 0 1rem } .process dt { margin-top: .5rem; font-weight: 600 }
-.workflow-fold { margin-top: 1.6rem; border-block: 1px solid var(--line) }
+.project-notes { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; border-top:1px solid var(--line); padding-top:16px }
+.project h3 { grid-area:1/1; font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif; font-size:clamp(27px,2.3vw,38px); line-height:1.22; font-weight:600; letter-spacing:.025em }
+.meta { grid-area:1/2; color:var(--muted); text-align:right }
+.topic, .copy { grid-column:1/-1 }
+.topic { margin:16px 0 6px; font-size:1rem; font-weight:650 }
+.copy { font-size:1rem; line-height:1.75; margin:0; padding-inline-start:1.15em; max-width:38em }
+.copy li + li { margin-top:.35em }
+.copy li::marker { color:#716956; font-size:.8em }
+.game-note { color:var(--muted) }
+.workflow-fold { border-bottom:1px solid var(--line) }
+.method-subtitle { font-size:clamp(16px,1.3vw,20px); line-height:1.4 }
+.workflow-fold summary { padding-block:7px 14px }
+.workflow-fold summary .fold-open, .workflow-fold summary .fold-closed { margin-left:auto; color:var(--muted); font-size:13px }
+.history summary { padding-block:14px; font-weight:550 }
 .workflow-fold iframe { width: 100%; height: 82vh; height: 82dvh; border: 0; display: block; margin-bottom: 1rem }
 .workflow-fold summary, .history summary { display: flex; align-items: center; gap: .75rem; list-style: none }
 .workflow-fold summary::after, .history summary::after { content: "+"; margin-left: auto; font: 1.4rem/1 var(--mono) }
+.workflow-fold summary::after { margin-left:0; font-size:1rem }
 .workflow-fold[open] summary::after, .history details[open] summary::after { content: "−" }
 .workflow-fold summary::-webkit-details-marker, .history summary::-webkit-details-marker, .mobile-menu summary::-webkit-details-marker { display:none }
 .fold-open, .workflow-fold[open] .fold-closed, .when-open, .history details[open] .when-closed { display:none }
 .workflow-fold[open] .fold-open, .history details[open] .when-open { display:inline }
-.history .section-title { margin-top: .35em }
+
 .selection { color: var(--muted); white-space: nowrap }
-.history-intro { max-width: 48em }
+.history-intro { max-width:48em; margin:14px 0 20px }
 .history details { border-block: 1px solid var(--line) }
 .history-count { color: var(--muted) }
 .history-groups { columns: 2; column-gap: 5vw; padding-block: 1rem }
@@ -86,13 +81,8 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance }
 footer { background: var(--ink); color: white }
 footer .rail { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 1rem; padding-block: 2.1rem }
 .foot-sign { font-size: 2.3rem } footer a { font-size: .95rem }
-@media (max-width: 850px) {
-  .film-info { grid-template-columns: 3fr 2fr; gap: 18px 0 }
-  .film-info h1 { font-size: clamp(48px, 7vw, 68px) }
-  .project-notes { display: flex; flex-direction: column; gap: .4rem } .project-notes h3 { order: -1 }
-}
 @media (max-width: 650px) {
-  :root { --gutter: 12px }
+  :root { --gutter: 18px }
   .cover { margin: 3px 3px 0 }
   .hero-art { height:auto; aspect-ratio: 16/9 }
   .nav-band { top:3px; left:3px; right:3px }
@@ -106,15 +96,12 @@ footer .rail { display:flex; align-items:center; justify-content:space-between; 
   .mobile-menu[open] { color:var(--ink); background:#fff; box-shadow:0 1px 12px #0002 }
   .mobile-menu[open] summary { margin-left:auto }
   .nav-inner .mobile-menu nav { display:grid; gap:0; min-width:140px }
+  .nav-inner .mobile-menu:not([open]) nav { display:none }
   .mobile-menu nav a { padding:10px 16px; border-top:1px solid var(--line) }
-  .film-info { grid-template-columns: 1fr; gap: 20px 0; margin-block: 22px 38px }
-  .film-info h1 { grid-column: 1/-1; grid-row:auto; font-size:clamp(58px,15vw,82px); line-height:1.03 }
-
-  .credits { border:0; padding:0 }
-  .credits dd { font-size:16px; margin-bottom:.7rem }
-  .gallery, .method-grid { grid-template-columns:1fr; gap:24px }
-  .gallery { gap:36px } .project-notes { padding-top:.6rem } .project figcaption { margin-bottom:.65rem }
-  .process { border-left:0; padding-left:0 } .method h2 br { display:none }
+  .gallery { grid-template-columns:1fr; gap:32px }
+  .byline { padding-block:12px 15px; gap:4px 13px }
+  .project figcaption { margin-bottom:.65rem }
+  .section-title { font-size:29px }
   .history-groups { columns:1 } .history summary { flex-wrap:wrap }
   footer .rail { display:grid; grid-template-columns:1fr auto } .foot-sign { grid-column:1/-1 }
 }

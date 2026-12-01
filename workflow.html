@@ -145,17 +145,6 @@
       flex-direction: column;
       gap: 6px;
     }
-    .pill-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--c-primary-badge);
-      color: var(--c-primary);
-      border: 1px solid var(--c-primary-zstroke);
-    }
     .page-title {
       margin: 0;
       font-size: 24px;
@@ -506,16 +495,42 @@
       .svg-stage::before { content: "左右滑动查看完整流程图"; display: block; margin-bottom: .5rem; color: var(--muted); font-size: .9rem; }
       .btn, .tab-btn { min-height: 38px; font-size: 14px; }
     }
-    @media print { .home-link { display: none; } }
+    @media screen {
+      .embedded[data-theme="light"] { --bg:#f7f6f2; --fg:#24221f; --muted:#56544d; --card:#fffefa; --border:#dedbd4; --border-strong:#c5c2b9 }
+      .embedded .page-wrap { max-width:none; padding:0; gap:0 }
+      .embedded .top-header, .embedded #tabNav { display:none }
+      .embedded .reader-bar { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:6px; position:relative; z-index:1; padding:8px 12px; border-block:1px solid var(--border); background:var(--bg) }
+      .reader-bar label, .reader-tools summary { display:flex; align-items:center; gap:8px; font-size:13px; min-height:40px }
+      .reader-bar select { font-family:inherit; font-size:14px; font-weight:600; color:var(--fg); background:var(--card); padding:6px; min-height:36px; border:1px solid var(--border-strong); border-radius:2px }
+      .fit-control { display:none }
+      @media (max-width:1000px) {
+        .embedded .svg-host { min-width:1200px }
+        .embedded.fit .svg-host { min-width:0 }
+        .embedded.fit .svg-stage::before { display:none }
+        .reader-bar .fit-control { display:block; margin-left:auto; min-height:40px; border:0; background:transparent; color:var(--fg); text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+      }
+      @media (max-width:320px) {
+        .reader-bar .select-caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      }
+      .reader-tools summary { cursor:pointer; text-decoration:underline; text-underline-offset:3px }
+      .reader-tools .header-actions { position:absolute; right:6px; top:calc(100% - 4px); padding:12px; max-width:min(420px,96%); background:var(--card); border:1px solid var(--border-strong); box-shadow:0 5px 15px #0002 }
+      .embedded .main-section { gap:0 }
+      .embedded .svg-stage { order:-1; border:0; border-radius:0; box-shadow:none; padding:12px; background:var(--card) }
+      .embedded .svg-host { max-width:1380px; margin-inline:auto }
+      .embedded .svg-host svg { display:block }
+      .embedded .info-bar, .embedded .takeaway-card { border-radius:0; box-shadow:none }
+      .embedded .takeaways-grid { gap:0 }
+      .embedded .overview-list { padding:10px }
+    }
+    @media print { .reader-bar, .home-link { display: none; } }
   </style>
 </head>
 <body>
   <div class="page-wrap">
-    <a class="home-link" href="index.html#method">返回 Yishan 的任务设计手记</a>
+    <a class="home-link" href="index.html#method">返回单意的个人工作方法</a>
     <!-- 顶栏 -->
     <header class="top-header">
       <div class="header-left">
-        <span class="pill-badge">团队分享 · AI 协作与制作实践</span>
         <h1 class="page-title">AI 使用经验 & AI 演出工作流</h1>
       </div>
       <div class="header-actions">
@@ -529,6 +544,12 @@
         <button id="btnFullscreen" class="btn btn-primary">全屏演示</button>
       </div>
     </header>
+
+    <div class="reader-bar" hidden>
+      <label><span class="select-caption">选择图解</span> <select id="readerSelect"></select></label>
+      <button class="fit-control" type="button" aria-pressed="false">看全图</button>
+      <details class="reader-tools"><summary>图解工具</summary></details>
+    </div>
 
     <!-- 双模块导航 -->
     <nav id="tabNav" class="nav-grid">
@@ -559,7 +580,7 @@
         <span id="chartStepIndicator" class="step-chip">1 / 6</span>
       </section>
 
-      <section class="svg-stage">
+      <section class="svg-stage" tabindex="0" aria-label="流程图，可横向滚动">
         <div id="svgHost" class="svg-host"></div>
         <div class="legend-bar">
           <div class="legend-items">
@@ -1556,6 +1577,7 @@
       document.getElementById('chartSubtitle').textContent = chart.subtitle;
       document.getElementById('chartStepIndicator').textContent = `${idx + 1} / ${CHARTS.length}`;
 
+      document.getElementById('readerSelect').value = activeId;
       const host = document.getElementById('svgHost');
       host.innerHTML = '';
       host.appendChild(renderFlowchartSVG(chart));
@@ -1677,7 +1699,7 @@
     });
 
     window.addEventListener('keydown', (ev) => {
-      if (isOverview) return;
+      if (isOverview || ev.target.closest?.('select, .svg-stage')) return;
       if (ev.key === 'ArrowRight' || ev.key === 'PageDown') {
         ev.preventDefault();
         stepPage(1);
@@ -1687,12 +1709,56 @@
       }
     });
 
+    if (window !== window.parent) {
+      document.documentElement.classList.add('embedded');
+      document.querySelector('.home-link').hidden = true;
+      const reader = document.querySelector('.reader-bar');
+      reader.hidden = false;
+      reader.querySelector('.reader-tools').append(document.querySelector('.header-actions'));
+      const select = reader.querySelector('select');
+      document.querySelectorAll('.nav-group').forEach(group => {
+        const options = document.createElement('optgroup');
+        options.label = group.querySelector('.nav-label').textContent;
+        for (const tab of group.querySelectorAll('.tab-btn')) {
+          options.append(new Option(tab.textContent.replace(/^\d+\. /, '').split(' (')[0], tab.dataset.tab));
+        }
+        select.append(options);
+      });
+      select.addEventListener('change', () => {
+        activeId = select.value;
+        toggleOverview(false);
+      });
+      const toolsMenu = reader.querySelector('details');
+      function closeTools() {
+        toolsMenu.open = false;
+        toolsMenu.querySelector('summary').focus({preventScroll:true});
+      }
+      toolsMenu.querySelector('.header-actions').addEventListener('click', event => {
+        if (event.target.closest('button')) closeTools();
+      });
+      reader.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toolsMenu.open) closeTools();
+      });
+      const fit = reader.querySelector('.fit-control');
+      fit.addEventListener('click', () => {
+        const fitted = document.documentElement.classList.toggle('fit');
+        fit.setAttribute('aria-pressed', String(fitted));
+        fit.textContent = fitted ? '读细节' : '看全图';
+      });
+      // The inline reader shares the homepage scroll; a standalone presentation keeps its own viewport.
+      const wrap = document.querySelector('.page-wrap');
+      if (window.frameElement && window.ResizeObserver) {
+        new ResizeObserver(() => {
+          const height = Math.ceil(wrap.getBoundingClientRect().height);
+          if (height > 0 && !document.fullscreenElement) window.frameElement.style.height = height + 'px';
+        }).observe(wrap);
+      }
+      activeId = 'design';
+    }
     renderSingle();
     buildPrintDeck();
     document.getElementById('btnPrint').addEventListener('click', () => window.print());
-    if (window !== window.parent) {
-      document.querySelector('.home-link').hidden = true;
-    }
+
   </script>
 </body>
 </html>
