@@ -51,7 +51,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 .work-media video { width:100%; height:auto; min-height:0; max-height:100%; display:block; object-fit:contain; background:#181c1b }
 .work-info { min-width:0; max-width:40rem }
 .work-info h3 { margin:0; color:#192d2a; font:600 clamp(30px,3.1vw,49px)/1.13 "Songti SC","Noto Serif CJK SC",SimSun,serif; letter-spacing:.045em }
-.work-english { margin:4px 0 0; font:italic clamp(16px,1.4vw,21px)/1.35 Georgia,serif; color:#435c55 }
+.work-english { margin:4px 0 0; font:400 clamp(16px,1.4vw,21px)/1.35 Georgia,serif; letter-spacing:.035em; color:#435c55 }
 .work-facts { display:grid; grid-template-columns:1.1fr .85fr 1.2fr; gap:8px 15px; margin:clamp(14px,1.45vw,22px) 0 0; padding-top:11px; border-top:1px solid #cdd4ce }
 .work-facts dt,.work-summary h4 { font:500 .75rem/1.4 var(--sans); color:#555f5a; margin:0 }
 .work-facts dd { margin:4px 0 0; font:550 .94rem/1.45 var(--sans) }
