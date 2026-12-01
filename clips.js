@@ -35,6 +35,20 @@ if (location.protocol !== "file:") {
   }
 }
 
+for (const preview of document.querySelectorAll("[data-video-src]")) {
+  preview.addEventListener("click", () => {
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.poster = preview.querySelector("img").src;
+    video.setAttribute("aria-label", preview.dataset.videoLabel);
+    video.src = preview.dataset.videoSrc;
+    preview.replaceWith(video);
+    video.focus({ preventScroll: true });
+    video.play().catch(() => { /* Native controls allow retrying playback. */ });
+  }, { once: true });
+}
+
 for (const button of document.querySelectorAll("[data-clip]")) {
   const video = document.getElementById(button.dataset.clip);
   const label = button.firstChild;

@@ -49,6 +49,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em
 .work-media-game a { display:flex; align-items:center; justify-content:center; height:100%; max-width:100%; min-height:0 }
 .work-media-game img { display:block; height:100%; width:auto; aspect-ratio:2/3; max-width:100%; object-fit:contain }
 .work-media video { width:100%; height:auto; min-height:0; max-height:100%; display:block; object-fit:contain; background:#181c1b }
+.work-media.work-media-trailer { height:auto; aspect-ratio:16/9; background:#181c1b }
+.trailer-preview { position:relative; width:100%; padding:0; border:0; display:block; cursor:pointer; background:#181c1b }
+.trailer-preview img { display:block; width:100%; height:auto }
+.trailer-preview span { position:absolute; bottom:12px; left:12px; padding:7px 11px; color:#fff; background:rgb(16 34 31 / 90%); font:600 .85rem/1.4 var(--sans) }
+.trailer-preview:focus-visible { outline:3px solid #fff; outline-offset:-4px }
 .work-info { min-width:0; max-width:40rem }
 .work-info h3 { margin:0; color:#192d2a; font:600 clamp(30px,3.1vw,49px)/1.13 "Songti SC","Noto Serif CJK SC",SimSun,serif; letter-spacing:.045em }
 .work-english { margin:4px 0 0; font:400 clamp(16px,1.4vw,21px)/1.35 Georgia,serif; letter-spacing:.035em; color:#435c55 }
