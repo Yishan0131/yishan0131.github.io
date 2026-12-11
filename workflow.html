@@ -478,6 +478,10 @@
         flex-direction: column;
         gap: 10px;
       }
+      .print-slide .svg-host[data-print-host="production"] svg { height: 104mm }
+      .print-slide .takeaway-card { gap: 3px }
+      .print-slide .takeaway-title { font-size: 12px; line-height: 1.25 }
+      .print-slide .takeaway-body { font-size: 11.5px; line-height: 1.35 }
       .print-slide:last-child { page-break-after: auto; break-after: auto; }
       .svg-stage { overflow: visible; padding: 10px; box-shadow: none; }
       .svg-host { min-width: 0; }
@@ -502,12 +506,13 @@
       .embedded .reader-bar { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:6px; position:relative; z-index:1; padding:8px 12px; border-block:1px solid var(--border); background:var(--bg) }
       .reader-bar label, .reader-tools summary { display:flex; align-items:center; gap:8px; font-size:13px; min-height:40px }
       .reader-bar select { font-family:inherit; font-size:14px; font-weight:600; color:var(--fg); background:var(--card); padding:6px; min-height:36px; border:1px solid var(--border-strong); border-radius:2px }
-      .fit-control { display:none }
+      .reader-bar .fit-control { display:block; margin-left:auto; min-height:40px; border:0; background:transparent; color:var(--fg); text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+      .embedded:not(.fit) #svgHost { min-width:var(--chart-width) }
+      .embedded.fit .svg-host { min-width:0 }
+      .embedded.fit .svg-stage::before { display:none }
       @media (max-width:1000px) {
         .embedded .svg-host { min-width:1200px }
-        .embedded.fit .svg-host { min-width:0 }
-        .embedded.fit .svg-stage::before { display:none }
-        .reader-bar .fit-control { display:block; margin-left:auto; min-height:40px; border:0; background:transparent; color:var(--fg); text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+        html:not(.embedded) #svgHost { min-width:var(--chart-width) }
       }
       @media (max-width:320px) {
         .reader-bar .select-caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
@@ -585,10 +590,10 @@
         <div class="legend-bar">
           <div class="legend-items">
             <span class="legend-item"><span class="swatch" style="background:var(--c-primary-fill);border:1.5px solid var(--c-primary)"></span>核心执行 / 协作</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--c-gate-fill);border:1.5px solid var(--c-gate)"></span>策划把关 / 过关检查</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--c-gate-fill);border:1.5px solid var(--c-gate)"></span>策划把关 / 过关门禁</span>
             <span class="legend-item"><span class="swatch" style="background:var(--c-asset-fill);border:1.5px solid var(--c-asset)"></span>锁定底稿 / 沉淀工具 / 成品</span>
             <span class="legend-item"><span class="swatch" style="background:var(--c-loop-fill);border:1.5px solid var(--c-loop)"></span>评审挑刺 / 循环返修</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--c-accel-fill);border:1.5px dashed var(--c-accel)"></span>可选提速方案</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--c-accel-fill);border:1.5px dashed var(--c-accel)"></span>提速小棚 / 跨库联动</span>
           </div>
           <span>支持键盘 ← / → 或翻页笔切换</span>
         </div>
@@ -761,7 +766,7 @@
           {
             tag: '项目实践',
             title: '从反复手工排障到开局自带工具包',
-            body: '此前在过场制作中碰到的录屏无声、大世界卡顿、多开冲突等难题，均已沉淀为独立脚本与规则，新场次开局即可直接绕过老坑。'
+            body: '此前在过场制作中碰到的录屏无声、大世界卡顿、多开冲突与返工难题，均已沉淀为独立脚本与渐进门禁，新场次开局直接绕过老坑。'
           },
           {
             tag: '日常习惯',
@@ -982,7 +987,7 @@
               '• 拆成构图、视线、节奏等具体项',
               '• 分出“必须修”和“锦上添花”',
               '• 踩红线一票封顶，不能混过关',
-              '• 定死及格线（如 90 分无硬伤）'
+              '• 分层定线（批次 85 / 终审 90）'
             ]
           },
           {
@@ -1060,256 +1065,449 @@
         ]
       },
 
-      // 5. AI 演出工作流 · 设计篇
+      // 5. AI 演出工作流 · 设计篇（实景动线前置 × 动作设计双载体）
       {
         id: 'design',
         module: '模块二 · AI 演出工作流（1/2）',
         title: 'AI 演出工作流 · 设计篇（Design Phase）',
-        subtitle: '从台本文字到锁死的分镜包：靠「唯一底稿 + 三次策划拍板 + 情绪曲线 + 先主镜后过渡镜」，把大返工消灭在进引擎之前。',
-        width: 1160,
-        height: 656,
+        subtitle: '实景人机动线前置 + 唯一底稿 + 情绪曲线；动作设计明确由「A. 两轮手绘分镜」与「B. 视频生成模型（Seedance 2.5，定动作设计与演出节奏）」两部分协同完成。',
+        width: 1460,
+        height: 666,
         zones: [
-          { x: 20, y: 20, w: 1120, h: 400, label: 'AI 协作与出图区（整理 · 排调度 · 画曲线 · 出分镜）', tone: 'primary' },
-          { x: 20, y: 446, w: 1120, h: 190, label: '策划 / 导演把关区 · 关键节点停下拍板（没点头不砸下一步成本）', tone: 'gate' },
-          { x: 500, y: 60, w: 248, h: 340, label: '体验节奏打磨', tone: 'loop', dashed: true },
-          { x: 774, y: 60, w: 344, h: 340, label: '分镜两轮出图（统一手绘画风 · 逐张单帧）', tone: 'loop', dashed: true }
+          { x: 20, y: 20, w: 1420, h: 406, label: 'AI 协作与设计产出区（定意图 · 排实景动线 · 画情绪曲线 · 动作设计双载体：分镜 + 视频生成）', tone: 'primary' },
+          { x: 20, y: 452, w: 1420, h: 194, label: '策划 / 导演把关与设计定稿区 · 关键节点停下拍板（没点头不砸下一步成本）', tone: 'gate' },
+          { x: 494, y: 60, w: 238, h: 346, label: '逐镜规划与体验打磨', tone: 'loop', dashed: true },
+          { x: 750, y: 60, w: 296, h: 346, label: '动作设计 A · 分镜两轮出图（逐张单帧）', tone: 'loop', dashed: true },
+          { x: 1106, y: 60, w: 314, h: 346, label: '动作设计 B · 视频生成模型（动作与节奏）', tone: 'accel', dashed: true }
         ],
         nodes: [
           {
-            id: 'd1', x: 42, y: 78, w: 190, h: 122, tone: 'neutral', step: '01',
+            id: 'd1', x: 40, y: 80, w: 186, h: 122, tone: 'neutral', step: '01',
             title: '吃透台本与参考',
             lines: ['读懂剧情台本和情绪节点', '看齐角色原图与真实场景', '实看 3A 参考片拆解好在哪']
           },
           {
-            id: 'd2', x: 42, y: 254, w: 190, h: 122, tone: 'primary', step: '02',
+            id: 'd2', x: 40, y: 256, w: 186, h: 122, tone: 'primary', step: '02',
             title: '明确这场戏的目标',
             lines: ['写出演出目标分析报告', '说清角色意图和最关键瞬间', '划出绝不能改的剧情事实']
           },
           {
-            id: 'g1', x: 42, y: 492, w: 190, h: 122, tone: 'gate', step: '把关 1',
+            id: 'g1', x: 40, y: 498, w: 186, h: 128, tone: 'gate', step: '把关 1',
             title: '策划拍板演出方向',
-            lines: ['认可情绪重点和核心目标', '方向没对齐，不往后排镜头']
+            lines: ['认可情绪重点和核心目标', '方向没对齐，不往后排调度']
           },
           {
-            id: 'd3', x: 274, y: 78, w: 196, h: 122, tone: 'primary', step: '03',
-            title: '看场地、排站位',
-            lines: ['看清场地走位和遮挡物', '画出平面站位与移动路线', '定死镜头朝向、左右不跳轴']
+            id: 'd3', x: 266, y: 80, w: 194, h: 122, tone: 'primary', step: '03 · 先动线后分镜',
+            title: '实景排人机动线',
+            lines: ['在实景图排角色和机位路线', '定死轴线、遮挡与静止保持点', '禁为单帧好看私自挪人换边']
           },
           {
-            id: 'd4', x: 274, y: 254, w: 196, h: 122, tone: 'asset', step: '04',
-            title: '锁定演出底稿',
-            lines: ['生成唯一底稿 (DialogueSet)', '统一台词、站位、情绪与动作', '下游画图做片全认这份底稿']
+            id: 'd4', x: 266, y: 256, w: 194, h: 122, tone: 'asset', step: '04',
+            title: '锁定调度与底稿',
+            lines: ['生成实景调度图 + 唯一底稿', '统一台词、站位、情绪与动作', '下游拆镜和做片全认这份底稿']
           },
           {
-            id: 'g2', x: 274, y: 492, w: 196, h: 122, tone: 'gate', step: '把关 2',
-            title: '确认空间与底稿',
-            lines: ['核对实景站位和镜头朝向', '想加新创意须审批再回写']
+            id: 'g2', x: 266, y: 498, w: 194, h: 128, tone: 'gate', step: '把关 2',
+            title: '确认动线与底稿',
+            lines: ['先点头整场人机动线再拆镜', '改已定路线须回调度图重批']
           },
           {
-            id: 'd5', x: 518, y: 98, w: 212, h: 122, tone: 'primary', step: '05',
-            title: '写分镜表 + 画情绪曲线',
-            lines: ['写出每镜拍谁、景别和氛围', '调用生图真画一张情绪曲线', '一眼看清哪里平淡、哪里爆发']
+            id: 'd5', x: 510, y: 98, w: 206, h: 122, tone: 'primary', step: '05',
+            title: '逐镜标点 + 画情绪曲线',
+            lines: ['每镜标清人机落点与画外进度', '脚本核对动线 + 真画情绪曲线', '一眼看清哪里平淡、哪里爆发']
           },
           {
-            id: 'd6', x: 518, y: 260, w: 212, h: 122, tone: 'loop', step: '06',
+            id: 'd6', x: 510, y: 262, w: 206, h: 122, tone: 'loop', step: '06',
             title: '整场顺一遍，不对就调',
-            lines: ['从头顺读，挑出最大体验落差', '每次聚焦调一个关键点', '改完同步更新镜表和曲线图']
+            lines: ['从头顺读，挑出最大体验落差', '冲突优先调机位切点，不乱挪人', '改完同步更新镜表和曲线图']
           },
           {
-            id: 'g3', x: 518, y: 492, w: 212, h: 122, tone: 'gate', step: '把关 3',
+            id: 'g3', x: 510, y: 498, w: 206, h: 128, tone: 'gate', step: '把关 3',
             title: '策划拍板分镜规划',
-            lines: ['对照镜表和情绪曲线审看', '点头后再启动耗时画分镜']
+            lines: ['对照镜表、点位和曲线审看', '点头后再启动耗时画分镜']
           },
           {
-            id: 'd7', x: 794, y: 98, w: 304, h: 122, tone: 'loop', step: '07 · 第一轮',
+            id: 'd7', x: 766, y: 98, w: 264, h: 122, tone: 'loop', step: '07 · 分镜第一轮',
             title: '先画关键主镜，立住故事骨架',
-            lines: ['只画决定剧情能不能看懂的关键镜', '重点查长相、服装、朝向、视线穿帮', '主镜硬伤清零后，才准进下一轮']
+            lines: ['只画决定剧情理解的关键主镜', '查长相、服装、朝向、视线穿帮', '主镜硬伤清零后，才准进下一轮']
           },
           {
-            id: 'd8', x: 794, y: 260, w: 304, h: 122, tone: 'loop', step: '08 · 第二轮',
+            id: 'd8', x: 766, y: 262, w: 264, h: 122, tone: 'loop', step: '08 · 分镜第二轮',
             title: '按缺口补过渡镜，整场过关',
-            lines: ['看相邻主镜哪接不上、缺反应，按需补图', '按播放顺序串通分支选项和结尾退场', '整场静态分镜验收通过']
+            lines: ['看相邻主镜衔接缺口按需补图', '串通分支选项与结尾退场', '定死构图、景别与表演意图']
           },
           {
-            id: 'g4', x: 794, y: 492, w: 304, h: 122, tone: 'asset', step: '设计定稿',
-            title: '打包锁定设计 → 转入制作篇',
-            lines: ['交出：锁定底稿 + 分镜规划表', '+ 情绪曲线图 + 逐张手绘分镜', '（非锁视角 CG 可同步接预演/需求单）']
+            id: 'g4', x: 766, y: 498, w: 264, h: 128, tone: 'asset', step: '把关 4 · 静态设计定稿',
+            title: '分镜包定稿 → 进制作篇静态版',
+            lines: ['交出：调度图 + 底稿 + 情绪曲线', '+ 逐张手绘分镜（统一手绘画风）', '转制作篇先搭 01 版静态分镜序列']
+          },
+          {
+            id: 'd9', x: 1122, y: 98, w: 282, h: 126, tone: 'accel', step: '09 · 视频生成模型',
+            title: 'Seedance 2.5 出动作设计视频',
+            lines: ['默认调用项目内置 Seedance 2.5 Skill', '输入：锁定分镜/静态帧 + 台词节奏', '产出最契合对话的动作设计与节奏']
+          },
+          {
+            id: 'd10', x: 1122, y: 262, w: 282, h: 122, tone: 'loop', step: '10 · 动作与节奏校准',
+            title: '核对动作贴合度与演出节奏',
+            lines: ['对照台词重音检视张力与连贯性', '不契合就调提示重出完整镜头', '严禁 Agent 自行 P 图修帧凑假动作']
+          },
+          {
+            id: 'g5', x: 1122, y: 498, w: 282, h: 128, tone: 'gate', step: '动作设计确认',
+            title: '确认动作视频 → 交 Animation 制作',
+            lines: ['策划确认视频中的动作与演出节奏', '锁视角：静态锁版且库<90%精准触发', 'AI 照确认视频走完整动画工作流']
           }
         ],
         edges: [
-          { pts: [[137, 200], [137, 254]], color: 'main' },
-          { pts: [[137, 376], [137, 492]], color: 'warn', label: '停下确认', lx: 137, ly: 433 },
-          { pts: [[232, 553], [253, 553], [253, 139], [274, 139]], color: 'pass', width: 2 },
-          { pts: [[372, 200], [372, 254]], color: 'main' },
-          { pts: [[372, 376], [372, 492]], color: 'warn', label: '锁定底稿', lx: 372, ly: 433 },
-          { pts: [[470, 553], [486, 553], [486, 159], [518, 159]], color: 'pass', width: 2 },
-          { pts: [[584, 220], [584, 260]], color: 'primary', label: '顺读', lx: 562, ly: 240 },
-          { pts: [[664, 260], [664, 220]], color: 'loop', dashed: true, label: '调完重画', lx: 696, ly: 240 },
-          { pts: [[624, 382], [624, 492]], color: 'warn', label: '一起送审', lx: 624, ly: 433 },
-          { pts: [[730, 553], [761, 553], [761, 159], [794, 159]], color: 'pass', width: 2 },
-          { pts: [[890, 220], [890, 260]], color: 'pass', label: '主镜过关', lx: 854, ly: 240 },
-          { pts: [[1016, 260], [1016, 220]], color: 'loop', dashed: true, label: '改主镜重审', lx: 1054, ly: 240 },
-          { pts: [[946, 382], [946, 492]], color: 'pass', width: 2.4, label: '整场分镜过关', lx: 946, ly: 433 }
+          { pts: [[133, 202], [133, 256]], color: 'main' },
+          { pts: [[133, 378], [133, 498]], color: 'warn', label: '停下确认', lx: 133, ly: 438 },
+          { pts: [[226, 562], [246, 562], [246, 141], [266, 141]], color: 'pass', width: 2 },
+          { pts: [[363, 202], [363, 256]], color: 'main' },
+          { pts: [[363, 378], [363, 498]], color: 'warn', label: '锁动线底稿', lx: 363, ly: 438 },
+          { pts: [[460, 562], [478, 562], [478, 159], [510, 159]], color: 'pass', width: 2 },
+          { pts: [[576, 220], [576, 262]], color: 'primary', label: '顺读', lx: 554, ly: 241 },
+          { pts: [[652, 262], [652, 220]], color: 'loop', dashed: true, label: '调完重画', lx: 684, ly: 241 },
+          { pts: [[613, 384], [613, 498]], color: 'warn', label: '一起送审', lx: 613, ly: 438 },
+          { pts: [[716, 562], [741, 562], [741, 159], [766, 159]], color: 'pass', width: 2 },
+          { pts: [[856, 220], [856, 262]], color: 'pass', label: '主镜过关', lx: 822, ly: 241 },
+          { pts: [[962, 262], [962, 220]], color: 'loop', dashed: true, label: '改主镜重审', lx: 998, ly: 241 },
+          { pts: [[898, 384], [898, 498]], color: 'pass', width: 2.3, label: '分镜过关', lx: 898, ly: 438 },
+          { pts: [[1030, 562], [1076, 562], [1076, 161], [1122, 161]], color: 'accel', width: 2.2, dashed: true, label: '库<90%/CG', lx: 1076, ly: 360 },
+          { pts: [[1214, 224], [1214, 262]], color: 'accel', label: '审节奏', lx: 1184, ly: 243 },
+          { pts: [[1320, 262], [1320, 224]], color: 'loop', dashed: true, label: '重出整镜', lx: 1356, ly: 243 },
+          { pts: [[1263, 384], [1263, 498]], color: 'pass', width: 2.4, label: '动作视频确认', lx: 1263, ly: 438 }
         ],
         takeaways: [
           {
-            tag: '源头防偏',
-            title: '一份唯一底稿管到底 + 三次关键把关',
-            body: '意图未定不排站位，规划未确认不开画分镜，所有阶段围绕同一份锁定底稿推进，避免下游返工。'
+            tag: '动线先行',
+            title: '先确认实景角色与摄影机动线，再拆镜号',
+            body: '在画分镜前先把整场走位、机位路线和静止保持点钉死在实景图上；构图冲突优先调机位和切点，绝不为单帧好看私自挪人换边。'
           },
           {
             tag: '体验可视',
-            title: '实画“情绪曲线图”，先控节奏再磨镜头',
-            body: '顺着镜序真实画出情绪与关注度起伏曲线，哪里平淡、哪里需要转折一目了然，改规划同步更新曲线图。'
+            title: '逐镜标点校验 + 实画“情绪曲线图”',
+            body: '每个镜号严格对应动线落点并跑脚本核对，同时真实画出整场情绪起伏曲线，哪里平淡、哪里需要转折一目了然。'
           },
           {
-            tag: '两轮出图',
-            title: '先立关键主镜骨架，再按缺口补过渡镜',
-            body: '第一轮集中打牢决定故事理解的主镜并清零穿帮；第二轮只在相邻衔接存在缺口时按需补图，杜绝凑数废镜。'
+            tag: '双载体设计',
+            title: '分镜定构图意图 + Seedance 2.5 定动作与节奏',
+            body: '动作设计由「两轮单帧分镜」与「视频生成模型（默认内置 Seedance 2.5 Skill）」协同完成：分镜锁构图与朝向，视频模型产出最契合当前对话的动作设计与演出节奏供确认。'
           }
         ]
       },
 
-      // 6. AI 演出工作流 · 制作篇
+      // 6. AI 演出工作流 · 制作篇（五阶段渐进式逐镜流水线 × 90% 动作契合度分流）
       {
         id: 'production',
         module: '模块二 · AI 演出工作流（2/2）',
-        title: 'AI 演出工作流 · 制作篇（Production Phase）',
-        subtitle: '在真实 UE 引擎里落地成片：大世界切轻量小棚并行提速 + UE 与 AI 视频配合定表演 + 独立 AI 看片循环返修 + 回原图终验交付。',
-        width: 1196,
-        height: 716,
+        title: 'AI 演出工作流 · 制作篇（静态锁版 × 90% 动作分流 × 逐镜批次流水线）',
+        subtitle: '10m 侧边隔离小棚 → 01 版纯静态分镜锁版 → 动作库契合度判定（≥90% 复用 / <90% 先用内置 Seedance 2.5 出视频定设计再走完整 Animation 工作流）→ 逐镜 10 要素与连续性 → 每 3 镜异步看版 → 回原图终验。',
+        width: 1756,
+        height: 840,
         zones: [
-          { x: 18, y: 20, w: 252, h: 676, label: '阶段一 · 准备素材与提速', tone: 'accel' },
-          { x: 294, y: 20, w: 294, h: 676, label: '阶段二 · 搭出初版与定表演', tone: 'primary' },
-          { x: 612, y: 20, w: 292, h: 676, label: '阶段三 · 看片打分与循环改', tone: 'loop' },
-          { x: 928, y: 20, w: 250, h: 676, label: '阶段四 · 回原图终验与交付', tone: 'asset' }
+          { x: 14,   y: 20, w: 224, h: 764, label: 'Stage 0 · 备场与 10m 小棚', tone: 'accel' },
+          { x: 266,  y: 20, w: 234, h: 764, label: 'Stage 1 · 01 版静态锁版', tone: 'gate' },
+          { x: 526,  y: 20, w: 352, h: 764, label: 'Stage 2A · 动作契合度分流与定制', tone: 'accel' },
+          { x: 906,  y: 20, w: 254, h: 764, label: 'Stage 2B · 逐镜全要素精制', tone: 'primary' },
+          { x: 1186, y: 20, w: 294, h: 764, label: 'Stage 3 · 每 3 镜验收与不停机', tone: 'loop' },
+          { x: 1508, y: 20, w: 232, h: 764, label: 'Stage 4 · 回原图终验与交付', tone: 'asset' }
         ],
         nodes: [
+          // Stage 0: x=26, w=200
           {
-            id: 'p1', x: 36, y: 72, w: 216, h: 126, tone: 'primary', step: '01',
-            title: '转成引擎制作清单',
-            lines: ['把设计包转成可执行制作单', '逐句核对动作、配音、口型字幕', '先试写单角色，验通再批量铺']
-          },
-          {
-            id: 'p2', x: 36, y: 254, w: 216, h: 186, tone: 'accel', step: '可选提速',
-            title: '切 1:1 轻量小场地',
+            id: 'p0_1', x: 26, y: 66, w: 200, h: 148, tone: 'primary', step: '01 · 备场',
+            title: '拆解制作清单与素材',
             lines: [
-              '大世界地图太卡加载慢时开启',
-              '• 原图只读提取建筑、光照与地形',
-              '• 独立打开小棚，大幅省显存',
-              '• 实测地面高度误差 ≤ 2 厘米',
-              '• 1:1 原坐标，回原图零偏移'
+              '把设计包转成引擎制作单',
+              '逐句核对动作、配音与字幕',
+              '锁定专属目录，原图只读',
+              '先跑单人绑定，验通再铺'
             ]
           },
           {
-            id: 'p3', x: 36, y: 494, w: 216, h: 174, tone: 'accel', step: '多开并行',
-            title: '多开编辑器同时做',
+            id: 'p0_2', x: 26, y: 260, w: 200, h: 196, tone: 'accel', step: '默认标配',
+            title: '切 10m×10m 轻量小棚',
             lines: [
-              '• 同时开 2~3 个引擎做不同场',
-              '• 各自写独占目录，绝不打架',
-              '• 承接约 90% 的高频画面调整',
-              '• 录真声音时自动排队防串音'
+              '大世界地图默认先切小棚',
+              '• 50cm 精细地形，误差 ≤2cm',
+              '• 保留真实光照与外圈远景',
+              '• 1:1 原坐标，回迁零偏移',
+              '• 源大地图全程只读不修改'
             ]
           },
           {
-            id: 'p4', x: 312, y: 72, w: 238, h: 124, tone: 'primary', step: '02',
-            title: '搭出 UE 第一版',
-            lines: ['摆好站位、走位、视线和相机', '对齐台词时间、字幕、配音口型', '保存重载，录一版完整回放']
-          },
-          {
-            id: 'p5', x: 312, y: 228, w: 238, h: 102, tone: 'gate', step: '方式选择',
-            title: '要不要用 AI 预演定表演？',
-            lines: ['重点场次先看整场 AI 视频定节奏', '常规场次可直接进动作精修']
-          },
-          {
-            id: 'p6', x: 312, y: 364, w: 238, h: 168, tone: 'gate', step: '人机配合',
-            title: 'Seedance 2.5 整场预演',
+            id: 'p0_3', x: 26, y: 502, w: 200, h: 196, tone: 'accel', step: '无打扰隔离',
+            title: '侧边独立窗口 + 审片面板',
             lines: [
-              '① 策划看 UE 第一版锁死机位构图',
-              '② 按锁定镜头生成整场 AI 表演片',
-              '③ 策划看片定语速、留白和反应',
-              '④ 改机位回①；改表演整镜重生成',
-              '   （严禁拿工具硬 P 视频画面）'
+              '• 侧边后台启动，不抢焦点',
+              '• 绝不占用策划正式引擎窗',
+              '• 侧边栏直看对比图与视频',
+              '• 支持多开并行，目录隔离',
+              '• 共享表只读，录屏自动排队'
+            ]
+          },
+
+          // Stage 1: x=288, w=200 (left gutter 266..288 for return loop)
+          {
+            id: 'p1_1', x: 288, y: 66, w: 200, h: 196, tone: 'primary', step: '02 · 纯静态',
+            title: '搭 01 版纯静态分镜',
+            lines: [
+              '1:1 还原构图、景别和机位',
+              '禁动态表演、配音与镜头位移',
+              '• 蹲/坐/躺必须复用冻结静姿',
+              '  防二阶段头高差导致全返工',
+              '• 无走位镜位置朝向零跳变',
+              '  靠机位环绕还原正反打'
             ]
           },
           {
-            id: 'p7', x: 312, y: 564, w: 238, h: 104, tone: 'primary', step: '03',
-            title: '回修最终版与细挑动作',
-            lines: ['对照定好的视频时间点调停顿', '从动作库精选贴合语意的手势']
+            id: 'p1_2', x: 288, y: 310, w: 200, h: 152, tone: 'loop', step: '自检出看板',
+            title: '静态自检 + 并排对比看板',
+            lines: [
+              '逐格查屏位、景别和轴线',
+              '导出「原分镜 vs 实拍帧」',
+              '脚本核验无动态动作与运镜',
+              '发消息通知策划看 01 版'
+            ]
           },
           {
-            id: 'p8', x: 654, y: 72, w: 234, h: 124, tone: 'primary', step: '04',
-            title: '重载 + 录真声音实机片',
-            lines: ['从硬盘重载，排除内存假生效', '锁定窗口，录真实画面和游戏音', '对齐时间点并绑定版本指纹']
+            id: 'p1_3', x: 288, y: 510, w: 200, h: 156, tone: 'gate', step: 'Gate A · 硬停顿',
+            title: '策划确认锁版（硬红线）',
+            lines: [
+              '未书面锁版，绝不进下阶段',
+              '• 改构图站位就地低成本修',
+              '• 锁版后登记确认人与版本',
+              '• 杜绝做完整段再大幅返工'
+            ]
+          },
+
+          // Stage 2A: x=580, w=282 (left gutter 526..580 = 54px for <90% branch rail)
+          {
+            id: 'p2a_check', x: 580, y: 66, w: 282, h: 146, tone: 'gate', step: '03 · 静态锁版后先判动作',
+            title: '动作库契合度实看打分 ≥ 90%？',
+            lines: [
+              '挂真实骨架进 01 版锁定机位实机预览',
+              '按「5 维 100 分 + 5 红线封顶」量化打分：',
+              '• ≥ 90% 且 0 红线命中 → 复用库动作',
+              '• 无匹配 / < 90% / 触发红线 → AI 定制'
+            ]
           },
           {
-            id: 'p9', x: 654, y: 232, w: 234, h: 126, tone: 'loop', step: '05',
-            title: '独立评审 AI 看片打分',
-            lines: ['另起独立 AI 完整看片听音', '按 10 维度打分，踩红线即封顶', '输出精确到秒的问题单与改法']
+            id: 'p2a_reuse', x: 580, y: 256, w: 282, h: 104, tone: 'asset', step: '≥ 90% · 项目库复用',
+            title: '直接复用项目库动作（免新制）',
+            lines: [
+              '95–100 分 L1：直用正式对话动作库',
+              '90–94 分 L2：Sequencer 轻调转头视线'
+            ]
           },
           {
-            id: 'p10', x: 654, y: 394, w: 234, h: 104, tone: 'gate', step: '过关门禁',
-            title: '总分 ≥90 且没硬伤？',
-            lines: ['无严重缺陷 · 音画证据齐全', '确认之前修好的部分没退步']
+            id: 'p2a_vid', x: 580, y: 406, w: 282, h: 154, tone: 'loop', step: '< 90% · 先确认动作设计',
+            title: '内置 Seedance 2.5 出动作参考视频',
+            lines: [
+              'AI 制作动作前，必须先确认动态动作设计',
+              '• 调用项目内置 Seedance 2.5 Skill',
+              '• 用静态帧与台词出最契合动作与节奏',
+              '• 策划确认视频动作设计后再进动画流'
+            ]
           },
           {
-            id: 'p11', x: 654, y: 544, w: 234, h: 124, tone: 'loop', step: '06',
-            title: '照着问题单实机返修',
-            lines: ['把每条意见转成明确轨道修改', '实改引擎资产并回读确认', '留好旧版备份 → 重录再送审']
+            id: 'p2a_anim', x: 580, y: 602, w: 282, h: 166, tone: 'accel', step: '照视频走完整 Animation 工作流',
+            title: '本地 Animation 工作流 3A 精制',
+            lines: [
+              'AI 照着确认动作视频进动画工程制作',
+              '• 建档 + design.md 拆解力学与节拍',
+              '• blocking 过两路 HTTP 3A 盲审 D1',
+              '• final 0 抖动 + 两路盲审仅剩 P3',
+              '• check --final 过关，导 FBX 回流引擎'
+            ]
+          },
+
+          // Stage 2B: x=918, w=230
+          {
+            id: 'p2b_1', x: 918, y: 66, w: 230, h: 222, tone: 'primary', step: '04 · 按镜序做透',
+            title: '单镜 10 要素一次性做透',
+            lines: [
+              '按镜序逐镜精制，不先通铺粗版',
+              '• 表演：复用/定制动作、表情、口型',
+              '• 声音：配音对齐台词节奏与呼吸',
+              '• 位移：走位单一驱动，杜绝滑步',
+              '• 镜头：焦距、运镜曲线、构图、景深',
+              '• 交互：听者反应、字幕与跳过待机'
+            ]
           },
           {
-            id: 'p12', x: 944, y: 72, w: 218, h: 156, tone: 'asset', step: '07',
-            title: '回真实大地图核对 10%',
-            lines: ['切回原大世界单开，零位置偏移', '复查脚底贴地、远景和真实光影', '查清没混进任何临时小棚文件']
+            id: 'p2b_2', x: 918, y: 344, w: 230, h: 214, tone: 'primary', step: '防切镜“跳人”',
+            title: '三镜连续性 + 受控 Cut-Cheat',
+            lines: [
+              '锚定前镜末 5 帧与后镜静态目标',
+              '• 部位对齐：躯干/重心/视线/手/步态',
+              '• 允许切镜瞬间微调站位优化构图',
+              '• 四红线：须登记 / 1x 原速看不出',
+              '  不破部位连贯 / 回全景前自然回正'
+            ]
           },
           {
-            id: 'p13', x: 944, y: 274, w: 218, h: 174, tone: 'gate', step: '08',
-            title: '进真实任务实机跑通',
-            lines: ['字幕和序列配置统一写回主表', '从正式任务入口实跑全流程：', '• 真实 NPC 与玩家镜头无缝交接', '• 选项跳转、跳过与恢复操控']
+            id: 'p2b_3', x: 918, y: 612, w: 230, h: 156, tone: 'primary', step: '单镜回读入账',
+            title: '动作融合回看与台账登记',
+            lines: [
+              '1x 原速连看前镜末帧至本镜收势',
+              '核对动作契合度、视频与动画门禁',
+              '逐镜写入台账，每满 3 镜送 Gate B'
+            ]
+          },
+
+          // Stage 3: x=1224, w=218 (left gutter 1186..1224 = 38px; right gutter 1442..1480 = 38px)
+          {
+            id: 'p3_1', x: 1224, y: 66, w: 218, h: 136, tone: 'primary', step: '05 · 每满 3 镜触发',
+            title: '重载 + 录 3 镜原速音画片',
+            lines: [
+              '保存并硬盘重载，加全局录屏锁',
+              '非首批必带前批尾镜末 1~2 秒',
+              '录真实窗口与游戏音，绑定指纹'
+            ]
           },
           {
-            id: 'p14', x: 944, y: 494, w: 218, h: 174, tone: 'asset', step: '09 · 交付',
-            title: '自动核验 + 正式交付',
-            lines: ['真大地图再录终版确认无回退', '跑自动脚本核对全部文件证据', '交付：随时可再编辑的成品', '+ 同版完整录像 + 简明说明']
+            id: 'p3_2', x: 1224, y: 236, w: 218, h: 162, tone: 'loop', step: '06 · Gate B 批次门禁',
+            title: '独立 AI 批次评审（≥85 分）',
+            lines: [
+              '另起独立 AI 按批次看片听音',
+              '每镜 ≥85 / 0 硬伤 / 10 要素',
+              '核查部位连续与 Cut-Cheat 隐蔽',
+              '核查 90% 分流与视频/动画门禁'
+            ]
+          },
+          {
+            id: 'p3_3', x: 1224, y: 432, w: 218, h: 132, tone: 'loop', step: '未过关 · 不打扰策划',
+            title: '自动迭代 Loop 返修本批',
+            lines: [
+              '不打扰策划，原地修本批问题',
+              '保存重载、重录并复审至达标',
+              '（连改 2 轮无起色或冲突才请示）'
+            ]
+          },
+          {
+            id: 'p3_4', x: 1224, y: 598, w: 218, h: 162, tone: 'gate', step: '通过 · 异步人机并行',
+            title: '喊策划看版 + AI 不停机干',
+            lines: [
+              '过关即推飞书/侧边栏通知策划',
+              'AI 绝不等回复，立刻干下 3 镜！',
+              '• 策划异步提改 → 写入反馈队列',
+              '• 收完当前镜插队修 + 查下游切点'
+            ]
+          },
+
+          // Stage 4: x=1520, w=208
+          {
+            id: 'p4_1', x: 1520, y: 66, w: 208, h: 180, tone: 'asset', step: '07 · 全片回归与迁移',
+            title: '全片回归 + 零偏移回原图',
+            lines: [
+              '全批次通过且策划反馈清零',
+              '小棚连看全片节奏与跨批衔接',
+              '原坐标 0 偏移迁回正式大地图',
+              '核查真实贴地、远景和光影',
+              '扫描确认 0 临时切片依赖'
+            ]
+          },
+          {
+            id: 'p4_2', x: 1520, y: 292, w: 208, h: 192, tone: 'gate', step: '08 · Gate C 源图终审',
+            title: '源图录全片 + 实跑终验',
+            lines: [
+              '主编辑器单点写回字幕序列主表',
+              '配 NPC 与玩家镜头无缝交接',
+              '源大地图录完整有声全片录像',
+              '独立 AI 终审：总分 ≥90 无硬伤',
+              '正式任务实跑分支、跳过与交还'
+            ]
+          },
+          {
+            id: 'p4_3', x: 1520, y: 530, w: 208, h: 196, tone: 'asset', step: '09 · 正式交付',
+            title: '自动核验 + 交付最佳版',
+            lines: [
+              '自动脚本核验全套指纹与门禁',
+              '查齐锁版/批次/终审全链路证据',
+              '交付：正式目录可再编辑资产',
+              '+ 源图同版完整有声实机录像',
+              '+ 简洁交付单与遗留限制说明'
+            ]
           }
         ],
         edges: [
-          { pts: [[144, 198], [144, 254]], color: 'accel', dashed: true, label: '大地图启用', lx: 144, ly: 226 },
-          { pts: [[144, 440], [144, 494]], color: 'accel', dashed: true, label: '小棚就绪', lx: 144, ly: 467 },
-          { pts: [[252, 128], [312, 128]], color: 'main', label: '常规图', lx: 282, ly: 114 },
-          { pts: [[252, 581], [282, 581], [282, 158], [312, 158]], color: 'accel', dashed: true },
-          { pts: [[431, 196], [431, 228]], color: 'main' },
-          { pts: [[431, 330], [431, 364]], color: 'warn', label: '启用预演', lx: 431, ly: 347 },
-          { pts: [[431, 532], [431, 564]], color: 'pass', label: '视频拍板', lx: 431, ly: 548 },
-          { pts: [[550, 279], [573, 279], [573, 608], [550, 608]], color: 'main', dashed: true, label: '跳过', lx: 573, ly: 444 },
-          { pts: [[550, 636], [600, 636], [600, 124], [654, 124]], color: 'primary', width: 2.2 },
-          { pts: [[771, 196], [771, 232]], color: 'primary' },
-          { pts: [[771, 358], [771, 394]], color: 'loop' },
-          { pts: [[771, 498], [771, 544]], color: 'loop', label: '没过关', lx: 771, ly: 521 },
+          // Stage 0 内部及出口
+          { pts: [[126, 214], [126, 260]], color: 'accel', label: '大世界默认', lx: 126, ly: 237 },
+          { pts: [[126, 456], [126, 502]], color: 'accel', label: '探针过关', lx: 126, ly: 479 },
+          { pts: [[226, 118], [288, 118]], color: 'main', dashed: true, label: '轻量图', lx: 257, ly: 102 },
+          { pts: [[226, 600], [252, 600], [252, 166], [288, 166]], color: 'accel', width: 2.2, label: '小棚就绪', lx: 252, ly: 479 },
+
+          // Stage 1 内部、返修环与锁版出口 -> Stage 2A
+          { pts: [[388, 262], [388, 310]], color: 'primary', label: '静帧成型', lx: 388, ly: 286 },
+          { pts: [[388, 462], [388, 510]], color: 'warn', label: '送审停等', lx: 388, ly: 486 },
           {
-            pts: [[654, 606], [631, 606], [631, 160], [654, 160]],
-            color: 'loop', width: 2.3, dashed: true,
-            label: '重录 ↺', lx: 631, ly: 382
+            pts: [[388, 666], [388, 718], [277, 718], [277, 228], [288, 228]],
+            color: 'loop', width: 2.0, dashed: true,
+            label: '策划提改 · 原地重调 ↺', lx: 388, ly: 718
           },
-          { pts: [[888, 446], [916, 446], [916, 150], [944, 150]], color: 'pass', width: 2.4, label: '过关', lx: 916, ly: 298 },
-          { pts: [[1053, 228], [1053, 274]], color: 'pass' },
-          { pts: [[1053, 448], [1053, 494]], color: 'pass' }
+          { pts: [[488, 588], [512, 588], [512, 124], [580, 124]], color: 'pass', width: 2.4, label: '锁版', lx: 512, ly: 365 },
+
+          // Stage 2A 内部：≥90% 复用 vs <90% 先出 Seedance 视频再走完整 Animation 工作流
+          { pts: [[721, 212], [721, 256]], color: 'pass', width: 2.2, label: '≥90% 复用', lx: 721, ly: 234 },
+          {
+            pts: [[580, 168], [552, 168], [552, 483], [580, 483]],
+            color: 'loop', width: 2.3,
+            label: '<90%', lx: 552, ly: 318
+          },
+          { pts: [[721, 560], [721, 602]], color: 'accel', width: 2.2, label: '设计视频确认', lx: 721, ly: 581 },
+
+          // Stage 2A 两条支路汇入 Stage 2B（x=884 与 x=898 错层零交叉）
+          { pts: [[862, 308], [884, 308], [884, 152], [918, 152]], color: 'pass', width: 2.2 },
+          { pts: [[862, 685], [898, 685], [898, 234], [918, 234]], color: 'accel', width: 2.3, label: 'FBX回流', lx: 898, ly: 581 },
+
+          // Stage 2B 内部及满 3 镜出口 -> Stage 3
+          { pts: [[1033, 288], [1033, 344]], color: 'primary', label: '逐部位锚定', lx: 1033, ly: 316 },
+          { pts: [[1033, 558], [1033, 612]], color: 'primary', label: '融合回看', lx: 1033, ly: 585 },
+          { pts: [[1148, 690], [1172, 690], [1172, 134], [1224, 134]], color: 'primary', width: 2.2, label: '满3镜', lx: 1172, ly: 390 },
+
+          // Stage 3 内部：录制 -> 评审 -> 未过关 Loop / 过关异步并行
+          { pts: [[1333, 202], [1333, 236]], color: 'primary' },
+          { pts: [[1333, 398], [1333, 432]], color: 'loop', label: '未过关', lx: 1333, ly: 415 },
+          {
+            pts: [[1224, 498], [1205, 498], [1205, 168], [1224, 168]],
+            color: 'loop', width: 2.2, dashed: true,
+            label: '重录', lx: 1205, ly: 333
+          },
+          {
+            pts: [[1442, 317], [1461, 317], [1461, 648], [1442, 648]],
+            color: 'pass', width: 2.3,
+            label: '通过', lx: 1461, ly: 482
+          },
+
+          // Stage 3 底部不停机回环 -> Stage 2B 泳道边界（推进下批 / 反馈插队回修）
+          {
+            pts: [[1333, 760], [1333, 812], [1033, 812], [1033, 784]],
+            color: 'warn', width: 2.3, dashed: true,
+            label: '不停机推进下 3 镜（按盘点复用/定制动作）/ 策划异步反馈插队回修 ↺', lx: 1183, ly: 812
+          },
+
+          // Stage 3 -> Stage 4 终验出口
+          { pts: [[1442, 718], [1494, 718], [1494, 156], [1520, 156]], color: 'pass', width: 2.4, label: '全片齐', lx: 1494, ly: 430 },
+
+          // Stage 4 内部
+          { pts: [[1624, 246], [1624, 292]], color: 'pass', label: '0 依赖', lx: 1624, ly: 269 },
+          { pts: [[1624, 484], [1624, 530]], color: 'pass', label: '终审通过', lx: 1624, ly: 507 }
         ],
         takeaways: [
           {
-            tag: '并行提速',
-            title: '90% 迭代在 1:1 轻量小棚并行，10% 回原图终验',
-            body: '面对大型开放世界地图，自动切出原坐标轻量场地支持多开同时推进；回迁原大地图时零位置偏移，大幅减少加载等待。'
+            tag: '返工前移',
+            title: '10m 侧边隔离小棚 + 01 版纯静态分镜硬锁版',
+            body: '大世界默认切出 1:1 原坐标 10m×10m 轻量小棚，侧边启动绝不占策划主引擎；先纯静态还原构图机位（蹲坐复用冻结静姿）并获策划锁版，再判定动作与投入动态制作。'
           },
           {
-            tag: '预演协同',
-            title: 'UE 定准空间与机位，AI 视频定准语速与节奏',
-            body: '先由 UE 第一版锁定真实构图，再借 Seedance 2.5 产出整场表演参考供策划批复时间点，最后回修引擎，显著降低沟通成本。'
+            tag: '90% 动作分流',
+            title: '5 维 100 分 + 5 红线封顶：≥90% 复用 / <90% 先出视频再精制',
+            body: '挂真实骨架在 01 版锁定机位实看，按行为(30)/情绪(25)/节奏(20)/构图(15)/衔接(10)打分并查 5 条封顶红线：≥90% 且 0 红线直接复用；否则先用内置 Seedance 2.5 Skill 出最契合动作与节奏参考视频并确认，再走完整 Animation 工作流过 3A 盲审。'
           },
           {
-            tag: '实机门禁',
-            title: '真声音录屏 + 独立评审闭环 + 真实任务实跑',
-            body: '每轮修改均须重载录屏并交由独立评审打分，跨过质量门禁后再回真实大地图完成任务入口、镜头交接与跳过恢复终验。'
+            tag: '异步提速',
+            title: '每 3 镜过标即喊策划，AI 不停机持续推进',
+            body: '每 3 镜录 1x 原速带前接切点录像过独立评审（≥85 无硬伤），不达标原地自动迭代不打扰策划，达标即异步通知看片且 AI 立刻做下 3 镜；全片收口后零偏移回源大地图过 90 分终审交付。'
           }
         ]
       }
@@ -1551,7 +1749,8 @@
       return svg;
     }
 
-    let activeId = 'compound';
+    const hashTab = window.location.hash.slice(1);
+    let activeId = CHARTS.some(chart => chart.id === hashTab) ? hashTab : 'compound';
     let isOverview = false;
 
     function getActiveChart() {
@@ -1579,6 +1778,8 @@
 
       document.getElementById('readerSelect').value = activeId;
       const host = document.getElementById('svgHost');
+      host.style.setProperty('--chart-width', chart.width + 'px');
+      host.parentElement.scrollLeft = 0;
       host.innerHTML = '';
       host.appendChild(renderFlowchartSVG(chart));
 
@@ -1740,11 +1941,15 @@
         if (event.key === 'Escape' && toolsMenu.open) closeTools();
       });
       const fit = reader.querySelector('.fit-control');
-      fit.addEventListener('click', () => {
-        const fitted = document.documentElement.classList.toggle('fit');
+      function setFit(fitted) {
+        document.documentElement.classList.toggle('fit', fitted);
         fit.setAttribute('aria-pressed', String(fitted));
         fit.textContent = fitted ? '读细节' : '看全图';
-      });
+      }
+      const wideReader = window.matchMedia('(min-width: 1001px)');
+      setFit(wideReader.matches);
+      wideReader.addEventListener('change', event => setFit(event.matches));
+      fit.addEventListener('click', () => setFit(fit.getAttribute('aria-pressed') !== 'true'));
       // The inline reader shares the homepage scroll; a standalone presentation keeps its own viewport.
       const wrap = document.querySelector('.page-wrap');
       if (window.frameElement && window.ResizeObserver) {
